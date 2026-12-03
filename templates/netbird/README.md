@@ -7,9 +7,9 @@
 <p align="center">Self-hosted template with gRPC and websocket routing</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BunkerWeb-1.6.17-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.17" />
+  <img src="https://img.shields.io/badge/BunkerWeb-1.6.18-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.18" />
   <img src="https://img.shields.io/badge/OWASP_CRS-4-0b5577?labelColor=1d6f93&style=flat" alt="OWASP CRS 4" />
-  <img src="https://img.shields.io/badge/NetBird-0.83.1-248651?labelColor=1d6f93&style=flat" alt="NetBird 0.83.1" />
+  <img src="https://img.shields.io/badge/NetBird-0.84.1-248651?labelColor=1d6f93&style=flat" alt="NetBird 0.84.1" />
 </p>
 
 <p align="center">
@@ -21,33 +21,33 @@
   <a href="#validation">Validation</a>
 </p>
 
-Put a self-hosted [NetBird](https://netbird.io/) behind BunkerWeb with ModSecurity and the OWASP
-CRS on: the dashboard, the REST API, the embedded identity provider (`/oauth2/`), the relay and
-websocket routes, and the gRPC Management and Signal services that peers use. The template adds
-long-lived timeouts, the `X-Real-Port` header the relay needs, and CRS exceptions for NetBird's
-sign-in, for object names typed in the dashboard and for posture-check paths.
+Put a self-hosted [NetBird](https://netbird.io/) behind BunkerWeb. ModSecurity and OWASP CRS
+inspect HTTP traffic to the dashboard, API, embedded identity provider, and relay and websocket
+endpoints. Dedicated gRPC routes connect peers and NetBird’s built-in reverse proxy to the
+combined server. The template includes long-lived timeouts, the relay’s `X-Real-Port` header,
+and CRS exceptions for sign-in, dashboard object names and posture-check paths.
 
 ## At a glance
 
-| Fact        | Value                                   |
-| ----------- | --------------------------------------- |
-| Template id | `netbird`                               |
-| Tested with | BunkerWeb 1.6.17, OWASP CRS 4, NetBird 0.83.1 |
-| Requires    | `BunkerWeb >= 1.6.9~rc1`                |
-| Configs     | 1 (modsec-crs)                          |
-| Rule ids    | `9862000` to `9862999`                  |
-| Upstream    | `http://netbird-server`                 |
+| Fact        | Value                                         |
+| ----------- | --------------------------------------------- |
+| Template id | `netbird`                                     |
+| Tested with | BunkerWeb 1.6.18, OWASP CRS 4, NetBird 0.84.1 |
+| Requires    | `BunkerWeb >= 1.6.9~rc1`                      |
+| Configs     | 2 (modsec-crs, server-http)                   |
+| Rule ids    | `9862000` to `9862999`                        |
+| Upstream    | `http://netbird-server`                       |
 
 ## Prerequisites
 
 - BunkerWeb `>= 1.6.9~rc1` (gRPC proxy settings used by this template were
   introduced in that release line).
 - A reachable `netbird-server` upstream: NetBird's combined server (`netbirdio/netbird-server`,
-  tested with 0.83.1). It serves the REST API, gRPC (Management and Signal), the relay and the
+  tested with 0.84.1). It serves the REST API, gRPC (Management, Signal and Proxy), the relay and the
   embedded identity provider (`/oauth2/`) on one HTTP port, 80 here. Older multi-container setups
   (separate management, signal, relay and coturn containers) and external identity providers are
   not covered by these routes.
-- A reachable `netbird-dashboard` upstream (`netbirdio/dashboard`, tested with 2.98.0) for the
+- A reachable `netbird-dashboard` upstream (`netbirdio/dashboard`, tested with 2.100.0) for the
   fallback `/` route.
 - In NetBird's own configuration, `exposedAddress`, `auth.issuer`, the dashboard redirect URIs and
   the dashboard's API endpoints use the public HTTPS address that BunkerWeb serves.
@@ -58,26 +58,31 @@ sign-in, for object names typed in the dashboard and for posture-check paths.
 
 ## Install
 
-1. **Raise the global request body timeout.** In the web UI open **Global settings**, **General**,
-   set `CLIENT_BODY_TIMEOUT` to `1d` and save. BunkerWeb's default is `10s`, and it resets NetBird's
-   idle gRPC streams every 10 seconds: peers log `stream terminated by RST_STREAM` and BunkerWeb
-   logs `408` on `/management.ManagementService/Job`. A template cannot set it, because it is a
-   global setting. Any finite value ends an idle stream at that interval (one reset a minute with
-   `60s`), so `1d` is the smallest value that held in testing. It applies to every service of the
-   instance: a client that opens a request and stops sending is now kept for up to a day, so keep
-   `LIMIT_CONN_MAX_HTTP*` on your other services.
-2. **Import the template.** Follow the repository's [installation guide](../../README.md#install)
-   for the web UI or plugin bundle method.
-3. **Create the service.** Pick `Netbird` (the template id) in the **Templates** dropdown of a new
-   service.
-4. **Set the domain and TLS** in step 1: replace the example domain with the public NetBird
-   address, and turn Let's Encrypt off if that name is not public. A custom certificate goes in the
-   same step.
-5. **Confirm the upstreams** in step 2. The boxes have no label; they are, in order, `/relay`,
-   `/ws-proxy/`, `/api/`, `/oauth2/`, the gRPC Signal service, the gRPC Management service and the
-   dashboard (`/`). Change them together if your service names or ports differ.
-6. **Save the service.** Saving applies it; there is no separate reload. Then check the dashboard,
-   the sign-in, a peer registration and the relay.
+1. **Import the template** using the [installation guide](../../README.md#install). In the web UI,
+   upload both custom configs when prompted. For a managed installation, let the scheduler install
+   the template plugin before applying `USE_TEMPLATE=netbird`. If both were set on first startup,
+   reapply the service after plugin installation. On 1.6.18, restarting the scheduler then loaded
+   all three gRPC locations.
+2. **Create the service.** Select `Netbird` in the Easy mode **Templates** dropdown.
+3. **Set the domain and TLS** in step 1. Replace the example hostname and choose a certificate
+   trusted by your peers, proxy and management server.
+4. **Confirm the upstreams** in step 2. The unlabeled boxes are, in order, `/relay`, `/ws-proxy/`,
+   `/api/`, `/oauth2/`, gRPC Signal, gRPC Management, gRPC Proxy and dashboard `/`. The gRPC
+   Proxy upstream is **netbird-server**, even when the built-in proxy runs on another machine.
+5. **Save the service** and check dashboard sign-in, peer registration and relay connectivity.
+
+**Upgrading an existing service.** In the UI, update the installed template and upload the new
+`server-http/netbird_idle.conf` when prompted. For a managed plugin, replace the bundle in place,
+reload the plugin and reapply the service once the scheduler has loaded the updated template.
+In the service editor, check that the gRPC Proxy host in step 2 matches your Management host,
+especially if you use custom names or ports. Step 4 should show `/management.ProxyService/`,
+keepalive `on`, both gRPC timeouts at `1d`, and the `netbird_idle` config.
+
+The snippet allows up to one day between request body reads on this entire virtual host,
+including the dashboard and API. Keep connection limits appropriate for clients that send a
+partial body and then stall. If you previously raised the global
+`CLIENT_BODY_TIMEOUT` solely for NetBird, restore its previous value after the snippet takes
+effect and an idle peer stays connected. Check other services that may rely on the global value.
 
 ## Settings
 
@@ -94,16 +99,68 @@ sign-in, for object names typed in the dashboard and for posture-check paths.
   every peer behind it, 24 hours by default). Set `LIMIT_REQ_RATE` to at least three times the
   number of peers behind one address, for example `60r/s` for 20 peers. Lift a ban in **Bans**.
 - Lower `LIMIT_CONN_MAX_HTTP*` only after confirming your expected number of peers and API clients.
-- The gRPC routes (Management and Signal) run without ModSecurity: BunkerWeb turns it off on gRPC
+- The gRPC routes (Management, Signal and Proxy) run without ModSecurity: BunkerWeb turns it off on gRPC
   locations because it cannot inspect gRPC traffic reliably. The CRS covers the dashboard, the
   REST API, `/oauth2/` and the relay paths.
 - To turn off one of the CRS exceptions, open step 5 of the service (or **Configs**, then the
   `netbird_false_positives` config) and delete its rule block.
 
+## Using NetBird’s built-in proxy on a separate host
+
+Point the management hostname (for example, `netbird.example.com`) at BunkerWeb. Point the
+development-service wildcard (for example, `*.apps.example.com`) at the NetBird proxy. For
+TLS-ALPN-01, TCP 443 on those service names must reach the proxy, which obtains and serves their
+certificates. Persist its certificate directory across container recreation. Visitors reach the
+exposed app through the proxy and peer tunnel. BunkerWeb inspects HTTP traffic sent to its own
+hostnames. [NetBird reverse proxy setup](https://docs.netbird.io/selfhosted/external-reverse-proxy)
+
+- In the combined server configuration, set `server.reverseProxy.trustedPeers` and
+  `server.reverseProxy.trustedHTTPProxies` to BunkerWeb’s stable source address as seen by
+  management (a `/32` for one IPv4 address). This controls which hop may supply forwarded client
+  addresses. [NetBird upgrade guide](https://docs.netbird.io/selfhosted/maintenance/upgrade)
+- Enable **Peer Expose** in **Settings → Clients** and select a group containing the publishing
+  peer. NetBird 0.84.1 rejects an empty publisher-group list. To restrict visitors to an existing
+  SSO group named `engineering`, run `netbird expose 8080 --with-user-groups engineering`.
+  Bare `netbird expose 8080` makes the HTTP service public. Ctrl+C removes the mapping.
+  PIN, password and SSO flags apply to HTTP/HTTPS services.
+  [NetBird CLI exposure](https://docs.netbird.io/manage/reverse-proxy/expose-from-cli)
+- With private PKI, management must trust the certificate on its public issuer URL. If PIN works
+  but SSO returns `502`, check the management log for certificate verification errors. When
+  restricting the admin API, keep the exact `/api/reverse-proxy/callback` path reachable by
+  visitors using SSO.
+- Each logged request can generate a management RPC from the proxy’s egress address. If
+  BunkerWeb logs `429` on `/management.ProxyService/SendAccessLog`, add a paired
+  `LIMIT_REQ_URL_1` and `LIMIT_REQ_RATE_1` on the NetBird service (use a free matching suffix).
+  Set the URL to `^/management[.]ProxyService/SendAccessLog$` and size the rate from the peak
+  log calls per second from that address. This keeps the existing limit on sibling methods.
+  If Bad Behavior has already banned the address, lift the ban in **Bans** after tuning.
+  A service-wide `WHITELIST_IP` grants broader trust to traffic sharing that source address.
+- In jusec’s deployment, a missing gRPC route sent proxy requests to the dashboard fallback.
+  ModSecurity flagged `application/grpc` (rule `920420`) and recorded the Authorization header
+  in its audit log. Check the gRPC location and upstream if this happens. Rotate any exposed token and
+  check retained container logs and forwarded copies. BunkerWeb 1.6.18's libModSecurity lacks
+  field-level header sanitising. For operators who only need transaction metadata, Native audit
+  parts `AZ` omit headers, bodies and detailed rule messages across the service.
+
+### Optional MCP discovery
+
+If MCP is enabled in management, `/api/mcp` and its nested discovery document already use the
+API route. For clients that require discovery at the root, add three HTTP reverse proxy entries
+pointing to the same upstream as `/api/`. Use these exact NGINX location values:
+
+- `= /.well-known/oauth-protected-resource/api/mcp`
+- `= /.well-known/oauth-authorization-server/api/mcp/auth`
+- `= /.well-known/openid-configuration/api/mcp/auth`
+
+Each should return JSON naming the public HTTPS origin. Exact locations leave the ACME challenge
+path available for certificate issuance.
+[NetBird MCP setup](https://docs.netbird.io/selfhosted/maintenance/mcp-server)
+
 ## Files
 
 - `template.json` - Template definition with guided steps for TLS, proxy, and
   gRPC settings.
+- `configs/server-http/netbird_idle.conf` - service-scoped request body timeout for idle gRPC streams.
 - `configs/modsec-crs/netbird_false_positives.conf` - CRS exceptions for NetBird:
   - **OAuth2 sign-in.** NetBird's embedded identity provider (Dex) serves `/oauth2/`. The file
     removes `931100` and `934110` (a redirect URI that holds an IP address or a URL) for `GET` and
@@ -125,8 +182,13 @@ sign-in, for object names typed in the dashboard and for posture-check paths.
 
 ## Validation
 
-- Tested on BunkerWeb 1.6.17 with NetBird 0.83.1 (combined server) and dashboard 2.98.0, two real
-  peers over the gRPC routes, in easy mode.
+- BunkerWeb 1.6.18, NetBird 0.84.1 and Dashboard 2.100.0: verified managed template import,
+  proxy registration, idle peer connectivity, CLI PIN and group SSO, and service removal after
+  Ctrl+C. A signed-in nonmember received `403`. The app ran behind a peer on a private test network.
+- With a 14-second pause in the request body, the NetBird host reached its upstream. A second
+  virtual host using the default timeout logged `408`.
+- Earlier coverage on BunkerWeb 1.6.17, NetBird 0.83.1 and Dashboard 2.98.0 included the
+  Easy mode wizard, two peers and the service-specific CRS exclusions.
 - Test `/relay`, `/ws-proxy/`, `/api/`, `/oauth2/`, and dashboard `/` through
   BunkerWeb to confirm routing and timeout behavior.
 

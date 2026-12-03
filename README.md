@@ -230,8 +230,9 @@ the same change. Other integrations were not tested.
      `wordpress_false_positives`). Select its red trash button (**Remove**).
   2. Switch to **Raw**, select **Upload template JSON**, choose the new `template.json` and
      confirm **Replace template**.
-  3. In the **Missing Custom Configs** dialog, upload every listed file from the new
-     `configs/modsec-crs/` directory, then select **Done**. The editor reports
+  3. In the **Missing Custom Configs** dialog, upload every listed file from the new template's
+     `configs/` subdirectories, including `server-http/netbird_idle.conf` for NetBird, then
+     select **Done**. The editor reports
      `All missing configs have been uploaded!`.
   4. Select **Save**. The old file is gone after the next reload (about 5 seconds, no restart).
      Do not try to delete it on the **Configs** page: BunkerWeb refuses to delete template configs

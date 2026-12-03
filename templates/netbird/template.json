@@ -49,10 +49,18 @@
     "GRPC_SOCKET_KEEPALIVE_1": "on",
     "GRPC_READ_TIMEOUT_1": "1d",
     "GRPC_SEND_TIMEOUT_1": "1d",
+    "GRPC_URL_2": "/management.ProxyService/",
+    "GRPC_HOST_2": "grpc://netbird-server:80",
+    "GRPC_SOCKET_KEEPALIVE_2": "on",
+    "GRPC_READ_TIMEOUT_2": "1d",
+    "GRPC_SEND_TIMEOUT_2": "1d",
     "REVERSE_PROXY_URL_999": "/",
     "REVERSE_PROXY_HOST_999": "http://netbird-dashboard"
   },
-  "configs": ["modsec-crs/netbird_false_positives.conf"],
+  "configs": [
+    "modsec-crs/netbird_false_positives.conf",
+    "server-http/netbird_idle.conf"
+  ],
   "steps": [
     {
       "title": "Step 1 - Domain and HTTPS",
@@ -76,7 +84,7 @@
     },
     {
       "title": "Step 2 - Backend services",
-      "subtitle": "Set where BunkerWeb reaches your NetBird backends. The upstream boxes have no label, in this order: /relay, /ws-proxy/, /api/, /oauth2/, the gRPC Signal and Management services, and the dashboard (/) last.",
+      "subtitle": "Enter the upstreams in order: /relay, /ws-proxy/, /api/, /oauth2/, gRPC Signal, gRPC Management, gRPC Proxy, then the dashboard (/). All three gRPC routes use the combined server.",
       "settings": [
         "USE_REVERSE_PROXY",
         "USE_GRPC",
@@ -87,6 +95,7 @@
         "REVERSE_PROXY_HOST_3",
         "GRPC_HOST",
         "GRPC_HOST_1",
+        "GRPC_HOST_2",
         "REVERSE_PROXY_HOST_999"
       ]
     },
@@ -106,20 +115,25 @@
     },
     {
       "title": "Step 4 - gRPC and long-lived connections",
-      "subtitle": "Set the global CLIENT_BODY_TIMEOUT to 1d first (see the README), or idle gRPC streams reset every 10 seconds. Then check the gRPC prefixes, keepalive and timeouts.",
+      "subtitle": "Check the three gRPC prefixes, keepalive and timeouts. Keep the netbird_idle config to allow a day between request body reads on this NetBird service.",
       "settings": [
         "GRPC_URL",
         "GRPC_URL_1",
+        "GRPC_URL_2",
         "GRPC_SOCKET_KEEPALIVE",
         "GRPC_SOCKET_KEEPALIVE_1",
+        "GRPC_SOCKET_KEEPALIVE_2",
         "GRPC_READ_TIMEOUT",
         "GRPC_SEND_TIMEOUT",
         "GRPC_READ_TIMEOUT_1",
         "GRPC_SEND_TIMEOUT_1",
+        "GRPC_READ_TIMEOUT_2",
+        "GRPC_SEND_TIMEOUT_2",
         "REVERSE_PROXY_READ_TIMEOUT",
         "REVERSE_PROXY_READ_TIMEOUT_1",
         "REVERSE_PROXY_READ_TIMEOUT_3"
-      ]
+      ],
+      "configs": ["server-http/netbird_idle.conf"]
     },
     {
       "title": "Step 5 - Request limits and ModSecurity",

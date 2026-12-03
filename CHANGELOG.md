@@ -5,6 +5,8 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+- [@TheophileDiot] Route NetBird's built-in proxy to management over gRPC, scope the idle body timeout to the NetBird service, and document CLI exposure and per-method rate tuning. Thanks to jusec for the deployment report.
+
 ## Templates release v0.10 - 2026-11-26
 
 - [@TheophileDiot] Name the **Create template** button and the easy-mode **Templates** dropdown in the import steps of the root README, as the BunkerWeb 1.6.17 web UI shows them
