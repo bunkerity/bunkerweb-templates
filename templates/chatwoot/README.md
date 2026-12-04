@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/chatwoot/chatwoot/refs/heads/develop/.github/screenshots/header-dark.png" alt="Chatwoot logo" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/chatwoot/chatwoot/refs/heads/develop/.github/screenshots/header-dark.png" alt="Chatwoot logo" width="100%" alt="Header light mode" />
 </p>
 
 <h1 align="center">Chatwoot</h1>
