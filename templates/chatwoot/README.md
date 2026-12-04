@@ -398,6 +398,17 @@ done
 - Everything works as expected except Voice recording which i am investigating as for why it doesn't record.
 - Though it is possible that it has to do with the S3 being main storage, which would probably only be fixable by using local storage.
 
+## Tested:
+
+### Bunkerweb
+- 1.6.17
+- 1.6.18 Pending
+- 1.6.19 Pending
+
+### Chatwoot
+- 4.20.3
+
+
 After applying it:
 
 - Confirm the BunkerWeb scheduler reload completes without a template or unknown-setting error.
