@@ -392,9 +392,11 @@ for f in $(jq -r '.configs[]' template.json); do
 done
 ```
 
-## Validated Chatwoot Versions
-- v4.20.3
-
+## Validated
+- Chatwoot version v4.20.3
+- Till now everything has been tested.
+- Everything works as expected except Voice recording which i am investigating as for why it doesn't record.
+- Though it is possible that it has to do with the S3 being main storage, which would probably only be fixable by using local storage.
 
 After applying it:
 
