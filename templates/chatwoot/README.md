@@ -43,7 +43,7 @@ Please follow the Chatwoot seup guide, the below examples work but were used jus
 
 1. Import `template.json` (Templates → **Create new template** → **Raw**, then upload or paste it).
 2. When the **Missing Custom Configs** dialog appears, upload every file listed in the [Custom
-   configs](#custom-configs) section from `configs/`, then save. Be aware that on BunkerWeb 1.6.17, USE_MODSECURITY_GLOBAL_CRS=yes skips per-service modsec-crs configs. An operator can upload this file as instructed and still have none of its exclusions applied. State that this template needs the default USE_MODSECURITY_GLOBAL_CRS=no on that version.
+   configs](#custom-configs) section from `configs/`, then save. Be aware that on BunkerWeb 1.6.X, USE_MODSECURITY_GLOBAL_CRS=yes skips per-service modsec-crs configs. An operator can upload this file as instructed and still have none of its exclusions applied. This template needs the default USE_MODSECURITY_GLOBAL_CRS=no set in order to exclude based on the exclusion file.
 3. Assign `USE_TEMPLATE=chatwoot` to the service, or select **Chatwoot** in the web UI.
 4. Replace `SERVER_NAME`, `EMAIL_LETS_ENCRYPT` and `REVERSE_PROXY_HOST` with values for your
    deployment.
