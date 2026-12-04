@@ -387,6 +387,10 @@ for f in $(jq -r '.configs[]' template.json); do
 done
 ```
 
+## Validated Chatwoot Versions
+- v4.20.3
+
+
 After applying it:
 
 - Confirm the BunkerWeb scheduler reload completes without a template or unknown-setting error.
