@@ -383,6 +383,7 @@ SIDEKIQ_CONCURRENCY=10
 Before importing the template:
 
 ```bash
+cd templates/chatwoot
 jq . template.json
 jq -e --arg expected "$(basename "$PWD")" '.id == $expected' template.json
 jq -e '(.settings | keys | sort) == ([.steps[] | .settings[]] | sort)' template.json
