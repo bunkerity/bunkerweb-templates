@@ -21,6 +21,9 @@
   <a href="#validation">Validation</a>
 </p>
 
+## Disclaimer
+Please follow the Chatwoot seup guide, the below examples work but were used just as replacement for the original Chatwoot Compose and Env file database preparation and other steps described in the original <a href="https://developers.chatwoot.com/self-hosted/deployment/docker#steps-to-deploy-chatwoot-using-docker-compose">Chatwoot Guide still need to be followed.</a>
+
 ## At a glance
 
 | Fact | Value |
