@@ -7,7 +7,6 @@
     "ANTIBOT_IGNORE_URI": "^/widget ^/api/ ^/cable ^/packs/ ^/assets/ ^/rails/active_storage/ ^/.well-known/ ^/auth/",
     "CLIENT_CACHE_CONTROL": "no-cache",
     "USE_CORS": "yes",
-    "CORS_ALLOW_ORIGIN": "(palmcoasty\\.com|contact-system\\.palmcoasty\\.com|git\\.palmcoasty\\.com|pages\\.palmcoasty\\.com|registry\\.palmcoasty\\.com|cdn\\.web-ide\\.gitlab-static\\.net)$",
     "CORS_ALLOW_METHODS": "GET, POST, HEAD, PUT, DELETE, PATCH, OPTIONS",
     "CROSS_ORIGIN_OPENER_POLICY": "unsafe-none",
     "CROSS_ORIGIN_EMBEDDER_POLICY": "unsafe-none",
