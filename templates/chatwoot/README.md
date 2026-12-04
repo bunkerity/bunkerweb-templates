@@ -203,7 +203,7 @@ type.
 The values below are placeholders (usernames and passwords). Replace them with your own values
 before deploying.
 
-```yaml
+```compose
 # ─────────────────────────────────────────────
 # Chatwoot · BunkerWeb · iDrive E2 S3 stack
 # ─────────────────────────────────────────────
@@ -299,6 +299,80 @@ networks:
   internal:
     driver: bridge
 ```
+## ENV example
+```env
+# =============================================================
+# Chatwoot · iDrive E2 · BunkerWeb  –  environment variables
+# =============================================================
+
+# ── Domain & TLS ─────────────────────────────────────────────
+CHATWOOT_DOMAIN=example.com
+LE_EMAIL=admnin@example.com
+FORCE_SSL=true
+ENABLE_RACK_ATTACK=true
+TRUSTED_PROXIES=127.0.0.1,::1,replace-with-reverse-proxy-ip
+
+# ── Rails ────────────────────────────────────────────────────
+RAILS_ENV=production
+NODE_ENV=production
+SECRET_KEY_BASE=replace-with-your-own-created-secret
+
+# ── Database ─────────────────────────────────────────────────
+POSTGRES_PASSWORD=choose-and-replace-with-your-own-password
+DATABASE_URL=postgresql://chatwoot:${REDIS_PASSWORD}@postgres:5432/chatwoot_production
+
+# ── Redis ────────────────────────────────────────────────────
+REDIS_PASSWORD=choose-and-replace-with-your-own-password
+REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379
+
+# ── Action Cable ─────────────────────────────────────────────
+CABLE_ADAPTER=async
+ACTION_CABLE_ALLOWED_REQUEST_ORIGINS=https://example.com
+
+# ── Storage: iDrive E2 S3-compatible ─────────────────────────
+ACTIVE_STORAGE_SERVICE=s3_compatible
+
+STORAGE_ACCESS_KEY_ID=your-generated-access-key-id
+STORAGE_SECRET_ACCESS_KEY=your-generated-secret-access-key
+STORAGE_REGION=your-idrive-e2-bucket-region
+STORAGE_BUCKET_NAME=your-idrive-e2-bucket-name
+STORAGE_ENDPOINT=your-idrave-e2-bucket-endpoint-url
+STORAGE_FORCE_PATH_STYLE=true
+
+STORAGE_ASSET_SIGNING_DURATION=300
+
+# ── Outbound SMTP ─────────────────────────────────────────────
+MAILER_SENDER_EMAIL=noreply@example.com
+SMTP_ADDRESS=smtp.sendgrid.net
+SMTP_PORT=587
+SMTP_USERNAME=noreply@example.com
+SMTP_PASSWORD=your-email-address-password
+SMTP_AUTHENTICATION=login
+SMTP_ENABLE_STARTTLS_AUTO=true
+SMTP_OPENSSL_VERIFY_MODE=peer
+
+# ── Inbound email ─────────────────────────────────────────────
+MAILER_INBOUND_EMAIL_DOMAIN=
+# INBOUND_EMAIL_SERVICE=sendgrid
+
+# ── Application URLs ──────────────────────────────────────────
+FRONTEND_URL=https://example.com
+
+# ── Feature flags ─────────────────────────────────────────────
+ENABLE_ACCOUNT_SIGNUP=false
+USE_INBOX_AVATAR_FOR_BOT=true
+CHATWOOT_DISABLE_USER_PROFILE_UPDATE=false
+DISABLE_TELEMETRY=true
+
+# ── Logging ───────────────────────────────────────────────────
+RAILS_LOG_TO_STDOUT=true
+LOG_LEVEL=info
+LOG_SIZE=500
+
+# ── Sidekiq ───────────────────────────────────────────────────
+SIDEKIQ_CONCURRENCY=10
+```
+
 
 ## Validation
 
