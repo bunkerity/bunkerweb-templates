@@ -85,6 +85,8 @@ The values below are examples. Replace them with your own before using the templ
 - **ModSecurity rule IDs:** rules written for these configs use IDs from the local-use range
   (1–99999), never the ranges reserved for the OWASP Core Rule Set. Keep each template inside its
   own small block of IDs so templates do not collide.
+  **Displaying Widgets on websites.** In order to be able to display the chat widget on other websites you need to allow those domains to load the widget by adding CORS_ALLOW_ORIGIN=(example\.com)$ that is needed in addition to adding the domain in chatwoot it self.
+
 
 ## Settings
 
