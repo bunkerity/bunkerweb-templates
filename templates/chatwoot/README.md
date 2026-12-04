@@ -21,8 +21,6 @@
   <a href="#validation">Validation</a>
 </p>
 
-A Chatwoot security hardend Template.
-
 ## At a glance
 
 | Fact | Value |
