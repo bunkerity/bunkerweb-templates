@@ -1,0 +1,143 @@
+{
+  "id": "chatwoot",
+  "name": "A Chatwoot security hardend Template.",
+  "settings": {
+    "SERVER_NAME": "chatwoot.example.com",
+    "USE_ANTIBOT": "javascript",
+    "ANTIBOT_IGNORE_URI": "^/widget ^/api/ ^/cable ^/packs/ ^/assets/ ^/rails/active_storage/ ^/.well-known/ ^/auth/",
+    "CLIENT_CACHE_CONTROL": "no-cache",
+    "USE_CORS": "yes",
+    "CORS_ALLOW_METHODS": "GET, POST, HEAD, PUT, DELETE, PATCH, OPTIONS",
+    "CROSS_ORIGIN_OPENER_POLICY": "unsafe-none",
+    "CROSS_ORIGIN_EMBEDDER_POLICY": "unsafe-none",
+    "CROSS_ORIGIN_RESOURCE_POLICY": "cross-origin",
+    "USE_CROWDSEC": "yes",
+    "CROWDSEC_API": "http://127.0.0.1:8080",
+    "CROWDSEC_API_KEY": "replace-with-your-crowdsec-api-key",
+    "CROWDSEC_APPSEC_URL": "http://127.0.0.1:7422",
+    "INTERCEPTED_ERROR_CODES": "404 405 413 429 500 501 502 503 504",
+    "GZIP_PROXIED": "expired no-cache no-store private auth",
+    "REMOVE_HEADERS": "Server Expect-CT X-Powered-By X-AspNet-Version X-AspNetMvc-Version Public-Key-Pins X-Frame-Options",
+    "KEEP_UPSTREAM_HEADERS": "",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; form-action 'self'; frame-ancestors 'self' palmcoasty.llc www.palmcoasty.llc;",
+    "PERMISSIONS_POLICY": "accelerometer=(), camera=(self), fullscreen=(self), clipboard-write=(self), geolocation=(), microphone=(self), display-capture=(self)",
+    "X_FRAME_OPTIONS": "",
+    "COOKIE_FLAGS": "",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "EMAIL_LETS_ENCRYPT": "admin@example.com",
+    "LIMIT_REQ_RATE": "25r/s",
+    "LIMIT_REQ_URL_1": "^/auth/",
+    "LIMIT_REQ_RATE_1": "6r/s",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE|PATCH|OPTIONS",
+    "MAX_CLIENT_SIZE": "25m",
+    "SERVE_FILES": "no",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_HOST": "http://chatwoot:3000",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_BUFFERING": "no",
+    "REVERSE_PROXY_REQUEST_BUFFERING": "no",
+    "REVERSE_PROXY_READ_TIMEOUT": "3600s",
+    "REVERSE_PROXY_SEND_TIMEOUT": "3600s",
+    "USE_ROBOTSTXT": "yes",
+    "WHITELIST_IP": "",
+    "WHITELIST_URI": "/widget /cable /api /packs /assets"
+  },
+  "configs": [
+    "modsec-crs/modsec-crs-exclude-chatwoot.conf"
+  ],
+  "steps": [
+    {
+      "title": "Server / Core",
+      "subtitle": "Configure server / core settings.",
+      "settings": [
+        "SERVER_NAME",
+        "INTERCEPTED_ERROR_CODES",
+        "ALLOWED_METHODS"
+      ]
+    },
+    {
+      "title": "SSL / Let's Encrypt",
+      "subtitle": "Configure ssl / let's encrypt settings.",
+      "settings": [
+        "AUTO_LETS_ENCRYPT",
+        "EMAIL_LETS_ENCRYPT"
+      ]
+    },
+    {
+      "title": "Reverse Proxy",
+      "subtitle": "Configure reverse proxy settings.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_BUFFERING",
+        "REVERSE_PROXY_REQUEST_BUFFERING",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "REVERSE_PROXY_SEND_TIMEOUT"
+      ]
+    },
+    {
+      "title": "Rate Limiting",
+      "subtitle": "Configure rate limiting settings.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1"
+      ]
+    },
+    {
+      "title": "Security",
+      "subtitle": "Configure security settings.",
+      "settings": [
+        "USE_ANTIBOT",
+        "ANTIBOT_IGNORE_URI",
+        "USE_CROWDSEC",
+        "CROWDSEC_API",
+        "CROWDSEC_API_KEY",
+        "CROWDSEC_APPSEC_URL"
+      ],
+      "configs": [
+        "modsec-crs/modsec-crs-exclude-chatwoot.conf"
+      ]
+    },
+    {
+      "title": "Performance",
+      "subtitle": "Configure performance settings.",
+      "settings": [
+        "CLIENT_CACHE_CONTROL",
+        "GZIP_PROXIED",
+        "MAX_CLIENT_SIZE",
+        "SERVE_FILES"
+      ]
+    },
+    {
+      "title": "Whitelist / Allowlist",
+      "subtitle": "Configure whitelist / allowlist settings.",
+      "settings": [
+        "WHITELIST_IP",
+        "WHITELIST_URI"
+      ]
+    },
+    {
+      "title": "Other",
+      "subtitle": "Configure other settings.",
+      "settings": [
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN",
+        "CORS_ALLOW_METHODS",
+        "CROSS_ORIGIN_OPENER_POLICY",
+        "CROSS_ORIGIN_EMBEDDER_POLICY",
+        "CROSS_ORIGIN_RESOURCE_POLICY",
+        "REMOVE_HEADERS",
+        "KEEP_UPSTREAM_HEADERS",
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY",
+        "X_FRAME_OPTIONS",
+        "COOKIE_FLAGS",
+        "USE_ROBOTSTXT"
+      ]
+    }
+  ]
+}
