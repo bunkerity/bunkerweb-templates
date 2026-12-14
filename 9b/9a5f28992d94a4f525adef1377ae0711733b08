@@ -1,0 +1,162 @@
+templates/ciso-assistant/template.json
+  s_5045be1918051e::t_7bde55bd418803 1-35,37-48,56-59,61-85,87-121,123-133,155-156,160-162
+  s_5045be1918051e::t_e376ef1fc508b3 36
+  s_5a0cbef9b89d8e::t_d61ebceae614a6 54,157,159
+  s_73091bcda1bf09::t_b2dffb0354f69f 60,122,139,144,149,154
+  s_77e24068f45dfc::t_ff3344fc76141b 86
+  s_5a0cbef9b89d8e::t_0704330684b5dc 138
+  s_73091bcda1bf09::t_6d01edfc807448 49-53,55,134-137,140-143,145-148,150-153,158
+CHANGELOG.md
+  s_5045be1918051e::t_7ea71f12d0d5ab 9
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_signin_false_positives.conf
+  s_53fa478c0c1362::t_19cb8f67138237 142,167,195-196
+  s_53fa478c0c1362::t_174e7dfc0f28d6 160-164,185-189,214-218
+  s_53fa478c0c1362::t_185f5d6907d28b 7-9
+  s_73091bcda1bf09::t_6d01edfc807448 1-6,10-141,143-159,165-166,168-184,190-194,197-213
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_api_false_positives.conf
+  s_53fa478c0c1362::t_75135116049ec5 131,154
+  s_73091bcda1bf09::t_6d01edfc807448 1-6,16-17,21-23,26,28,31-45,48-130,132-153,155-868
+  s_53fa478c0c1362::t_691d983a740107 7-15,18-20,24-25,29-30,46-47
+  s_73091bcda1bf09::t_704455311fa8a2 27,869-881
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_responses_false_positives.conf
+  s_53fa478c0c1362::t_691d983a740107 7-8
+  s_5a0cbef9b89d8e::t_df7022eef0092a 3
+  s_5a0cbef9b89d8e::t_a9a91a90f8d4f8 18
+  s_5a0cbef9b89d8e::t_2af029a8323073 25-31
+  s_53fa478c0c1362::t_811f5ee5e41278 9
+  s_5a0cbef9b89d8e::t_f737cfb798aced 53
+  s_53fa478c0c1362::t_e1c9851b840a61 1-2,4-6,10-17,19-24,32-52,54-75
+templates/ciso-assistant/README.md
+  s_5045be1918051e::t_d72cd8e80d2403 18,28-33,37-39,44-54,56-89,97,109-120,122,127-148,153-154,156-173,175-176,178-180,182,185-200,247,274-285,288-290,296-301,315-326,328-329,336-342,351-357,373-375,475,496-497
+  s_4f910508f56c4a::t_818093e31aa486 428-436
+  s_5a0cbef9b89d8e::t_24a3f4ffba745f 244,273,313-314,327,368
+  s_73091bcda1bf09::t_a26979386e7621 243
+  s_53fa478c0c1362::t_46427edcfff0eb 251,394-410,422-427,439-441
+  s_77e24068f45dfc::t_83ba5f733b82ec 90-96,98-108,150
+  s_4f910508f56c4a::t_da8cacf3c8791d 212
+  s_5a0cbef9b89d8e::t_a92878d953f555 257
+  s_5045be1918051e::t_3813b48afd2d2d 498-503,506-507,510,514-517,521-526
+  s_5045be1918051e::t_8a0a1a0ad7e1d7 513
+  s_4f910508f56c4a::t_2d4a185a47634f 272
+  s_77e24068f45dfc::t_85c7ed8de65680 240,361,442,448-461,467
+  s_73091bcda1bf09::t_1b687ecd2d34b6 358-360,362-367,369-372
+  s_53fa478c0c1362::t_21f4d65737fa7e 417,437-438
+  s_4f910508f56c4a::t_b30fe2f686fe68 214-215
+  s_77e24068f45dfc::t_251dae4cbc50b7 468-469
+  s_73091bcda1bf09::t_13046558a65cd5 121,123,155,232-239,241-242,245
+  s_77e24068f45dfc::t_bd3ae536a9a9b9 177,183-184
+  s_53fa478c0c1362::t_8b895952e0797f 231,250,254-256,260-263,265-266,268-269
+  s_53fa478c0c1362::t_7f537e3b40ccc8 181,346-347,511-512
+  s_73091bcda1bf09::t_f883980f27dc69 246,286-287
+  s_5045be1918051e::t_6a33e8f586e70d 1-9,12-17,19-27,34-36,527-532
+  s_53fa478c0c1362::t_6efa19ad6e3b15 201-211,216-225
+  s_73091bcda1bf09::t_239002c0b7ebcb 376-380,382-387,413-415,445-447
+  s_73091bcda1bf09::t_5999988f5ae6ad 42-43,248-249,252,258,264,270-271
+  s_73091bcda1bf09::t_d9a69c32db5742 10-11,40-41,55
+  s_4f910508f56c4a::t_995eb3c5536c76 418-421
+  s_53fa478c0c1362::t_206024c3569702 302-312,504-505,520
+  s_53fa478c0c1362::t_137fb6ebb56df0 443-444,462-466,470-474
+  s_5045be1918051e::t_b6558de8fec64e 412
+  s_5045be1918051e::t_1118a3311b5b15 388
+  s_5a0cbef9b89d8e::t_1257b8a8dc1b13 149,151-152
+  s_53fa478c0c1362::t_f21c15522da1cb 259,349
+  s_53fa478c0c1362::t_3301ca38639699 226-230
+  s_4f910508f56c4a::t_a2c0d9149bffdb 389-393
+  s_53fa478c0c1362::t_ac41627fdce320 348,350
+  s_5045be1918051e::t_7d8d5d4e301387 381,411,416
+  s_77e24068f45dfc::t_4899ac7a69ace7 508-509,518-519
+  s_5045be1918051e::t_e376ef1fc508b3 174
+  s_77e24068f45dfc::t_94a9422ba36cd7 291-295,330-335,343-345
+  s_1003232c1091fa::t_1b567c62dee90a 476-495
+  s_77e24068f45dfc::t_2ab502da44588e 253
+  s_5a0cbef9b89d8e::t_ae194c04d54466 124-126
+  s_53fa478c0c1362::t_209c01dbe1a6af 267
+  s_6260d195633d76::t_b18cc38fd58982 213
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_forms_false_positives.conf
+  s_73091bcda1bf09::t_6d01edfc807448 1-6,12-21,23-24,27-290,369-389,392-478
+  s_77e24068f45dfc::t_f904dc09a25f04 296-297
+  s_77e24068f45dfc::t_98b994f5597c46 22,291-295,298-368
+  s_5a0cbef9b89d8e::t_0704330684b5dc 25-26,576-577
+  s_5a0cbef9b89d8e::t_2ec90408468e59 479-482,485-573,579-657,659-661,667-676,678-679
+  s_5a0cbef9b89d8e::t_59a4368e9acd56 574-575,578,658,662-666,677
+  s_53fa478c0c1362::t_185f5d6907d28b 7-11,390-391,483-484
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_documents_false_positives.conf
+  s_73091bcda1bf09::t_6d01edfc807448 1-6,14-685,690-788,796-1635
+  s_53fa478c0c1362::t_8a2bbbe40e491f 7-9,13
+  s_53fa478c0c1362::t_75135116049ec5 686-689,789-795
+  s_53fa478c0c1362::t_811f5ee5e41278 10-12
+README.md
+  s_5045be1918051e::t_5e1b831c8b3162 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9b9a5f28992d94a4f525adef1377ae0711733b08",
+  "prompts": {},
+  "sessions": {
+    "s_1003232c1091fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "454b6b8e-bd1f-4ef2-b1ec-961d7027912c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_4f910508f56c4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed55ab53-7ab2-4eb9-98f2-cab989e26d80",
+        "model": "unknown"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_5045be1918051e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76b3f3d1-ee2f-4434-8153-7edebdc9255a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_53fa478c0c1362": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebc342ff-a394-49fc-b055-c8fb5cff1a76",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_5a0cbef9b89d8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a79d02d5-dcce-40ee-89ea-705c428309c7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_6260d195633d76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f88d91b-7227-45d5-97c5-6ccaab18981f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_73091bcda1bf09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7742596e-a3ca-4664-81e2-06de471a95f4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_77e24068f45dfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d83cc71d-22f2-438a-9710-a65816009365",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
