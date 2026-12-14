@@ -43,7 +43,7 @@ sets the methods, request rates, body limit, cookie and header values that Passb
 | ----------- | ---------------------------------------------------------------------- |
 | Template id | `passbolt`                                                             |
 | Tested with | BunkerWeb 1.6.20, OWASP CRS 4, Passbolt CE 5.18.0                      |
-| Configs     | 1 (modsec-crs)                                                         |
+| Configs     | 4 (modsec-crs, one per area)                                           |
 | Rule ids    | `9884000` to `9884999`                                                 |
 | Upstream    | `http://passbolt:80`                                                   |
 
@@ -151,11 +151,12 @@ the proxy and checks its own health from them.
 
 ## Install
 
-Import `template.json` and `configs/modsec-crs/passbolt_false_positives.conf` using the repository
+Import `template.json` and the four files under `configs/modsec-crs/` using the repository
 [installation guide](../../README.md#install), or its plugin bundle layout. In the web UI raw import
-the config dialog lists the file as `modsec_crs/passbolt_false_positives.conf` (with an underscore):
-upload `passbolt_false_positives.conf` there anyway. Then create the service with **Passbolt** picked
-in the **Templates** dropdown above the steps, and change only:
+the config dialog lists the files as `modsec_crs/passbolt_<area>_false_positives.conf` (with an
+underscore; the areas are `resources`, `keys`, `signin` and `v4`): upload each file there anyway.
+Then create the service with **Passbolt** picked in the **Templates** dropdown above the steps, and
+change only:
 
 1. Step **Web service - Domains and TLS**: `SERVER_NAME`, the host of `APP_FULL_BASE_URL`. Turn
    Let's Encrypt off for a name that is not public. On BunkerWeb 1.6.20 the switch is saved with the
@@ -163,8 +164,9 @@ in the **Templates** dropdown above the steps, and change only:
    it off and save again.
 2. Step **Web service - Upstream and errors**: `REVERSE_PROXY_HOST`, if your container is not called
    `passbolt` or listens on another port. Keep the port in the address and no trailing slash or path.
-3. Leave the steps **HTTP - Methods, request rates and cookies** and **Security - Review
-   encrypted-field CRS exclusions** as they are, unless a [setting](#settings) below needs a change.
+3. Leave the step **HTTP - Methods, request rates and cookies** and the four **CRS exclusions** steps
+   as they are, unless a [setting](#settings) below needs a change. The one change you may want is
+   to [remove the version 4 file](#waf-exceptions).
 
 To use your own certificate instead of Let's Encrypt, open the saved service, switch to **Advanced**
 mode, open **Custom SSL certificate**, switch on **Use custom certificate** and give the certificate
@@ -248,6 +250,29 @@ four rules, every argument of a request that meets the guard described below the
 comments of the rules in the web UI say the same.
 "Command-injection checks" below means every rule tagged `OWASP_CRS/ATTACK-RCE` (the `932xxx` rules)
 together with rule `941120`, which are the checks that random encrypted text trips.
+
+The rules sit in four files, one per area, and the template has one easy-mode step for each. Each
+file opens with a comment that says what it covers and what removing it does. To switch one area
+off, open the service in easy mode, go to the step named in the last column, delete all the text of
+its editor and save: BunkerWeb then no longer loads that file (tested with the version 4 file). The
+rules of the other three files keep working, and the requests of that area get a `403` again
+whenever the encrypted text trips a check, as the removal runs under [Validation](#validation) show.
+
+| File (in `configs/modsec-crs/`) | Rule ids | Covers | Step |
+| --- | --- | --- | --- |
+| `passbolt_resources_false_positives.conf` | `9884100`, `9884101`, `9884200`, `9884210`, `9884211` | Create, edit, share and group update | `CRS exclusions - passwords, sharing and groups` |
+| `passbolt_keys_false_positives.conf` | `9884230` to `9884233`, `9884240`, `9884241`, `9884250` | Shared metadata keys, private key copies, session keys, key rotation and upgrade | `CRS exclusions - keys, session keys and rotation` |
+| `passbolt_signin_false_positives.conf` | `9884220`, `9884260`, `9884270`, `9884500` | Account setup and recovery, app and extension sign-in, translation files | `CRS exclusions - sign in, setup and translations` |
+| `passbolt_v4_false_positives.conf` | `9884400`, `9884401` | Clear text address and description of resource type v4 | `CRS exclusions - resource type v4` |
+
+**The version 4 file can go.** It is the one file that covers a format Passbolt 5 no longer sends:
+an instance whose resources all use a v5 type, and whose organization creates no v4 resource, does
+not need it. Remove it (step `CRS exclusions - resource type v4`) and the address and description
+checks come back on `POST /resources` and `PUT /resources/<id>`: rule `931100` on an IP address,
+rules `932130` and `934110` on an IPv6 address, and rule `930120` on a file path or a shell command
+in the description. Keep it while a resource of type v4 is created or edited with such values.
+
+The table below lists each rule. The table above says which file holds it.
 
 | Rule ids | Route and method | Where | Checks skipped there |
 | --- | --- | --- | --- |
@@ -348,9 +373,9 @@ with the table, and open an issue before you add an exception of your own.
 
 | Client | Status |
 | --- | --- |
-| Browser extension 5.18.1 on Chromium | Tested on the final revision: sign-in, create, edit with and without a password change, folders, search, share to a user and a group, remove a share, group update, delete, import of 300 items, metadata key rotation. Tested on an earlier revision: setup, two-factor, recovery. |
+| Browser extension 5.18.1 on Chromium | Tested on the one-file revision (same rules): sign-in, create, edit with and without a password change, folders, search, share to a user and a group, remove a share, group update, delete, import of 300 items, metadata key rotation. Tested on an earlier revision: setup, two-factor, recovery. |
 | Browser extension 5.18.1 on Firefox 159 | Tested on an earlier revision: the same flows, with account recovery and a key rotation. |
-| `go-passbolt-cli` v0.5.3 | Tested on the final revision: configure, list, create, get, update, share and delete. |
+| `go-passbolt-cli` v0.5.3 | Tested on the one-file revision (same rules): configure, list, create, get, update, share and delete. |
 | Android, iOS and Windows apps | Not tested. Android 3.4.1, iOS 3.3.1 and the Windows app 2.16.0 were read in their source only. |
 
 **Switching an organization to version 4.** The extension keeps the resource types of the
@@ -383,21 +408,26 @@ mobile carrier address.
 
 ## Files
 
-- `template.json`: BunkerWeb template definition with the settings and the four guided steps.
-- `configs/modsec-crs/passbolt_false_positives.conf`: the CRS exceptions above, loaded before the CRS.
-  Rules use the ids `9884100` to `9884500`.
+- `template.json`: BunkerWeb template definition with the settings and the seven guided steps.
+- `configs/modsec-crs/passbolt_resources_false_positives.conf`, `passbolt_keys_false_positives.conf`,
+  `passbolt_signin_false_positives.conf` and `passbolt_v4_false_positives.conf`: the CRS exceptions
+  above, one file per area, loaded before the CRS. Rules use the ids `9884100` to `9884500`.
 
 ## Validation
 
 The rules changed several times during the work, so each claim names the revision it was measured
-on. The **final revision** is the `template.json` and the config in this directory.
+on. The **final revision** is the `template.json` and the four config files in this directory. The
+**one-file revision** holds the same 18 rules in a single `passbolt_false_positives.conf`. The split
+into four files moved every rule, comments included, byte for byte: a script compared the rule blocks
+of both revisions and found the two sorted lists equal. It changed only the file headers,
+`template.json` and this README.
 
 **Run on the final revision**, on BunkerWeb 1.6.20 (OWASP CRS 4.30.0, ModSecurity 3.0.17, split
 `bunkerweb` and `bunkerweb-scheduler` images) in `block` mode, with Passbolt CE 5.18.0
-(`passbolt/passbolt:5.18.0-3-ce`, MariaDB 11), browser extension 5.18.1 on Chromium and
-`go-passbolt-cli` v0.5.3:
+(`passbolt/passbolt:5.18.0-3-ce`, MariaDB 11):
 
-- `jq . template.json` is valid.
+- `jq . template.json` is valid, and `nginx -t` passes with the four files loaded. The four files in
+  the BunkerWeb container have the same SHA-256 as the files of this folder.
 - **160 route rows**, one per rule, CRS id, argument, method and route. Each ran against a real
   Passbolt: with only that rule removed the request answered `403` and the log named the row's CRS
   id on the row's argument (160 of 160), and with the shipped config the request succeeded (160 of
@@ -419,18 +449,6 @@ on. The **final revision** is the `template.json` and the config in this directo
   entries start with the OpenPGP marker, so they meet the guard.
 - **Translation files**: without rule `9884500` all 17 languages failed the HTTP/2 stream (rule
   `953100`); with it all 17 arrived whole and equal to the file read directly from Passbolt.
-- **Controls, sampled and not run for every row.** With the shipped config loaded, the same
-  armored text answered `403` with its CRS id in these samples: in a sibling field of the same
-  route and method, with another method, and on another route, for `9884200`, `9884220`, `9884231`,
-  `9884232`, `9884240`, `9884241` and `9884260` (21 requests, no other field or route was
-  sampled); on the routes of `9884210` and `9884211` an extra field, the query string, another
-  method and another route (19 cases, among them an edit, a share and a group update without an
-  encrypted list, which avoid the all-argument exception of `9884211`, and the same requests that
-  pass when the list is present); SQL injection in the same fields; eight server routes that carry
-  encrypted text and are not in the template; and, for `9884270`, SQL injection and command text in
-  `keyid` and in the query string. Command text in `metadata` on `POST /resources` and in
-  `description` on a version 4 create or edit is not read by the command-injection rules, as the
-  cost list says.
 - **Guard of the four all-argument rules** (`9884211`, `9884230`, `9884233`, `9884250`): 7 routes,
   5 requests each, sent with the shipped config and again with one guard link removed from all four
   rules (JSON body, no `json.` argument in the query string, OpenPGP text in the list), 140
@@ -445,6 +463,50 @@ on. The **final revision** is the `template.json` and the config in this directo
   form-encoded request got through (7 of 7); without the query string link only the query string
   request and the body with `json.zz` did (14 of 14); without the OpenPGP text link only the list of
   plain text did (7 of 7). Every other request stayed `403` in each variant.
+- **One file removed at a time.** The route rows ran again with the conf of one file left out, which
+  is what a service runs after you empty the editor of that file. The rows of the removed area
+  answered `403` with their CRS id on their argument, and the rows of the other areas succeeded.
+  The runs left out the six `9884270` rows and one `9884220` row (its public key was used up).
+
+  | File removed | Rows of its area, `403` with the CRS id | Rows of the other areas, succeeded |
+  | --- | --- | --- |
+  | `resources` | 53 of 53 | 95 of 100, the 5 others are version 4 rows (below) |
+  | `keys` | 71 of 71 | 82 of 82 |
+  | `signin` | 21 of 21 | 132 of 132 |
+  | `v4` | 8 of 8: `931100`, `932130` and `934110` on `uri`, `930120` on `description`, create and edit | 145 of 145, among them the version 4 description rows of `9884200` and `9884210` |
+
+  No row of another area needed a rule of the version 4 file. The 5 version 4 rows that answered
+  `403` without the `resources` file are the create rows, which send the encrypted `secrets` list
+  that `9884100` covers, and the edit row whose description `9884210` covers (rule `932260`): they
+  need the `resources` file as well as the version 4 file. In the three runs where the `signin`
+  file stayed loaded, the 8 mobile sign-in rows (`9884260`) sent a challenge that an earlier run had
+  used: the WAF let it through and Passbolt refused it with `400`, which is the check that run made.
+  With the version 4 file removed, the 1,800 extension sign-in tokens of `9884270` all answered
+  `200` and the 17 translation files arrived whole.
+- **Web UI import and easy mode.** The final files, with another id and name, imported through a
+  BunkerWeb 1.6.20 web UI whose own service runs the CRS in block mode (Templates, Create
+  template, Raw, Missing Custom Configs for the four files, Done, Save): `POST /templates/create`
+  answered `200` with no ModSecurity rule line, and the stored template equals the files byte for
+  byte (7 steps, each configuration in the step the template names). The same files imported as `passbolt` (`200`, byte
+  for byte). A service created in easy mode from it carries the four files, with the same SHA-256 as
+  the files here. Emptying the editor of the step `CRS exclusions - resource type v4` and saving
+  removed that file and kept the other three, and `nginx -t` passed.
+
+**Run on the one-file revision** (the same rules in one file, not repeated on the final files), with
+browser extension 5.18.1 on Chromium and `go-passbolt-cli` v0.5.3, in the same lab:
+
+- **Controls, sampled and not run for every row.** With the shipped config loaded, the same
+  armored text answered `403` with its CRS id in these samples: in a sibling field of the same
+  route and method, with another method, and on another route, for `9884200`, `9884220`, `9884231`,
+  `9884232`, `9884240`, `9884241` and `9884260` (21 requests, no other field or route was
+  sampled); on the routes of `9884210` and `9884211` an extra field, the query string, another
+  method and another route (19 cases, among them an edit, a share and a group update without an
+  encrypted list, which avoid the all-argument exception of `9884211`, and the same requests that
+  pass when the list is present); SQL injection in the same fields; eight server routes that carry
+  encrypted text and are not in the template; and, for `9884270`, SQL injection and command text in
+  `keyid` and in the query string. Command text in `metadata` on `POST /resources` and in
+  `description` on a version 4 create or edit is not read by the command-injection rules, as the
+  cost list says.
 - **Settings.** Removing any one of `ALLOWED_METHODS`, `LIMIT_REQ_RATE`, `LIMIT_REQ_URL_1` with
   `LIMIT_REQ_RATE_1`, `MODSECURITY_REQ_BODY_NO_FILES_LIMIT`, `REVERSE_PROXY_INTERCEPT_ERRORS` or
   `COOKIE_FLAGS_1` broke the flow it is there for, and restoring it fixed the flow (6 of 6).
@@ -472,11 +534,6 @@ on. The **final revision** is the `template.json` and the config in this directo
   met the guard of its rule. No client sent `POST /metadata/keys/private` or
   `POST /metadata/upgrade/resources` in these runs: their rows use the body shape read in the API
   source.
-- **Web UI import.** The final files, with another id and name, imported through a BunkerWeb 1.6.20
-  web UI (Templates, Create template, Raw): `POST /templates/create` answered `200` with no
-  ModSecurity line and the stored template equals the files byte for byte. The same files then
-  updated the existing `passbolt` template through its edit page (`200`, byte for byte), and the
-  throwaway template was deleted again.
 
 **Run on an earlier revision of the rules**, not repeated on the final one:
 

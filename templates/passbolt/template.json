@@ -17,7 +17,12 @@
     "COOKIE_FLAGS_1": "csrfToken SameSite=Lax",
     "REFERRER_POLICY": "same-origin"
   },
-  "configs": ["modsec-crs/passbolt_false_positives.conf"],
+  "configs": [
+    "modsec-crs/passbolt_resources_false_positives.conf",
+    "modsec-crs/passbolt_keys_false_positives.conf",
+    "modsec-crs/passbolt_signin_false_positives.conf",
+    "modsec-crs/passbolt_v4_false_positives.conf"
+  ],
   "steps": [
     {
       "title": "Web service - Domains and TLS",
@@ -49,9 +54,24 @@
       ]
     },
     {
-      "title": "Security - Review encrypted-field CRS exclusions",
-      "subtitle": "Each rule names one route and method and skips only the checks that encrypted text trips, on named fields, argument names or a response. Four skip them on every argument, and only for a JSON body in which an expected list entry starts with the OpenPGP marker: the key routes, and edits, shares and group updates that send such a list.",
-      "configs": ["modsec-crs/passbolt_false_positives.conf"]
+      "title": "CRS exclusions - passwords, sharing and groups",
+      "subtitle": "Without it, every create, import, password change, share to new users and new member of a group that has resources gets a 403, and other edits get one at random.",
+      "configs": ["modsec-crs/passbolt_resources_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - keys, session keys and rotation",
+      "subtitle": "Without it, creating, rotating or sharing a metadata key, storing session keys and upgrading resources get a 403.",
+      "configs": ["modsec-crs/passbolt_keys_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - sign in, setup and translations",
+      "subtitle": "Without it, account setup, recovery and sign-in get a 403 at random and the interface stays blank on its translation files.",
+      "configs": ["modsec-crs/passbolt_signin_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - resource type v4",
+      "subtitle": "Remove it once no client creates or edits a resource of type v4: rules 931100, 932130 and 934110 then read the address again, and rule 930120 the description.",
+      "configs": ["modsec-crs/passbolt_v4_false_positives.conf"]
     }
   ]
 }
