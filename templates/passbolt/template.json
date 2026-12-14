@@ -1,0 +1,57 @@
+{
+  "id": "passbolt",
+  "name": "Passbolt",
+  "settings": {
+    "SERVER_NAME": "passbolt.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://passbolt:80",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "SERVE_FILES": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE",
+    "LIMIT_REQ_RATE": "11r/s",
+    "LIMIT_REQ_URL_1": "^/resources\\.json$",
+    "LIMIT_REQ_RATE_1": "42r/s",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "1m",
+    "COOKIE_FLAGS_1": "csrfToken SameSite=Lax",
+    "REFERRER_POLICY": "same-origin"
+  },
+  "configs": ["modsec-crs/passbolt_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Domains and TLS",
+      "subtitle": "Use the host name set in Passbolt's APP_FULL_BASE_URL. The apps and the extension need a trusted certificate.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Web service - Upstream and errors",
+      "subtitle": "Point to the Passbolt container. Error answers stay in Passbolt's own format, which the apps read.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "SERVE_FILES"
+      ]
+    },
+    {
+      "title": "HTTP - Methods, request rates and cookies",
+      "subtitle": "Review method access, the rate limits for bulk import and key rotation, and the CSRF cookie.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT",
+        "COOKIE_FLAGS_1",
+        "REFERRER_POLICY"
+      ]
+    },
+    {
+      "title": "Security - Review encrypted-field CRS exclusions",
+      "subtitle": "Each rule names one route and method and skips only the checks that encrypted text trips, on named fields, argument names or a response. Four skip them on every argument, and only for a JSON body in which an expected list entry starts with the OpenPGP marker: the key routes, and edits, shares and group updates that send such a list.",
+      "configs": ["modsec-crs/passbolt_false_positives.conf"]
+    }
+  ]
+}

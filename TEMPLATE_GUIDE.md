@@ -314,6 +314,7 @@ CRS gives to that setup rule.
 | `9880000` | `stirling-pdf` |
 | `9881000` | `homepage` |
 | `9882000` | `seafile` |
+| `9884000` | `passbolt` |
 
 ### Rule form
 

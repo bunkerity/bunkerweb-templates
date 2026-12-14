@@ -5,6 +5,7 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+- [@TheophileDiot] Add the Passbolt CE template (tested on Passbolt 5.18.0 with BunkerWeb 1.6.20 and OWASP CRS 4, first proven on 1.6.17): proxy, method, request rate, body limit, cookie and header settings measured on the app, and CRS exceptions bound to the route and method that carry encrypted OpenPGP text, each on named fields, argument names or a response, and on every argument only for a JSON body in which an expected list entry starts with the OpenPGP marker, on the key routes and on edits, shares and group updates that send such a list (rules `9884100` to `9884500`), with the Passbolt proxy variables, key rotation, command line and ban notes the clients need.
 - [@TheophileDiot] Route NetBird's built-in proxy to management over gRPC, scope the idle body timeout to the NetBird service, and document CLI exposure and per-method rate tuning. Thanks to jusec for the deployment report.
 
 ## Templates release v0.10 - 2026-11-26
