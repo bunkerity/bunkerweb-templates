@@ -41,7 +41,7 @@ Every `template.json` must follow the structure expected by BunkerWeb:
 | `name`     | string | Yes      | User-facing label shown in the UI; keep it concise and descriptive.                                  |
 | `settings` | object | No       | Key/value pairs of multisite settings that override defaults when the template is applied.           |
 | `configs`  | array  | No       | Paths relative to `configs/` for NGINX configuration snippets that should be included.                |
-| `steps`    | array  | No       | Ordered steps that group related settings and configs for easy-mode guidance.                        |
+| `steps`    | array  | Yes      | Ordered steps that group related settings and configs for easy-mode guidance; at least one.          |
 
 Example:
 
@@ -92,17 +92,48 @@ Example:
 
 - Only multisite settings are supported. Use the keys exactly as BunkerWeb expects them (e.g. `SERVER_NAME`, `USE_PROXY_CACHE`).
 - Provide sensible defaults, knowing that users can still adjust them after importing the template.
+- `REVERSE_PROXY_HOST` carries the app's port when it is not the default of the scheme
+  (`http://app:8080`). Without it BunkerWeb sends the traffic to the default port of the scheme,
+  80 (`http`) or 443 (`https`), and answers 502 when nothing listens there.
+- A setting whose `USE_*` toggle stays at its `no` default does nothing. `USE_GZIP` gates every
+  `GZIP_*` setting, `USE_CLIENT_CACHE` every `CLIENT_CACHE_*` setting and `USE_CROWDSEC` every
+  `CROWDSEC_*` setting, so set the toggle in the same template or leave the dependent settings out.
 
 #### Configs
 
 - Point to files relative to the template's `configs/` directory (for example `modsec-crs/false_positives.conf`).
 - Organize snippets under a supported BunkerWeb configuration type such as `modsec/`, `modsec-crs/`, or `server-http/`. Rules with `ctl:` exclusions belong in `modsec-crs/`.
+- Only six config types load from a template: `server-http`, `modsec-crs`, `modsec`,
+  `server-stream`, `crs-plugins-before` and `crs-plugins-after`. `http`, `default-server-http` and
+  `stream` snippets do not load.
+- On BunkerWeb 1.6.20 the web UI import refuses a template that lists any other type, or a file
+  placed directly under `configs/`. It shows, for example,
+  `Step 1 references unknown config stream/example.conf.` or
+  `Config entries must be objects. Step 1 contains an invalid config reference.` A template
+  delivered in a plugin is not refused: BunkerWeb skips the config and writes only an error line
+  to the scheduler log (`has invalid config type "<type>"` for an unsupported type,
+  `has invalid config "<file>"` for a file without a type directory).
 
 #### Steps
 
-- Steps are optional but recommended for multi-stage setups.
+- A template needs at least one step: the web UI import refuses a template without one
+  (`A template must contain at least one step`). Split multi-stage setups into several steps.
 - Each step may reference settings and configs that appear elsewhere in the template. Doing so lets the easy-mode UI expose those items to the user for tweaking.
 - Titles and subtitles should be concise instructions (for example “Adjust domains”, “Review hardening rules”).
+- Every setting and every config of the template sits in exactly one step. The web UI import
+  refuses a template that breaks this and saves nothing. It shows
+  `Settings <NAME> are not assigned to any step.`,
+  `Setting <NAME> is assigned to multiple steps.` or
+  `Config <type>/<file> is assigned to multiple steps.` A template delivered in a plugin is not
+  refused. A setting or config in no step is skipped with only a scheduler log line
+  (`doesn't belong to a step, skipping`), so the service silently lacks it. One listed in two
+  steps stays active under the first step that lists it.
+- On BunkerWeb 1.6.20, a user who clears a field in easy mode gets BunkerWeb's default when the
+  setting cannot be empty and has a non-empty default. Numbered fields (such as
+  `REVERSE_PROXY_URL_1`) and file settings are never reset: they keep their normal validation, so
+  an empty value saves where the setting accepts one and the save fails where it does not. On
+  1.6.17 a cleared field kept the template value. A setting whose default is empty saves empty on
+  both.
 
 ### Template extras
 
@@ -158,7 +189,7 @@ Root README below).
 <p align="center">One-line summary, the same words as the root README row</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BunkerWeb-1.6.17-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.17" />
+  <img src="https://img.shields.io/badge/BunkerWeb-1.6.20-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.20" />
   <img src="https://img.shields.io/badge/OWASP_CRS-4-0b5577?labelColor=1d6f93&style=flat" alt="OWASP CRS 4" />
 </p>
 
@@ -186,15 +217,17 @@ Footer:
 | Row           | Value                                                                  | Source                                                                        |
 | ------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `Template id` | the `id`, in code                                                      | `template.json`                                                               |
-| `Tested with` | `BunkerWeb 1.6.17, OWASP CRS 4`, plus the service version if tested    | the note in the root README. List a service version only if your README says it was tested on BunkerWeb 1.6.17 with that version. A version tested on an older BunkerWeb stays out |
+| `Tested with` | `BunkerWeb 1.6.20, OWASP CRS 4`, plus the service version if tested    | the note in the root README. New and retested templates are tested on BunkerWeb 1.6.20. A README keeps the BunkerWeb version it was really tested on (1.6.17 or 1.6.18 for the existing ones) until the template is retested. List a service version only if your README says it was tested on that BunkerWeb version with that service version. A version tested on an older BunkerWeb stays out |
 | `Requires`    | a minimum version, such as `BunkerWeb >= 1.6.9~rc1`; omit when none   | only a minimum your README states. A minimum never counts as tested           |
 | `Configs`     | always present: count and config types, such as `2 (modsec-crs)`, or `0` when `template.json` lists no configs | the `configs` paths in `template.json` |
 | `Rule ids`    | the template's block, such as `9878000` to `9878999`; omit without rules | the Rule IDs table below; only when the template ships ModSecurity rules     |
 | `Upstream`    | the default `REVERSE_PROXY_HOST`, in code; omit when unset             | `template.json`                                                               |
 
 Badges follow the same rule: `BunkerWeb`, `OWASP CRS`, and a `<Service> | <version>` badge only when
-the README says the template was tested on BunkerWeb 1.6.17 with that service version. A service
-version tested on an older BunkerWeb gets no badge. Every badge takes the same label colour,
+the README says the template was tested on the BunkerWeb version of its badge (1.6.20 for new and
+retested templates) with that service version. The `BunkerWeb` badge shows the version the template
+was really tested on: an existing README keeps 1.6.17 or 1.6.18 until the template is retested. A
+service version tested on an older BunkerWeb gets no badge. Every badge takes the same label colour,
 `labelColor=1d6f93`, and the value colour is `0b5577` (BunkerWeb, OWASP CRS) or `248651` (the
 service version). White text on each is at least 4.5:1 (`1d6f93` 5.6:1, `0b5577` 8.1:1, `248651`
 4.56:1), and each colour keeps at least 2:1 against GitHub dark (`#0d1117`): `1d6f93` 3.4:1,
@@ -352,13 +385,19 @@ adjust or remove it. Leave out how the rule was tested, and never put a comment 
 directive (after a line that ends with `\`). Do not quote attack strings, function calls, HTML tags,
 SQL keywords after a quote, or a semicolon followed by a word in a comment: the web UI runs the CRS
 on the whole template during import, config text included, and one hit makes Save fail with a 403.
+On BunkerWeb 1.6.20 rule `9802116` removes the `attack-sqli` and `attack-xss` checks from the
+template field on the create and update routes, so those words no longer block the import. Older
+releases (1.6.17) still block them. Keep avoiding such text, so the template imports on older
+releases too.
 
-Templates target CRS 4, the default of BunkerWeb 1.6.17. The legacy short tags (`attack-rce`, `attack-lfi`,
+Templates target CRS 4, the default of BunkerWeb 1.6.17 and 1.6.20 (1.6.20 ships CRS 4.30.0).
+The legacy short tags (`attack-rce`, `attack-lfi`,
 `attack-xss`, `attack-sqli`, `attack-injection-php`) exist in CRS 3 and CRS 4, so a tag-based exclusion
 (`ruleRemoveByTag`, `ruleRemoveTargetByTag`) that uses only them needs no note. The `OWASP_CRS/<family>`
 tags (for example `OWASP_CRS/ATTACK-LFI`) are the CRS 4 ones: a template that uses them says "CRS 4
-required" in its README. On BunkerWeb 1.6.17, `USE_MODSECURITY_GLOBAL_CRS=yes` skips the per-service
-`modsec-crs` configs, so the exclusions of a template only take effect with the default (`no`).
+required" in its README. On BunkerWeb 1.6.17 and 1.6.20, `USE_MODSECURITY_GLOBAL_CRS=yes` skips
+the per-service `modsec-crs` configs, so the exclusions of a template only take effect with the
+default (`no`).
 
 ## Formatting Guidelines
 

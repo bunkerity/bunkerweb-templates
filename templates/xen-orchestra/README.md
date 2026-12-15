@@ -89,8 +89,9 @@ caused by XO's frequent API polling.
 - `KEEP_UPSTREAM_HEADERS` is `*`, so XO's own `Content-Security-Policy` and `X-Frame-Options`
   (`SAMEORIGIN`) reach the browser, and the `CONTENT_SECURITY_POLICY` field of the service has
   no effect. `X-Frame-Options` comes from XO itself, not from BunkerWeb. To let another site
-  show XO in a frame: type `Vary` in `KEEP_UPSTREAM_HEADERS` (a field cleared in easy mode
-  keeps the template value), type `frame-ancestors https://portal.example.org` in
+  show XO in a frame: type `Vary` in `KEEP_UPSTREAM_HEADERS` (on BunkerWeb 1.6.17 a field
+  cleared in easy mode keeps the template value `*`; on 1.6.20 clearing it has the same effect
+  as `Vary`), type `frame-ancestors https://portal.example.org` in
   `CONTENT_SECURITY_POLICY`, and in the **Advanced** tab, **Headers**, set `X-Frame-Options`
   to the empty choice. BunkerWeb's policy then replaces XO's own, which lists the scripts XO
   may load. `PERMISSIONS_POLICY` works as it is.

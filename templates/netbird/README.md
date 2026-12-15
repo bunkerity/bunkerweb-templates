@@ -83,6 +83,11 @@ including the dashboard and API. Keep connection limits appropriate for clients 
 partial body and then stall. If you previously raised the global
 `CLIENT_BODY_TIMEOUT` solely for NetBird, restore its previous value after the snippet takes
 effect and an idle peer stays connected. Check other services that may rely on the global value.
+On BunkerWeb 1.6.20, leave `CLIENT_BODY_TIMEOUT` of this service at the global value. A different
+value renders the directive a second time in the same server block as the snippet, and nginx
+rejects the whole configuration with `"client_body_timeout" directive is duplicate`. The web UI
+still saves the value. BunkerWeb keeps running the previous configuration, and no other change,
+for any service, is applied until you set the value back to the global one.
 
 ## Settings
 
