@@ -1,0 +1,25 @@
+TEMPLATE_GUIDE.md
+  s_f3c960ae9f70eb::t_cc86ca3707f372 5-21
+CONTRIBUTING.md
+  s_f3c960ae9f70eb::t_22bb1d9ea35f78 17
+CHANGELOG.md
+  s_f3c960ae9f70eb::t_c5e7b839824324 8
+AGENTS.md
+  s_f3c960ae9f70eb::t_2a95ced725017d 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a1502d57acc4d71c4118a92183189f3691933c2b",
+  "prompts": {},
+  "sessions": {
+    "s_f3c960ae9f70eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "083ec775-e193-4026-b9f5-2566adb5fa33",
+        "model": "unknown"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
