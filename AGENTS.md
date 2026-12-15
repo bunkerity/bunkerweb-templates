@@ -79,3 +79,4 @@ For new templates, provide the commands you used to test imports or reverse prox
 - [BunkerWeb templates documentation](https://docs.bunkerweb.io/latest/concepts/#templates)
 - `TEMPLATE_GUIDE.md` for detailed template authoring specification
 - `CONTRIBUTING.md` for full contribution workflow
+- [`bunkerweb-template` skill](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-template) for agents that write, review or update templates; `TEMPLATE_GUIDE.md` stays the source of truth

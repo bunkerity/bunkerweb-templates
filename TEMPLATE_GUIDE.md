@@ -2,6 +2,23 @@
 
 Use this guide when creating or updating templates for **bunkerweb-templates**. Following these expectations keeps every template clear, consistent, and easy to maintain.
 
+## Using an AI agent
+
+The `bunkerweb-template` skill in [bunkerity/bunkerweb-skills](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-template) helps an AI coding agent write, review or update a template. This guide stays the source of truth, and the skill follows it.
+
+Any agent that supports [skills.sh](https://skills.sh) can install just this skill:
+
+```bash
+npx skills add bunkerity/bunkerweb-skills --skill bunkerweb-template
+```
+
+In Claude Code, install the plugin instead:
+
+```text
+/plugin marketplace add bunkerity/bunkerweb-skills
+/plugin install bunkerweb@bunkerweb
+```
+
 ## Template Essentials
 
 Each template lives under `templates/<template-name>/` and should contain:
