@@ -366,6 +366,7 @@ CRS gives to that setup rule.
 | `9882000` | `seafile` |
 | `9883000` | `ciso-assistant` |
 | `9884000` | `passbolt` |
+| `9885000` | `redmine` |
 
 ### Rule form
 
