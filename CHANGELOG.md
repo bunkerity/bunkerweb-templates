@@ -5,6 +5,8 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+## Templates release v0.12 - 2026-12-21
+
 - [@TheophileDiot] Update the CISO Assistant template to CISO Assistant 4.5.0 (tested on BunkerWeb 1.6.20 and OWASP CRS 4.30): the portal page save and rename accept the 4.5.0 multipart forms, the lists of terms, the statement of applicability export and the AI chat widget queries get narrow CRS exceptions (rules `9883122` to `9883124` and `9883403`), BunkerWeb adds the sandbox and nosniff headers on the two MCP paths, and the README now says exactly which `../` searches are refused.
 
 ## Templates release v0.11 - 2026-12-21
