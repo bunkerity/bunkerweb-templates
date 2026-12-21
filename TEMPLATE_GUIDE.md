@@ -368,6 +368,7 @@ CRS gives to that setup rule.
 | `9884000` | `passbolt` |
 | `9885000` | `redmine` |
 | `9886000` | `proxmox-ve` |
+| `9887000` | `zimbra` |
 
 ### Rule form
 

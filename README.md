@@ -109,6 +109,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/ntfy.svg" align="absmiddle" alt="" width="24" height="24" /> [ntfy](templates/ntfy/) | Push notification template with publish and subscribe tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Synapse](templates/synapse/) | Matrix homeserver template with well-known delegation |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Tuwunel](templates/tuwunel/) | Matrix homeserver reverse proxy with WebSocket and delegation |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/zimbra.svg" align="absmiddle" alt="" width="24" height="24" /> [Zimbra](templates/zimbra/) | Mail and calendar template with web client, upload and CalDAV or CardDAV routes |
 
 ### Network and infrastructure
 
