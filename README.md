@@ -116,6 +116,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/netbird.svg" align="absmiddle" alt="" width="24" height="24" /> [NetBird](templates/netbird/) | Self-hosted template with gRPC and websocket routing |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/pi-hole.svg" align="absmiddle" alt="" width="24" height="24" /> [Pi-hole](templates/pi-hole/) | Reverse proxy template with admin UI and API tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/proxmox.svg" align="absmiddle" alt="" width="24" height="24" /> [Proxmox VE](templates/proxmox-ve/) | Hypervisor web interface template with console and API tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/xen-orchestra.svg" align="absmiddle" alt="" width="24" height="24" /> [Xen Orchestra](templates/xen-orchestra/) | Reverse proxy template with WebSocket and rate limiting defaults |
 
 ### Media, search and personal apps

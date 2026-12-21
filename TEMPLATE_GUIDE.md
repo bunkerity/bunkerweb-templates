@@ -367,6 +367,7 @@ CRS gives to that setup rule.
 | `9883000` | `ciso-assistant` |
 | `9884000` | `passbolt` |
 | `9885000` | `redmine` |
+| `9886000` | `proxmox-ve` |
 
 ### Rule form
 
