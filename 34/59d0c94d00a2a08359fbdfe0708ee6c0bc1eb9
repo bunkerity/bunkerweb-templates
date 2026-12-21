@@ -1,0 +1,116 @@
+templates/proxmox-ve/README.md
+  s_84438fb0c9fbbc::t_e54c5602e9afaa 58-60,65-66
+  s_d441116ea4f8a3::t_796f52266c6a8f 151-153
+  s_91b7b7d94b3657::t_f32078b617fb16 47-48,52-57,80,130
+  s_84438fb0c9fbbc::t_f468fb11ab71ac 1-32,36,40-46,50-51,61-64,67-79,81-102,111-118,125-126,137-140,145,158-162,170-174,181-197,204-211,221-223,230,233,238-260,296-301
+  s_84438fb0c9fbbc::t_4ec2007e40ef6b 224-229,231-232
+  s_84438fb0c9fbbc::t_5a755bf2f97a12 261-276,293-294
+  s_7485cf04913aa7::t_62280fa4a48a25 180,234-237,278,283-286,292,295
+  s_91b7b7d94b3657::t_c6354a8d148412 134-136,141-144,146-150,157,163-169
+  s_f29a800b3bb7e9::t_49a85308dfc175 119-124,127-129
+  s_84438fb0c9fbbc::t_547d424c86770a 277,287-288
+  s_91b7b7d94b3657::t_3a638215afdfe1 198-203,212-220
+  s_d441116ea4f8a3::t_a6a483f2e50824 154-155
+  s_f29a800b3bb7e9::t_cce14f395412d5 156
+  s_84438fb0c9fbbc::t_ee4b070e6b398d 103-110
+  s_91b7b7d94b3657::t_83cab293be78df 49
+  s_91b7b7d94b3657::t_96f42d01e01d9e 279-282
+  s_d441116ea4f8a3::t_b487b78ec63415 289-291
+  s_84438fb0c9fbbc::t_9a97443dad502e 131-133
+  s_91b7b7d94b3657::t_1fa70d7fe7f2b0 33-35,37-39,175-179
+templates/proxmox-ve/configs/modsec-crs/proxmox-ve_notes_false_positives.conf
+  s_91b7b7d94b3657::t_5dc759832d538a 12-15
+  s_84438fb0c9fbbc::t_50422bb285783c 1-4,10-11,23-33,35-50,52-56
+  s_91b7b7d94b3657::t_b3ba5bf7d2e956 16-22,34,51
+  s_91b7b7d94b3657::t_166d3f9862595f 5-9
+templates/proxmox-ve/configs/modsec-crs/proxmox-ve_ui_false_positives.conf
+  s_91b7b7d94b3657::t_b3ba5bf7d2e956 5-8
+  s_84438fb0c9fbbc::t_50422bb285783c 1-4,9-47
+TEMPLATE_GUIDE.md
+  s_84438fb0c9fbbc::t_bd9a339f7a3548 370
+templates/proxmox-ve/configs/modsec-crs/proxmox-ve_comments_false_positives.conf
+  s_84438fb0c9fbbc::t_e862409b01f27d 1-4,11-12,23-34,36-51,53-57
+  s_91b7b7d94b3657::t_5dc759832d538a 6-7
+  s_91b7b7d94b3657::t_b3ba5bf7d2e956 5,8,13-22,35,52
+  s_91b7b7d94b3657::t_d09405455a11ec 9-10
+CHANGELOG.md
+  s_4f5a0a03fe6885::t_b7b9a08439789b 8
+templates/proxmox-ve/template.json
+  s_91b7b7d94b3657::t_6110634ea9f89d 71,76
+  s_84438fb0c9fbbc::t_30b55b26aed3b7 1-15,17-49,51-70,72-75,77-80,82-85
+  s_84438fb0c9fbbc::t_34ffbadfcba763 16,50,81
+README.md
+  s_84438fb0c9fbbc::t_bd9a339f7a3548 119
+templates/proxmox-ve/configs/modsec-crs/proxmox-ve_passwords_false_positives.conf
+  s_689975a515a96b::t_c54ab65b14a716 1,5-6,10,20-27,29-41,43-44,60-62
+  s_84438fb0c9fbbc::t_f5180cac239ca3 2-4
+  s_91b7b7d94b3657::t_b3ba5bf7d2e956 7
+  s_84438fb0c9fbbc::t_1ad19e47e4f1c2 45-56,58-59
+  s_84438fb0c9fbbc::t_a58c7243b791b9 11-14,18-19,28,42,57
+  s_91b7b7d94b3657::t_d09405455a11ec 8-9
+  s_84438fb0c9fbbc::t_7b420d25425ae8 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3459d0c94d00a2a08359fbdfe0708ee6c0bc1eb9",
+  "prompts": {},
+  "sessions": {
+    "s_4f5a0a03fe6885": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e1a986e-6a08-46e6-b846-87ffda342df4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_689975a515a96b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b37-f0b9-79a0-a24a-315a2a009b7c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_7485cf04913aa7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8c129ce-e8a9-4bc2-b447-695a12cf62da",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_84438fb0c9fbbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba3107d9-04da-4e03-a054-bc53f1a7301f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_91b7b7d94b3657": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8162a293-be6b-4592-a013-7830bf8f90f4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_d441116ea4f8a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "30c73b80-4418-49e4-ab9b-e513cca9fc59",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_f29a800b3bb7e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba20877e-093e-4ead-b91f-45a1808b94f5",
+        "model": "unknown"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
