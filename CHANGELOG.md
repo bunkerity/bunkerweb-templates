@@ -5,6 +5,8 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+- [@TheophileDiot] Update the CISO Assistant template to CISO Assistant 4.5.0 (tested on BunkerWeb 1.6.20 and OWASP CRS 4.30): the portal page save and rename accept the 4.5.0 multipart forms, the lists of terms, the statement of applicability export and the AI chat widget queries get narrow CRS exceptions (rules `9883122` to `9883124` and `9883403`), BunkerWeb adds the sandbox and nosniff headers on the two MCP paths, and the README now says exactly which `../` searches are refused.
+
 ## Templates release v0.11 - 2026-12-21
 
 - [@TheophileDiot] Add the Zimbra template (tested on BunkerWeb 1.6.20 and OWASP CRS 4 (4.30) with Zimbra 10.1.21 FOSS): the web client's SOAP bodies read as JSON (they carry an XML content type), its own XML calls (preferences, signatures, folder and calendar sharing, external POP3 and IMAP accounts, folder names) let through only when the whole body has the exact shape of one of them, with the text a user types free apart from script markup and expression syntax (`403`), CRS exceptions for mail, calendar, contact, filter and search text that apply only when the method, the route, the query string and the content of the body match the call (the call names, not the URL, decide what Zimbra runs), CRS exceptions bound to the route and the method for attachments, briefcase files, CalDAV and CardDAV writes, file downloads that quote error messages and long random sign-in and change-password passwords (rules `9887100` to `9887500`), and method, body limit, request rate and error handling settings measured on the app.

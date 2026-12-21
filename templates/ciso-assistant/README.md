@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/BunkerWeb-1.6.20-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.20" />
   <img src="https://img.shields.io/badge/OWASP_CRS-4.30-0b5577?labelColor=1d6f93&style=flat" alt="OWASP CRS 4.30" />
-  <img src="https://img.shields.io/badge/CISO_Assistant-4.4.1-248651?labelColor=1d6f93&style=flat" alt="CISO Assistant 4.4.1" />
+  <img src="https://img.shields.io/badge/CISO_Assistant-4.5.0-248651?labelColor=1d6f93&style=flat" alt="CISO Assistant 4.5.0" />
 </p>
 
 <p align="center">
@@ -37,14 +37,14 @@ exception. It also sets the proxy, cookie, header and limit values that the appl
 | Fact        | Value                                                                       |
 | ----------- | --------------------------------------------------------------------------- |
 | Template id | `ciso-assistant`                                                            |
-| Tested with | BunkerWeb 1.6.20, OWASP CRS 4.30, CISO Assistant Community v4.4.1          |
+| Tested with | BunkerWeb 1.6.20, OWASP CRS 4.30, CISO Assistant Community v4.5.0 (v4.4.1 for the rest, see Validation) |
 | Configs     | 5 (modsec-crs)                                                              |
 | Rule ids    | `9883000` to `9883999`                                                      |
 | Upstream    | `http://frontend:3000` (web interface) and `http://backend:8000` (`/api/`)  |
 
 ## Prerequisites
 
-- CISO Assistant Community v4.4.1 running with the `frontend`, `backend` and `huey` containers and a
+- CISO Assistant Community v4.5.0 (or v4.4.1, see [Validation](#validation)) running with the `frontend`, `backend` and `huey` containers and a
   PostgreSQL database, as in the upstream Docker Compose file. The Enterprise edition, the Kafka
   dispatcher and the n8n node were not tested.
 - BunkerWeb on the same Docker network as the `frontend` and `backend` containers (and `mcp`, if you
@@ -152,7 +152,8 @@ frontend log shows `ECONNREFUSED`. Wait for the backend to log that gunicorn is 
 
 ## Settings
 
-Each value below was measured on CISO Assistant v4.4.1 behind BunkerWeb 1.6.20 in blocking mode.
+Each value below was measured on CISO Assistant v4.4.1 behind BunkerWeb 1.6.20 in blocking mode. The
+headers of the MCP paths were measured again on v4.5.0.
 
 ### Upstream and proxy
 
@@ -164,6 +165,7 @@ Each value below was measured on CISO Assistant v4.4.1 behind BunkerWeb 1.6.20 i
 | `REVERSE_PROXY_READ_TIMEOUT`, `_2`                            | `120s`                                      | Loading the demo data takes 64 to 73 seconds. At the default `60s` the request answered `504` after 60 seconds. The backend's own limit is 100 seconds per request (gunicorn).                                                                                                  |
 | `PROXY_BUFFER_SIZE`, `PROXY_BUFFERS`, `PROXY_BUSY_BUFFERS_SIZE` | `16k`, `8 16k`, `32k`                       | The values of the upstream Compose file for BunkerWeb. The three go together.                                                                                                                                                                                                  |
 | `REVERSE_PROXY_INTERCEPT_ERRORS`                              | `no`                                        | Keeps the JSON errors of the API and the `401` of the MCP server with its `WWW-Authenticate` header. With `yes`, BunkerWeb replaces them with its HTML page and OAuth clients cannot read them.                                                                                  |
+| `REVERSE_PROXY_HEADERS_CLIENT_4` and `_5`                       | `Content-Security-Policy sandbox always;X-Content-Type-Options nosniff always` | BunkerWeb adds both headers itself on the MCP paths (the upstream MCP guide asks the proxy to), so they do not depend on the MCP server. The MCP server sends the same two, and the client receives each of them twice with the same value. The web interface and the API do not get them: `sandbox` there would break the application. |
 
 ### Requests, uploads and limits
 
@@ -240,7 +242,7 @@ the other areas keep working, and the pages of that area get a `403` again when 
 | `ciso-assistant_forms_false_positives.conf`     | `9883100` to `9883143`                  | Create and edit forms, inline edits, search boxes, metric names, values and formulas, comments | `CRS exclusions - forms, comments and search`  |
 | `ciso-assistant_signin_false_positives.conf`    | `9883261` to `9883267`                  | Passwords, single sign-on returns, the General settings page               | `CRS exclusions - sign in and settings`        |
 | `ciso-assistant_documents_false_positives.conf` | `9883300` to `9883340`                  | Policy documents, library drafts, portal, evidence, documents, upload names | `CRS exclusions - documents, evidence and files` |
-| `ciso-assistant_api_false_positives.conf`       | `9883380` to `9883402`                  | REST clients, MCP sign-in, workflow hooks, AI chat                         | `CRS exclusions - REST clients, assistants and chat` |
+| `ciso-assistant_api_false_positives.conf`       | `9883380` to `9883403`                  | REST clients, MCP sign-in, workflow hooks, AI chat                         | `CRS exclusions - REST clients, assistants and chat` |
 | `ciso-assistant_responses_false_positives.conf`   | `9883500`, `9883501`                    | Response checks on pages that repeat stored text                           | `CRS exclusions - response checks`             |
 
 The first column of the table below gives the short name of the file of each rule (`forms` is `ciso-assistant_forms_false_positives.conf`).
@@ -249,8 +251,10 @@ The first column of the table below gives the short name of the file of each rul
 | ---- | ------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `forms` | `9883100`, `9883101`      | `POST` to a web page other than Settings, no query copy of the argument                                                         | `__superform_json` (every create and edit form), plus three raw-body checks (`944100`, `944110`, `944130`) | Every other argument, the query string, other methods, `/api/`, `/fe-api/`, and a value that does not start with `[`. A NUL byte. |
 | `forms` | `9883110`, `9883111`, `9883112` | `POST` to seven inline edit paths and `PATCH /fe-api/user-preferences`, content type `text/plain`          | content type (and the body checks of the seven inline edits; the preferences body is read as JSON and inspected) | Every other path and content type. See the limit below.                          |
-| `forms` | `9883120`                 | `GET` of a list page or its autocomplete                                                                    | `search`                               | A second `search`, other arguments, paths with dots. `../` and `${jndi:` are refused.     |
-| `forms` | `9883121` | `GET /fe-api/metrology/similar-definitions` | `name` | A second `name`, the `category`, the rest of the query string, other methods and other routes. `../` and `${jndi:` are refused. |
+| `forms` | `9883120`                 | `GET` of a list page or its autocomplete                                                                    | `search`                               | A second `search`, other arguments, paths with dots. `${jndi:` and a parent folder path after a slash (`a/../b`) are refused; see the limit "A search with `../`". |
+| `forms` | `9883121` | `GET /fe-api/metrology/similar-definitions` | `name` | A second `name`, the `category`, the rest of the query string, other methods and other routes. `${jndi:` and a parent folder path after a slash (`a/../b`) are refused. |
+| `forms` | `9883122`, `9883123` | `POST` multipart to `/terminologies/<list>` with `?/create` or `?/update` (v4.5.0) | `name` (create), `payload` (update, a JSON text) | On create: the colour, the `id`, every other field, the query string and other routes. On update the colour travels inside `payload`, so it is skipped with the rest of that text. The `reorder` and `delete` actions are not touched. |
+| `forms` | `9883124` | `GET /reports/soa/results/export` (v4.5.0) | `organization`, `standard`, `scope`, `version`, `certificate`, `contact` | Every other argument, a parent folder path after a slash, other methods and other routes. |
 | `forms` | `9883130`                 | `POST`, `PUT`, `PATCH` on `/fe-api/metrology/...`                                                           | `formula` (four function checks only)  | Every other field, and every other check on the formula.                                  |
 | `forms` | `9883140`                 | `POST`, `PATCH` on `/fe-api/comments`                                                                       | `body`, plus four raw-body checks (`921110`, `944100`, `944110`, `944130`) | Every other field.                                                                        |
 | `forms` | `9883141` | `POST` on `/fe-api/metrology/record-value` | `observation`, plus the same four raw-body checks as the comment box (the observation is free text in the body, as the comment is) | The value, the period and every other field. |
@@ -259,15 +263,16 @@ The first column of the table below gives the short name of the file of each rul
 | `signin` | `9883262` to `9883267`    | Password pages, OpenID Connect callback (`GET`), SAML ACS (`POST`)                                           | `password`, `new_password`, `old_password`, `confirm_new_password`, `state`, `code`, `SAMLResponse` | Every other argument of those paths. The three token values must be made of token or base64 characters, and the request must carry one argument of that name (a second `state`, `code` or `SAMLResponse` keeps every check). |
 | `documents` | `9883300`                 | `POST` on `/policies/<id>/document` (JSON)                                                                  | `content`, `change_summary`, plus three raw-body checks (`944100`, `944110`, `944130`) | The revision id and the other fields.                                                     |
 | `documents` | `9883310`, `9883311`, `9883312` | The library drafts editor: details, objects, framework save (`PATCH`)                                      | description, copyright, annotation, object name; every argument of the body for the save (`9883312`); plus three raw-body checks on each | The framework save needs exactly one query argument in total (`framework_urn`, safe characters), a JSON body with the action `save-draft` and the JSON content type. |
-| `documents` | `9883320`, `9883321`      | Portal editor `POST` `?/saveContent` and `?/updateMeta`                                                     | `payload`, `name`, plus three raw-body checks | Every other field.                                                                        |
+| `documents` | `9883320`, `9883321`      | Portal editor `POST` `?/save` (v4.5.0, multipart) or `?/saveContent` (v4.4.1, form fields), and `?/updateMeta` (multipart or form fields) | `payload`, `name`, plus three raw-body checks | Every other field. |
 | `documents` | `9883330` to `9883334`    | Evidence create and edit, evidence revision, new document, data wizard import (multipart `POST`)             | `name`, `description`, `observation`, `mapping`, plus three raw-body checks on each | Every other field, other routes, other methods and content types.                    |
 | `documents` | `9883340`                 | `POST` multipart on the upload routes                                                                       | file name                              | Everything else, including a traversal sequence in the file name.                         |
 | `api` | `9883380`, `9883381` | REST clients with a token: `POST`, `PUT`, `PATCH` on the model paths under `/api/` (this includes the writes to `/api/metrology/builtin-metric-samples/`) and on `/mcp`, JSON or form content type | every argument of the body (`9883380`), and four raw-body checks (`9883381`) | A request with a query string argument. The settings, sign-in, single sign-on, identity, backup, import, webhook, integration and workflow hook paths are left out of these two rules. |
 | `api` | `9883382`, `9883383` | Webhook endpoints, audit sinks, integration settings and import mappings | `name`, `description` and `ref_id` only (`9883382`); the field names of the credentials path (`9883383`) | The address, secret, headers, credentials and mapping keep every check. |
 | `api` | `9883396`, `9883397` | `POST` of JSON to a workflow hook (`/api/workflows/hooks/<id>/<node>/<secret>/`) or an integration hook (`/api/integrations/webhook/<id>/`), no query string | every argument of the body (`9883396`), and four raw-body checks (`9883397`) | Every other check, including `931100` on an address in a value. |
 | `api` | `9883398`, `9883399` | `POST` of a question to an AI chat session | `json.content` only (`9883398`); raw-body checks of the whole request (`9883399`) | Every other field of the chat routes. |
+| `api` | `9883403` | `POST` of a question to an AI chat session, the `widget_query` object (v4.5.0) | `json.widget_query.search`, `.linked_to`, `.domain` | The model name and every other field of the query and of the message, and a query string argument. |
 | `api` | `9883400`, `9883401` | `POST` that creates or attaches an object from a chat answer | every argument of the body (`9883400`), and four raw-body checks (`9883401`) | A request with a query string argument. |
-| `api` | `9883390` to `9883392`    | OAuth registration, sign-in and token steps of the MCP server                                               | `redirect_uri`, `redirect_uris`        | Other arguments and paths. An address in any other field is still refused.                |
+| `api` | `9883390` to `9883392`    | OAuth registration, sign-in and token steps of the MCP server                                               | `redirect_uri`, the first five addresses of `redirect_uris` | Other arguments and paths. A sixth address in `redirect_uris`, or an address in any other field, stays checked. |
 | `api` | `9883394`, `9883395`      | `POST` of a file to the upload paths of the API                                                             | content type, content length           | Every other path.                                                                         |
 | `api` | `9883402` | Any method on `/api/metrology/builtin-metric-samples/` | the request path | Only check `932260` is off, only for the path. CRS 4.30 reads the path for command names and the word `builtin` in the route name matched. For this rule the arguments keep every check; a write with a token on that path is also covered by `9883380`, as its row says. |
 | `responses` | `9883500`, `9883501`      | Responses of the web interface (`GET`, `POST`, `PATCH`) and of the API                                         | the leak checks on the response body     | Everything else.                                                                          |
@@ -312,7 +317,7 @@ template.
   `SAMLResponse` argument: a request with a second argument of the same name keeps every check.
 - On the pages and API routes of the `responses` file, the CRS no longer checks the response body for
   leaked errors, SQL messages or source code. Request checks stay on.
-- A search that contains `../` or `${jndi:` is refused on every list page.
+- A search that holds a `${jndi:` lookup, or a `../` after a slash, is refused on every list page. A search that starts with `../` is not, and the application reads it as plain text (see the known limits).
 - The WAF cannot read inside a SAML response, and the SAML rule only skips the injection checks for a
   value that is base64 text.
 
@@ -325,7 +330,9 @@ assistants (MCP)**: `/mcp` and `/.well-known/oauth-protected-resource` go to `ht
 `/.well-known/oauth-authorization-server` goes to the backend. BunkerWeb strips the `Cookie` header
 before it reaches the MCP container (the application cookies never arrive there), hides `Upgrade`,
 `Set-Cookie` and `Service-Worker-Allowed` in the responses, and the MCP server sends `Content-Security-Policy:
-sandbox` itself.
+sandbox` itself. BunkerWeb also adds `Content-Security-Policy: sandbox` and
+`X-Content-Type-Options: nosniff` on both MCP paths (`REVERSE_PROXY_HEADERS_CLIENT_4` and `_5`), as the
+upstream MCP guide asks, so a compromised MCP server cannot drop them.
 
 - Without the `mcp` container, those two paths answer `502` and nothing else is affected. On 1.6.20
   the web UI cannot clear these template values (a cleared field saves nothing, and raw mode refuses
@@ -392,8 +399,8 @@ PostgreSQL, memcached, Keycloak and the MCP container. The service ran the templ
   Playwright 1.65.2 on the workstation through an SSH tunnel, because the runner image had been removed
   from the VPS by then. Each of the five, with what was run:
   - `open-redirect` stops at the first encoded dot-dot sequence, which the CRS refuses (rules `930100`
-    and `930110`). This is a WAF refusal, the limit "a search with `../`" documents, and it was not run
-    again without the WAF.
+    and `930110`). This is a WAF refusal of a dot-dot sequence after a slash (the limit "A search with
+    `../`" documents what the search box refuses), and it was not run again without the WAF.
   - `domain-import` waits for a network idle state on its first line and fails at its time limit. A
     copy with that line replaced by a wait for the hydrated page (`body[data-hydrated="true"]`) passes
     (2 of 2 tests) through BunkerWeb with the shipped limits. It was not run with the WAF off or
@@ -421,7 +428,7 @@ PostgreSQL, memcached, Keycloak and the MCP container. The service ran the templ
   the run. The recorded differences:
   - the body of `PATCH /fe-api/user-preferences` is inspected (six rows expected it not to be, the
     attack text was refused with a `403`; see "Cost of the exceptions");
-  - a search with `../` or `${jndi:` is refused, as documented, and so is a search on a route outside
+  - a search with `${jndi:` is refused, and so is a search on a route outside
     the list pages;
   - the formula of the live preview passes only for the four function checks, and an attack text in
     it is refused;
@@ -493,6 +500,54 @@ mode, rendered files equal to the repository files):
 - The two probe runs counted as `403` also include the answers of the bad behavior ban after ten refusals in
   a minute; those rows were repeated after lifting the ban, paced at one request every 16 seconds.
 
+Fourth round, on 2026-12-21 on BunkerWeb 1.6.20 (split layout, CRS 4.30, `SECURITY_MODE=block`) with CISO
+Assistant Community v4.5.0. The template was imported through the CRS-protected web UI, the service was
+created in easy mode, and the SHA-256 of the files of this folder was recorded before each round. The five
+files in the BunkerWeb container, with the template loaded as a plugin from the CISO Assistant Compose files,
+have the same SHA-256 as this folder. This round covered what changed between v4.4.1 and v4.5.0, with
+scripted browser requests (the page's own `fetch` calls) that carried shell, SQL, script, `${jndi:` and path
+text. It did not run the upstream Playwright suite on v4.5.0, so the file list of the first round above is
+still the v4.4.1 one.
+
+- On v4.5.0 the template needed four changes. Before each one the log named the checks (`403`), and after
+  it the same request answered `200` (or the application's own answer) on a service created from the new import:
+  - the portal page save (`?/save`, now multipart) and the rename (`?/updateMeta`, now multipart): rules
+    `9883320` and `9883321` match both forms (v4.4.1 `?/saveContent`, `application/x-www-form-urlencoded`,
+    still matches);
+  - the lists of terms (`/terminologies/<list>`, create and rename): rules `9883122` and `9883123`;
+  - the export window of the statement of applicability (six texts in the query string): rule `9883124`;
+  - the widget query of the AI chat: rule `9883403`.
+- Each new rule was also probed with attack text in the neighbouring places: another field of the same
+  request, the colour of a new term, the `id`, the `delete` and `reorder` actions, a query string argument, the model
+  name and the status of a widget query, and the same field on another route. All of them answered `403`.
+  Stored names with script, SQL and `${jndi:` text show as text on the list page and no script ran.
+- Not covered by a change: the portal documents page (`upload`, `publish`, `sync`, `setAccess`) passes
+  with plain titles and versions. A command or a query in the title of a document typed in the portal
+  page's own upload box, or in the title or version of a published document, answers `403` (see the
+  known limits). The Word report of a quick form, the file route of the portal documents and the trust
+  center links `/trust/access/<token>` and `/public/access/<token>` were requested without a record behind
+  them: the WAF raised no check (`404` from the application on 100 random tokens per path), but the
+  content of a real report, document or personal link was not read.
+- `REVERSE_PROXY_HEADERS_CLIENT_4` and `_5` were added and proved on the UI-imported template: the two MCP
+  paths answer with `Content-Security-Policy: sandbox` and `X-Content-Type-Options: nosniff` twice each
+  (the MCP server and BunkerWeb), the other paths of the application carry neither `sandbox` nor a doubled header.
+- MCP sign-in (dynamic client registration, consent, token) and calls of `get_security_advisories`
+  (security text in the search), `create_security_advisory` and `record_metric_value` passed on v4.5.0
+  through rules `9883380` and `9883381`.
+- Single sign-on against Keycloak 26.3.0: SAML and OpenID Connect sign-in pass (rules `9883262` to
+  `9883267` still match what the application posts). The new **Redirect to the identity provider
+  automatically** option sends `/login?next=...` to the provider and leaves a plain `/login` on the form.
+  The new SAML option **Use the NameID as the email address whatever its format** makes a provider that
+  sends the e-mail address in a name ID of the `username` format work (Keycloak default); with the box clear
+  the sign-in ended on the login page and the backend logged `User does not exist`.
+- The backend sends `Cross-Origin-Opener-Policy: unsafe-none` on the pages under `/api/identity/o/`,
+  `/api/iam/sso/`, `/api/accounts/oidc/` and `/api/accounts/saml/`, and BunkerWeb passes it to the browser
+  unchanged; every other page keeps `same-origin`.
+- The web interface never calls the `_allauth` password and account paths that the application answers with
+  `404`; sign-in calls `/api/_allauth/app/v1/auth/login` only.
+- The AI chat was not run with a model. The widget query rule was proved on the request side only
+  (the application answered `400 Unknown model` to the probe model name, which is after the WAF).
+
 ## Known limits
 
 Each of these was measured. A row marked "kept on purpose" is a check left active: the request is
@@ -500,13 +555,14 @@ refused by the WAF and the text above says how to work around it.
 
 | Case | What happens | Why, and what to do |
 | ---- | ------------ | ------------------- |
-| A search with `../` or `${jndi:` | `403` | Kept on purpose. The search box refuses a parent folder path and a JNDI lookup. Search for the words around them. |
+| A search with a JNDI lookup (`${jndi:`), or with `../` after a slash (`a/../etc`, `/../etc`, `see ../../etc/hosts`) | `403` | Kept on purpose: the checks of the whole address stay on, and so does the log4shell check. A search that starts with the dots (`../etc`, `..%2Fetc`, `%2e%2e%2fetc`, `..\etc`) or ends with them (`etc/..`) is not refused: the application matches it as text against its records and answers `200` with an empty list. Search for the words around a path. |
 | A NUL byte in a form field, a comment or a metric field | `403` | Kept on purpose (rule `920270`). The rules for REST clients, hooks, the AI chat, policy documents, library drafts, the portal and evidence create and edit also remove `920270` on their fields (see the lists above). |
 | An attack in the query string of a save | `403` | Kept on purpose. A query string argument switches the REST exceptions off for that request, so call the API without one. The framework save of the library editor needs exactly one query argument in total (`framework_urn`), a JSON body and the JSON content type; any other query argument keeps every check. |
 | A raw CSV upload with the form content type | `403` | `curl --data-binary` sends `application/x-www-form-urlencoded`, which the CRS parses as arguments. Send `Content-Type: application/octet-stream`. |
 | An address with an IP in a link field (for example a metadata address) | `403` | Kept on purpose: rule `931100` is not removed from the model fields. |
 | A cloud metadata address written with non-ASCII digits in an LLM address field of the General settings | accepted for fullwidth digits, fullwidth dots and Arabic-Indic digits; `403` for the ideographic full stop and circled digits | CRS 4.30 does not match the accepted forms. Rule `9883261` keeps `934110` on for the others, as long as the form still holds the default `http://localhost:11434`. With the chat on, the backend fetches `<API base URL>/models`; it cannot request the non-ASCII forms (the HTTP client refuses them as invalid host names), but it does request `127.1` and private addresses, which the WAF accepts. |
 | A system prompt or model name with a command, a query, a script tag or `../` in Settings, General | `403` | Kept on purpose: only check `934110` is off on that page. Write the prompt in words, or add the ids the log shows (see "Add a check id to a rule"). |
+| A command or a query in the title of a document typed in the portal page's own upload box, or in the title or the version of a published portal document | `403` | Kept on purpose: those fields are not in any exception. Plain titles, colons, parentheses and quotes pass. Give the document a title in words. |
 | Evidence above 50,000,000 bytes | `413` from the frontend | `BODY_SIZE_LIMIT` (see Settings). |
 | Restore above 55 MB | `413` | Raise `MAX_CLIENT_SIZE` and `BODY_SIZE_LIMIT` together and give the backend more memory (the 60 MB test file restored with 3 GB). |
 | Export of a populated instance | `500` | The backend ran out of memory: the export failed at a 1.6 GB limit, and again at 3 GB with 12 libraries and 6 audits loaded (the container was killed); the same button on a 16.8 MB dataset worked at 3 GB. Not the WAF. Memory needs grow with the data, so 3 GB is not a minimum or a promise: size the limit for your own export, and for restore as well. |
