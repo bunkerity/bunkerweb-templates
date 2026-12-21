@@ -1,0 +1,77 @@
+{
+  "id": "passbolt",
+  "name": "Passbolt",
+  "settings": {
+    "SERVER_NAME": "passbolt.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://passbolt:80",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "SERVE_FILES": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE",
+    "LIMIT_REQ_RATE": "11r/s",
+    "LIMIT_REQ_URL_1": "^/resources\\.json$",
+    "LIMIT_REQ_RATE_1": "42r/s",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "1m",
+    "COOKIE_FLAGS_1": "csrfToken SameSite=Lax",
+    "REFERRER_POLICY": "same-origin"
+  },
+  "configs": [
+    "modsec-crs/passbolt_resources_false_positives.conf",
+    "modsec-crs/passbolt_keys_false_positives.conf",
+    "modsec-crs/passbolt_signin_false_positives.conf",
+    "modsec-crs/passbolt_v4_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Domains and TLS",
+      "subtitle": "Use the host name set in Passbolt's APP_FULL_BASE_URL. The apps and the extension need a trusted certificate.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Web service - Upstream and errors",
+      "subtitle": "Point to the Passbolt container. Error answers stay in Passbolt's own format, which the apps read.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "SERVE_FILES"
+      ]
+    },
+    {
+      "title": "HTTP - Methods, request rates and cookies",
+      "subtitle": "Review method access, the rate limits for bulk import and key rotation, and the CSRF cookie.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT",
+        "COOKIE_FLAGS_1",
+        "REFERRER_POLICY"
+      ]
+    },
+    {
+      "title": "CRS exclusions - passwords, sharing and groups",
+      "subtitle": "Without it, every create, import, password change, share to new users and new member of a group that has resources gets a 403, and other edits get one at random.",
+      "configs": ["modsec-crs/passbolt_resources_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - keys, session keys and rotation",
+      "subtitle": "Without it, creating, rotating or sharing a metadata key, storing session keys and upgrading resources get a 403.",
+      "configs": ["modsec-crs/passbolt_keys_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - sign in, setup and translations",
+      "subtitle": "Without it, account setup, recovery and sign-in get a 403 at random and the interface stays blank on its translation files.",
+      "configs": ["modsec-crs/passbolt_signin_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - resource type v4",
+      "subtitle": "Remove it once no client creates or edits a resource of type v4: rules 931100, 932130 and 934110 then read the address again, and rule 930120 the description.",
+      "configs": ["modsec-crs/passbolt_v4_false_positives.conf"]
+    }
+  ]
+}

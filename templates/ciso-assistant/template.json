@@ -1,0 +1,162 @@
+{
+  "id": "ciso-assistant",
+  "name": "CISO Assistant Community template with CRS exceptions for security text",
+  "settings": {
+    "SERVER_NAME": "ciso.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "EMAIL_LETS_ENCRYPT": "admin@example.com",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://frontend:3000",
+    "REVERSE_PROXY_READ_TIMEOUT": "120s",
+    "REVERSE_PROXY_URL_2": "/api/",
+    "REVERSE_PROXY_HOST_2": "http://backend:8000",
+    "REVERSE_PROXY_HEADERS_2": "Host $http_host",
+    "REVERSE_PROXY_READ_TIMEOUT_2": "120s",
+    "REVERSE_PROXY_URL_3": "/fe-api/chat/",
+    "REVERSE_PROXY_HOST_3": "http://frontend:3000",
+    "REVERSE_PROXY_BUFFERING_3": "no",
+    "REVERSE_PROXY_READ_TIMEOUT_3": "150s",
+    "PROXY_BUFFER_SIZE": "16k",
+    "PROXY_BUFFERS": "8 16k",
+    "PROXY_BUSY_BUFFERS_SIZE": "32k",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_URL_4": "/mcp",
+    "REVERSE_PROXY_HOST_4": "http://mcp:8001",
+    "REVERSE_PROXY_HEADERS_4": "Cookie \"\"",
+    "REVERSE_PROXY_HIDE_HEADERS_4": "Upgrade Set-Cookie Service-Worker-Allowed",
+    "REVERSE_PROXY_URL_5": "/.well-known/oauth-protected-resource",
+    "REVERSE_PROXY_HOST_5": "http://mcp:8001",
+    "REVERSE_PROXY_HEADERS_5": "Cookie \"\"",
+    "REVERSE_PROXY_HIDE_HEADERS_5": "Upgrade Set-Cookie Service-Worker-Allowed",
+    "REVERSE_PROXY_URL_6": "/.well-known/oauth-authorization-server",
+    "REVERSE_PROXY_HOST_6": "http://backend:8000",
+    "ALLOWED_METHODS": "GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS",
+    "MAX_CLIENT_SIZE": "55m",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "4194304",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/api/",
+    "LIMIT_REQ_RATE_1": "100r/s",
+    "LIMIT_CONN_MAX_HTTP2": "150",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 403 404 405 429 444",
+    "COOKIE_FLAGS_1": "csrftoken SameSite=Lax",
+    "COOKIE_FLAGS_2": "LOCALE SameSite=Lax",
+    "COOKIE_FLAGS_3": "show_first_login_modal SameSite=Lax",
+    "COOKIE_FLAGS_4": "from_login SameSite=Lax",
+    "COOKIE_FLAGS_5": "flash SameSite=Lax",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; frame-ancestors 'self';"
+  },
+  "configs": [
+    "modsec-crs/ciso-assistant_forms_false_positives.conf",
+    "modsec-crs/ciso-assistant_signin_false_positives.conf",
+    "modsec-crs/ciso-assistant_documents_false_positives.conf",
+    "modsec-crs/ciso-assistant_api_false_positives.conf",
+    "modsec-crs/ciso-assistant_responses_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Use the public hostname of CISO Assistant and your own e-mail. Turn Let's Encrypt off for a name that is not public.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT", "EMAIL_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Web service - Upstream server",
+      "subtitle": "Send the web interface to the frontend and the API to the backend, and keep the AI chat stream unbuffered.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "REVERSE_PROXY_URL_2",
+        "REVERSE_PROXY_HOST_2",
+        "REVERSE_PROXY_HEADERS_2",
+        "REVERSE_PROXY_READ_TIMEOUT_2",
+        "REVERSE_PROXY_URL_3",
+        "REVERSE_PROXY_HOST_3",
+        "REVERSE_PROXY_BUFFERING_3",
+        "REVERSE_PROXY_READ_TIMEOUT_3",
+        "PROXY_BUFFER_SIZE",
+        "PROXY_BUFFERS",
+        "PROXY_BUSY_BUFFERS_SIZE",
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
+      ]
+    },
+    {
+      "title": "Web service - Optional AI assistants (MCP)",
+      "subtitle": "Leave as is when you do not run the MCP container: the two paths then answer 502 and nothing else is affected.",
+      "settings": [
+        "REVERSE_PROXY_URL_4",
+        "REVERSE_PROXY_HOST_4",
+        "REVERSE_PROXY_HEADERS_4",
+        "REVERSE_PROXY_HIDE_HEADERS_4",
+        "REVERSE_PROXY_URL_5",
+        "REVERSE_PROXY_HOST_5",
+        "REVERSE_PROXY_HEADERS_5",
+        "REVERSE_PROXY_HIDE_HEADERS_5",
+        "REVERSE_PROXY_URL_6",
+        "REVERSE_PROXY_HOST_6"
+      ]
+    },
+    {
+      "title": "HTTP - CISO Assistant API constraints",
+      "subtitle": "Allow the methods the API uses and room for evidence files, libraries and form saves.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "MAX_CLIENT_SIZE",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ]
+    },
+    {
+      "title": "Security - Rate and connection limits",
+      "subtitle": "A page load fetches dozens of files, so the limits sit above the defaults. Scripts get a higher rate on the API.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_CONN_MAX_HTTP2"
+      ]
+    },
+    {
+      "title": "Security - Bad behavior",
+      "subtitle": "A form answers 400 when a field is not valid: stop counting 400 toward the one day ban.",
+      "settings": ["BAD_BEHAVIOR_STATUS_CODES"]
+    },
+    {
+      "title": "Security - Headers and exposure",
+      "subtitle": "Keep the cookies the web interface reads in JavaScript readable, and let the single sign-on form reach your provider.",
+      "settings": [
+        "COOKIE_FLAGS_1",
+        "COOKIE_FLAGS_2",
+        "COOKIE_FLAGS_3",
+        "COOKIE_FLAGS_4",
+        "COOKIE_FLAGS_5",
+        "CONTENT_SECURITY_POLICY"
+      ]
+    },
+    {
+      "title": "CRS exclusions - forms, comments and search",
+      "subtitle": "Without it, saving or searching text that quotes commands, paths or queries in a record, a comment, a metric value or a metric formula gets a 403.",
+      "configs": ["modsec-crs/ciso-assistant_forms_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - sign in and settings",
+      "subtitle": "Without it, some passwords, single sign on returns and the General settings Save get a 403.",
+      "configs": ["modsec-crs/ciso-assistant_signin_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - documents, evidence and files",
+      "subtitle": "Without it, policies, library drafts, the portal, evidence and documents that hold security text, or an upload name with a quote, get a 403.",
+      "configs": ["modsec-crs/ciso-assistant_documents_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - REST clients, assistants and chat",
+      "subtitle": "Without it, scripts, MCP assistants, workflow hooks and the AI chat get a 403 on records that hold security text.",
+      "configs": ["modsec-crs/ciso-assistant_api_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - response checks",
+      "subtitle": "Without it, pages and API lists that show stored error messages or code samples come back cut short.",
+      "configs": ["modsec-crs/ciso-assistant_responses_false_positives.conf"]
+    }
+  ]
+}

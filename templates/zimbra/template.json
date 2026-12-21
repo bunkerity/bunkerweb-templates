@@ -1,0 +1,69 @@
+{
+  "id": "zimbra",
+  "name": "Zimbra",
+  "settings": {
+    "SERVER_NAME": "mail.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "https://zimbra.example.com:443",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|OPTIONS|PUT|DELETE|PROPFIND|PROPPATCH|REPORT|MKCALENDAR|MKCOL|COPY|MOVE|LOCK|UNLOCK|ACL",
+    "MAX_CLIENT_SIZE": "10m",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "4194304",
+    "LIMIT_REQ_RATE": "20r/s"
+  },
+  "configs": [
+    "modsec-crs/zimbra_soap_format.conf",
+    "modsec-crs/zimbra_text_false_positives.conf",
+    "modsec-crs/zimbra_files_false_positives.conf",
+    "modsec-crs/zimbra_signin_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Domains and TLS",
+      "subtitle": "Use the public name of the mail server. Let's Encrypt is on: for a name that is not public, turn it off after the first save.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Web service - Upstream server",
+      "subtitle": "Point to the Zimbra proxy on port 443. Zimbra's own error answers stay readable for the web client.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
+      ]
+    },
+    {
+      "title": "HTTP - Methods, sizes and request rate",
+      "subtitle": "Allow the calendar and contact sync methods, room for large messages and a request rate that a page load and a busy mailbox stay under.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "MAX_CLIENT_SIZE",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT",
+        "LIMIT_REQ_RATE"
+      ]
+    },
+    {
+      "title": "CRS exclusions - SOAP body format",
+      "subtitle": "Reads the web client's JSON calls, accepts its own XML calls only in their exact shape, refuses script markup and expression syntax in the text of those calls and refuses any other body. Without it, the web client answers 400 on every message, search, contact and calendar save.",
+      "configs": ["modsec-crs/zimbra_soap_format.conf"]
+    },
+    {
+      "title": "CRS exclusions - mail, calendar and search text",
+      "subtitle": "Without it, sending or saving an HTML mail, an invitation or a contact, a filter, or a search for code or a path gets a 403.",
+      "configs": ["modsec-crs/zimbra_text_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - uploads and sync",
+      "subtitle": "Without it, attachments, briefcase files, calendar import, calendar and contact sync get a 403, and a download of a text that quotes an error message gets no answer.",
+      "configs": ["modsec-crs/zimbra_files_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - sign in and password change",
+      "subtitle": "Without it, about 1 sign-in in 100 with a long random password gets a 403, and the change password page of Preferences answers 403 on its check call and on many long random passwords.",
+      "configs": ["modsec-crs/zimbra_signin_false_positives.conf"]
+    }
+  ]
+}

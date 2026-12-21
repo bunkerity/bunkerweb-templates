@@ -49,6 +49,8 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | Template | Summary |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/authentik.svg" align="absmiddle" alt="" width="24" height="24" /> [authentik](templates/authentik/) | Identity provider template with flow and cookie-aware WAF tuning |
+| <img src="https://raw.githubusercontent.com/intuitem/ciso-assistant-community/main/automation/n8n/n8n-nodes-ca/icons/cisoAssistant.svg" align="absmiddle" alt="" width="24" height="24" /> [CISO Assistant](templates/ciso-assistant/) | Governance, risk and compliance template with security-text WAF tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/passbolt.svg" align="absmiddle" alt="" width="24" height="24" /> [Passbolt](templates/passbolt/) | Password manager template with encrypted-field WAF tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/pocket-id-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/pocket-id.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Pocket ID](templates/pocket-id/) | OIDC provider template with passkey and callback WAF tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/vaultwarden-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/vaultwarden.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Vaultwarden](templates/vaultwarden/) | Password vault template with encrypted-field WAF tuning |
 
@@ -70,6 +72,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | <img src="https://raw.githubusercontent.com/docusealco/docuseal/master/public/logo.svg" align="absmiddle" alt="" width="24" height="24" /> [DocuSeal](templates/docuseal/) | Document signing template with API-aware defaults |
 | <img src="https://raw.githubusercontent.com/usekaneo/kaneo/main/apps/web/public/favicon.svg" align="absmiddle" alt="" width="24" height="24" /> [Kaneo](templates/kaneo/) | Task board template with WebSocket and task-text WAF tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/outline.svg" align="absmiddle" alt="" width="24" height="24" /> [Outline](templates/outline/) | Wiki template with realtime collaboration and MCP support |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/redmine.svg" align="absmiddle" alt="" width="24" height="24" /> [Redmine](templates/redmine/) | Issue tracking and wiki template with browser and REST API uploads |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/stirling-pdf.svg" align="absmiddle" alt="" width="24" height="24" /> [Stirling-PDF](templates/stirling-pdf/) | PDF toolbox template with big uploads, long jobs and tuned WAF rules |
 
 ### Websites and CMS
@@ -106,6 +109,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/ntfy.svg" align="absmiddle" alt="" width="24" height="24" /> [ntfy](templates/ntfy/) | Push notification template with publish and subscribe tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Synapse](templates/synapse/) | Matrix homeserver template with well-known delegation |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Tuwunel](templates/tuwunel/) | Matrix homeserver reverse proxy with WebSocket and delegation |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/zimbra.svg" align="absmiddle" alt="" width="24" height="24" /> [Zimbra](templates/zimbra/) | Mail and calendar template with web client, upload and CalDAV or CardDAV routes |
 
 ### Network and infrastructure
 
@@ -113,6 +117,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/netbird.svg" align="absmiddle" alt="" width="24" height="24" /> [NetBird](templates/netbird/) | Self-hosted template with gRPC and websocket routing |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/pi-hole.svg" align="absmiddle" alt="" width="24" height="24" /> [Pi-hole](templates/pi-hole/) | Reverse proxy template with admin UI and API tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/proxmox.svg" align="absmiddle" alt="" width="24" height="24" /> [Proxmox VE](templates/proxmox-ve/) | Hypervisor web interface template with console and API tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/xen-orchestra.svg" align="absmiddle" alt="" width="24" height="24" /> [Xen Orchestra](templates/xen-orchestra/) | Reverse proxy template with WebSocket and rate limiting defaults |
 
 ### Media, search and personal apps
@@ -137,9 +142,9 @@ service directory, such as `wordpress/` in the release archive or `templates/wor
 repository clone.
 
 > [!NOTE]
-> The templates are written and tested on OWASP CRS 4, the default of BunkerWeb 1.6.17. Their
+> The templates are written and tested on OWASP CRS 4, the default of BunkerWeb 1.6.17 and 1.6.20. Their
 > ModSecurity exclusions only take effect with `USE_MODSECURITY_GLOBAL_CRS=no`, which is the
-> default: with `yes`, BunkerWeb 1.6.17 skips the per-service `modsec-crs` configs.
+> default: with `yes`, BunkerWeb 1.6.17 and 1.6.20 skip the per-service `modsec-crs` configs.
 
 <details open>
 <summary><strong>Web UI (recommended)</strong></summary>
@@ -148,13 +153,16 @@ repository clone.
 
 1. Sign in to the BunkerWeb web UI with an account that can edit the configuration.
 2. Open **Templates**, select **Create template**, and switch to **Raw** mode.
-3. Select **Upload template JSON** and choose `<template-directory>/template.json`. You can instead
-   paste the file's contents into the JSON editor. Confirm **Replace template** if prompted.
+3. Select **Upload template JSON** and choose `<template-directory>/template.json`, then confirm
+   **Replace template**. Pasting the JSON into the editor works only for a template without
+   custom configs: for any other template, upload the file.
 4. If the **Missing Custom Configs** dialog appears, the template needs its accompanying NGINX
    configuration files:
    - Select **Browse Files**, or drag files into the upload area.
    - Upload every listed file from `<template-directory>/configs/` and its subdirectories.
-     Filenames must match the list; selecting the directories themselves is not required.
+     Filenames must match the list; selecting the directories themselves is not required. The
+     list writes the config type with an underscore, such as `modsec_crs/`, while the folder is
+     `modsec-crs/`.
    - Wait until every item is marked **Uploaded**, then select **Done**.
 5. Review the imported JSON and configs, then select **Save**. Templates without custom configs
    skip the previous dialog.
@@ -202,8 +210,16 @@ inside the plugin:
                        └── wordpress_false_positives.conf
    ```
 
-4. Install or reload the plugin using the procedure for your BunkerWeb integration. The scheduler
-   loads the template from the plugin.
+4. Install or reload the plugin using the procedure for your BunkerWeb integration. With the
+   all-in-one image, put the plugin folder in the folder mounted on `/data/plugins` and restart
+   the container: a plugin copied into a running container is not loaded before the restart.
+   The BunkerWeb group (`101`) needs write access to the mounted folder and the plugin tree, for
+   example `chown -R root:101` and `chmod -R 770`: with a folder it cannot write, the scheduler
+   cannot install the plugin and BunkerWeb answers `503`. The scheduler then loads the template
+   from the plugin. The template ID (the file name) and its `name` must both be unused: if the
+   same template was already imported through the web UI, delete it there first. To keep both
+   copies, give the plugin copy another file name, the matching `templates/<name>/` folder and
+   another `name`. A clash stops the whole plugin from loading.
 5. Select the template when adding or editing a service in easy mode, or set `USE_TEMPLATE=<name>`.
    For the example above, use `USE_TEMPLATE=wordpress` because the file is named `wordpress.json`.
 
@@ -218,8 +234,8 @@ These seven templates moved their exclusion file from `configs/modsec/` to `conf
 and gave its rules new ids. Update them so that only the new file stays active; an old file can
 be wider than the new one (the old WordPress rule matched every path that starts with
 `/wp-admin/admin-ajax.php`, the new one matches that path only). Tested with WordPress on
-`bunkerity/bunkerweb-all-in-one:1.6.17`, in a browser for the web UI; the other six templates make
-the same change. Other integrations were not tested.
+`bunkerity/bunkerweb-all-in-one:1.6.20`, in a browser for the web UI and with a plugin; the other
+six templates make the same change. Other integrations were not tested.
 
 - **Web UI:** uploading the new files over the installed template is not enough. The editor keeps
   the old `modsec` config next to the new ones, and **Done** and **Save** both stop with
@@ -230,14 +246,17 @@ the same change. Other integrations were not tested.
      `wordpress_false_positives`). Select its red trash button (**Remove**).
   2. Switch to **Raw**, select **Upload template JSON**, choose the new `template.json` and
      confirm **Replace template**.
-  3. In the **Missing Custom Configs** dialog, upload every listed file from the new
-     `configs/modsec-crs/` directory, then select **Done**. The editor reports
+  3. In the **Missing Custom Configs** dialog, upload every listed file from the new template's
+     `configs/` subdirectories, including `server-http/netbird_idle.conf` for NetBird, then
+     select **Done**. The editor reports
      `All missing configs have been uploaded!`.
-  4. Select **Save**. The old file is gone after the next reload (about 5 seconds, no restart).
+  4. Select **Save**. The old file is gone after the next reload (about 10 seconds, no restart).
      Do not try to delete it on the **Configs** page: BunkerWeb refuses to delete template configs
      there.
 - **Plugin:** replace the plugin directory with the new files and restart the BunkerWeb container.
-  Do not remove the plugin first: BunkerWeb then keeps the rendered files as custom configs of
+  The new file is then active, but the old `modsec` file stays active too: BunkerWeb keeps the
+  file it rendered earlier as a custom config with method `manual`. Run the check below, then
+  remove the old file as described under **Stuck configs**. Do not remove the plugin first: BunkerWeb then keeps the rendered files as custom configs of
   the service, which stay active and replace the same-named file of the new template, and the
   service loses the template settings until the plugin is back.
 
@@ -268,9 +287,10 @@ for i in $(seq 30); do
 done
 ```
 
-In testing the check ended 6 to 9 seconds after `docker restart` and about 5 seconds after
-**Save**, and the first request after it was served normally. For the seven
-`<template>_false_positives` rows, also run this once. It prints a line when the old file is gone:
+In testing on BunkerWeb 1.6.20 the check ended about 10 seconds after **Save** and 16 to 18 seconds
+after the `docker restart` command, and the first request after it was served normally. For the
+seven `<template>_false_positives` rows, also run this once. It prints a line when the old file is
+gone; if it prints nothing, see **Stuck configs** below:
 
 ```sh
 docker exec <container> sh -c \
@@ -299,30 +319,71 @@ error, an `[emerg]` line names the file). Fix the cause, then select **Save** or
 
 If the first command prints nothing after 60 seconds:
 
-- with the plugin, look at the plugin directory. Only if it holds the old files again (the old
-  plugin copy came back over the new one in 5 of 8 test restarts made right after a first start),
-  put the new files back and restart. If it already holds the new files, do not restart again;
-- otherwise the file may be stuck as a stored custom config. This happens after the plugin was
-  removed once: BunkerWeb 1.6.17 then keeps the rendered files as custom configs with method
-  `manual`. They replace the same-named file of the new template, so the old, wider exclusion stays
-  active and the new file is not loaded. The **Configs** page cannot remove them: it answers
-  `Custom config <service>/modsec_crs/<name> is not a UI/API custom config and will not be
-  deleted.` BunkerWeb 1.6.17 has no safe supported way to remove them, so this README gives no
-  manual steps: removing them by hand can delete other custom configs. A timeout can also mean a
-  missing file or a failed `docker exec`. This read-only command prints the stored row, if there
-  is one (all-in-one image, SQLite; other integrations were not tested):
+- if `docker logs <container>` shows `The configuration was not confirmed, retrying the
+  generation`, BunkerWeb has not applied the change yet and retries it: the log names the cause;
+- with the plugin, look at the plugin directory. Only if it holds the old files again (on
+  BunkerWeb 1.6.20 the old plugin copy came back over the new one in 4 of 8 test restarts made
+  right after a first start, and in 1 of 8 made 30 seconds after it), put the new files back and
+  restart. If it already holds the new files, do not restart again;
+- otherwise the file may be stuck as a stored custom config (see **Stuck configs**). A timeout
+  can also mean a missing file or a failed `docker exec`.
+
+**Stuck configs.** When a file BunkerWeb rendered from a plugin template is no longer part of the
+template, BunkerWeb keeps it as a custom config with method `manual`. This happens after a plugin
+update that drops the file, such as the old `modsec` file above, and after the plugin was removed
+once. On BunkerWeb 1.6.20, a template imported through the web UI leaves no such config. A stuck
+config stays active. When its service, type and name all equal those of a file of the new
+template, it replaces that file, so the old, wider exclusion stays active and the new file is not
+loaded. The old `modsec` file has another type than the new `modsec-crs` file of the same name, so
+both run. The **Configs** page cannot remove a stuck config: it answers
+`Custom config <service>/<type>/<name> is not a UI/API custom config and will not be deleted.`
+This read-only command lists the stored `manual` configs of every service (all-in-one image,
+SQLite; other integrations were not tested):
+
+```sh
+docker exec <container> sqlite3 -readonly /var/lib/bunkerweb/db.sqlite3 \
+  "select service_id,type,name,method from bw_custom_configs where method='manual'"
+```
+
+A line `<service>|modsec|<template>_false_positives|manual` is the old file from the table above.
+A line `<service>|modsec_crs|<name>|manual` replaces the template's file. It is stale if its file
+does not hold the new rules; this prints `0` then:
+
+```sh
+docker exec <container> grep -c 'id:<id>' /data/configs/modsec-crs/<service>/<name>.conf
+```
+
+On BunkerWeb 1.6.20, remove a stuck config by deleting its file and restarting the container. The
+restart rebuilds the stored `manual` configs of every service from the files in `/data/configs`,
+so check first, in the container that holds your BunkerWeb data, and stop if a check fails:
+
+- every row the query listed, of any type and service, has its file at
+  `/data/configs/<type>/<service>/<name>.conf`, with the type's underscore written as a hyphen
+  (`server_http` is `server-http`); a row with an empty service is global and has no service
+  folder (`/data/configs/<type>/<name>.conf`). A row without its file is removed at the same
+  restart;
+- if the file you delete is the last `manual` file, the folder holds the marker file
+  `.bw-managed` (without it, BunkerWeb restores the file from its database at the restart):
 
   ```sh
-  docker exec <container> sqlite3 -readonly /var/lib/bunkerweb/db.sqlite3 \
-    "select service_id,type,name,method from bw_custom_configs where service_id='<service>' and type='modsec_crs' and name='<name>' and method='manual'"
+  docker exec <container> sh -c 'test -f /data/configs/.bw-managed && echo "marker present"'
   ```
 
-  A line `<service>|modsec_crs|<name>|manual` means a stored `manual` config replaces the
-  template's file. It is stale if its file does not hold the new rules; this prints `0` then:
+In the command below, `<folder>` is `modsec` or `modsec-crs`, the folder of the stale file you
+identified. Delete only the template files the query listed, never a folder and
+never a config you created yourself. Note a new `S` right before the restart, because the check
+must not match the earlier reload. The restart brings back the template's own file:
 
-  ```sh
-  docker exec <container> grep -c 'id:<id>' /data/configs/modsec-crs/<service>/<name>.conf
-  ```
+```sh
+docker exec <container> rm /data/configs/<folder>/<service>/<name>.conf
+S=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+docker restart <container>
+```
+
+Then run the first check command for every row of the template and the second one for its
+`<template>_false_positives` row. BunkerWeb 1.6.17 has no safe
+supported way to remove stuck configs, so this README gives no steps for it: removing them by hand
+can delete other custom configs.
 
 </details>
 

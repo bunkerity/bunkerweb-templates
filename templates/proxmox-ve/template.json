@@ -1,0 +1,85 @@
+{
+  "id": "proxmox-ve",
+  "name": "Proxmox VE",
+  "settings": {
+    "SERVER_NAME": "pve.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "https://192.168.1.10:8006",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_READ_TIMEOUT": "3600s",
+    "REVERSE_PROXY_SEND_TIMEOUT": "3600s",
+    "SERVE_FILES": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE",
+    "MAX_CLIENT_SIZE": "128m",
+    "USE_ANTIBOT": "no",
+    "LIMIT_REQ_RATE": "10r/s",
+    "LIMIT_REQ_URL_1": "^/api2/(json|extjs)/access/ticket$",
+    "LIMIT_REQ_RATE_1": "5r/m"
+  },
+  "configs": [
+    "modsec-crs/proxmox-ve_ui_false_positives.conf",
+    "modsec-crs/proxmox-ve_notes_false_positives.conf",
+    "modsec-crs/proxmox-ve_comments_false_positives.conf",
+    "modsec-crs/proxmox-ve_passwords_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Domains and TLS",
+      "subtitle": "Enter the public hostname of your Proxmox VE web interface. Turn Let's Encrypt off if you provide a certificate or use a private hostname.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Web service - Proxmox VE node",
+      "subtitle": "Enter the address of one node with port 8006. WebSocket stays on for the consoles. Error answers stay in Proxmox VE's own format, which the interface and API clients read. The timeouts keep an idle console open.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "REVERSE_PROXY_SEND_TIMEOUT",
+        "SERVE_FILES"
+      ]
+    },
+    {
+      "title": "HTTP - Methods, uploads and request rates",
+      "subtitle": "Allow the methods the interface and the API use. The upload limit fits ISO images up to 128 MB. BunkerWeb needs about nine times the size of an upload in memory, so raise the limit only together with the memory of BunkerWeb. Keep the sign-in rate low so a guessing client is stopped, and high enough for the busy views of the interface.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "MAX_CLIENT_SIZE",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1"
+      ]
+    },
+    {
+      "title": "Security - API clients",
+      "subtitle": "Keep the antibot challenge off. API clients with a token and the consoles cannot solve it.",
+      "settings": ["USE_ANTIBOT"]
+    },
+    {
+      "title": "CRS exclusions - sign-in, wizard and console",
+      "subtitle": "Without it, every sign-in shows a connection error, the CPU type list of the Create VM wizard stays empty and the console logs an error.",
+      "configs": ["modsec-crs/proxmox-ve_ui_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - notes",
+      "subtitle": "Without it, notes with a command, a file path, a code block or a URL to localhost get a 403 when you save them. Script and SQL text in a note still gets a 403.",
+      "configs": ["modsec-crs/proxmox-ve_notes_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - comments",
+      "subtitle": "Without it, comments that mention a command, a file path or a URL to localhost get a 403 when you save them. Script and SQL text in a comment still gets a 403.",
+      "configs": ["modsec-crs/proxmox-ve_comments_false_positives.conf"]
+    },
+    {
+      "title": "CRS exclusions - passwords",
+      "subtitle": "Without it, about 2 in 100 random passwords get a 403 when you sign in, change a password or create a user, and so does every password that looks like a command.",
+      "configs": ["modsec-crs/proxmox-ve_passwords_false_positives.conf"]
+    }
+  ]
+}
