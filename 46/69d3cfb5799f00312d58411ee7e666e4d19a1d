@@ -1,0 +1,62 @@
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_responses_false_positives.conf
+  s_62d4e11747b852::t_70dd379cd0172c 1
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_forms_false_positives.conf
+  s_62d4e11747b852::t_70dd379cd0172c 1,540-542
+  s_85e5abd29000cc::t_b9f03e83a99749 457-459
+  s_62d4e11747b852::t_80063a1463387c 374-456,460-539,543-901
+  s_62d4e11747b852::t_49d08552d9d3bb 23-24,222-224
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_documents_false_positives.conf
+  s_62d4e11747b852::t_70dd379cd0172c 1
+  s_62d4e11747b852::t_600f40598b978d 799,888,891,896,988
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_api_false_positives.conf
+  s_62d4e11747b852::t_70dd379cd0172c 1
+  s_62d4e11747b852::t_49089486f2d5a8 26-27
+  s_62d4e11747b852::t_f1b5bc28e3e77f 756-1001
+  s_85e5abd29000cc::t_ba8bc27bdab029 433-434
+templates/ciso-assistant/README.md
+  s_62d4e11747b852::t_72849a8d9b2556 503-504,511-520,522-539,543-550,565
+  s_85e5abd29000cc::t_55dfffd67acdef 505-506
+  s_85e5abd29000cc::t_99145016ac1af2 507-510
+  s_62d4e11747b852::t_6a92399e41d0d8 540-542
+  s_a3614ea2fd2d42::t_a70b435fac0bf0 275
+  s_62d4e11747b852::t_5e40ae6004f872 12,40,47,155-156,168,245,254-255,257,266,273,320,333-335,402-403,431,558
+  s_85e5abd29000cc::t_b9f03e83a99749 256,521
+templates/ciso-assistant/configs/modsec-crs/ciso-assistant_signin_false_positives.conf
+  s_62d4e11747b852::t_70dd379cd0172c 1
+CHANGELOG.md
+  s_62d4e11747b852::t_42286858c77c31 8-9
+templates/ciso-assistant/template.json
+  s_62d4e11747b852::t_c996dc7cc10ee4 27,32,93,98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4669d3cfb5799f00312d58411ee7e666e4d19a1d",
+  "prompts": {},
+  "sessions": {
+    "s_62d4e11747b852": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed5a35cf-417a-4731-91ad-5aee9bff4a37",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_85e5abd29000cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "43604221-2a8b-41cd-8365-6cf76a84de73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_a3614ea2fd2d42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19780c91-9ff4-4f52-a7d7-aaa414c2a9fd",
+        "model": "claude-mythos-5-2"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
