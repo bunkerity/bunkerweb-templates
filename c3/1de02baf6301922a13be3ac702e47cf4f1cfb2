@@ -1,0 +1,30 @@
+templates/redmine/README.md
+  s_a482bbcb4ebe93::t_e6488cc734948f 1-84,87,92-97,100-125,128-136
+  s_a482bbcb4ebe93::t_d1b81fe80054e5 85-86,88-91,98-99,126-127
+README.md
+  s_a482bbcb4ebe93::t_e4cb2e522a63cc 75
+CHANGELOG.md
+  s_a482bbcb4ebe93::t_e4cb2e522a63cc 8
+templates/redmine/configs/modsec-crs/redmine_false_positives.conf
+  s_a482bbcb4ebe93::t_a0e625e1c1fbff 1-18
+templates/redmine/template.json
+  s_a482bbcb4ebe93::t_a0e625e1c1fbff 1-62
+TEMPLATE_GUIDE.md
+  s_a482bbcb4ebe93::t_a0e625e1c1fbff 369
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c31de02baf6301922a13be3ac702e47cf4f1cfb2",
+  "prompts": {},
+  "sessions": {
+    "s_a482bbcb4ebe93": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b37-8759-7d12-86ae-810cc30cda9c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
