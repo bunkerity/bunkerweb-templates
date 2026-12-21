@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_a3614ea2fd2d42::t_3f0d294dbaf067 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "86b6b715eb8eaa413469f6c882caaa11e3941c00",
+  "prompts": {},
+  "sessions": {
+    "s_a3614ea2fd2d42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19780c91-9ff4-4f52-a7d7-aaa414c2a9fd",
+        "model": "claude-mythos-5-2"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
