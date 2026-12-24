@@ -1,0 +1,31 @@
+README.md
+  s_70b8ba45dc5315::t_55df704c12a5e8 233-235
+templates/netbird/configs/server-http/netbird_idle.conf
+  s_70b8ba45dc5315::t_1b937aa49650f7 1-2
+templates/netbird/template.json
+  s_70b8ba45dc5315::t_44a5a71468923d 60-63
+  s_70b8ba45dc5315::t_1b937aa49650f7 52-56,87,98,118,122,125,130-131,135-136
+CHANGELOG.md
+  s_70b8ba45dc5315::t_1b937aa49650f7 8-9
+templates/netbird/README.md
+  s_70b8ba45dc5315::t_55df704c12a5e8 74-83,138-140,190-191
+  s_70b8ba45dc5315::t_80c2a705f528e6 10,12,35,46,50,61-72,84-85,102,108-137,141-158,163,185-189
+  s_70b8ba45dc5315::t_03c6080e5eda95 24-28,32-34,36-39
+  s_70b8ba45dc5315::t_48a4ff4f1b0248 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cc781cea436340e1d69a07586eb916313e8ea0d5",
+  "prompts": {},
+  "sessions": {
+    "s_70b8ba45dc5315": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b41-882c-70c0-a384-88dbfd0c06ef",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}

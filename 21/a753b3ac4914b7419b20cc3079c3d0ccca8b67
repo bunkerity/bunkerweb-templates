@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_4f5a0a03fe6885::t_b7b9a08439789b 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "21a753b3ac4914b7419b20cc3079c3d0ccca8b67",
+  "prompts": {},
+  "sessions": {
+    "s_4f5a0a03fe6885": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e1a986e-6a08-46e6-b846-87ffda342df4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
