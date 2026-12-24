@@ -1,0 +1,20 @@
+templates/immich/README.md
+  s_3368d0c7708d75::t_1f341a7c2b016b 309,312,314-322
+  s_3368d0c7708d75::t_486fc06be3799f 189-190,307-308,310-311,313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "776cea6d200226502195c80fbd29a2dfdec3da16",
+  "prompts": {},
+  "sessions": {
+    "s_3368d0c7708d75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2d58781-0757-4aa3-be63-818f319df013",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
