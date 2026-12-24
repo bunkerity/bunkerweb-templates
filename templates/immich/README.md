@@ -186,7 +186,8 @@ share an address.
 
   **Cost:** a scanner that only collects `401` or `404` answers is no longer banned. Neither is an
   address that tries wrong passwords, which also answer `401`: `LIMIT_REQ_RATE_2` and `BLACKLIST_URI`
-  slow it down instead. Requests that the CRS refuses still count.
+  slow it down instead. Requests that the CRS refuses still count, and so do wrong PIN codes on the
+  locked folder, which answer `400`.
 
 ### Cookies and browser features
 
@@ -303,9 +304,22 @@ place below, with the rate limits and bans off so that each request was judged b
 With the limits and bans on, the web client, CLI and mobile scenarios ran without a `429` or a ban,
 and repeated attack requests got their address banned within a few seconds.
 
-`template.json` passes `jq` and the files pass the pre-commit suite. `crs-linter` reports only the
-missing `ver` action, tags and tests, which do not apply to templates, and two variables as unused that
-later rules read.
+The files were also checked with these commands, run from the root of the repository. All of them pass:
+
+```bash
+jq . templates/immich/template.json
+pre-commit run --all-files
+```
+
+`nginx -t` also passes in the BunkerWeb container with the template imported. `crs-linter` ran on a copy
+of `immich_false_positives.conf`, with empty tag and exclusion lists (`tags`, `excl`):
+
+```bash
+crs-linter -v 4.30.0 -t tags -f excl -E excl -T tests -d . -r rules/immich_false_positives.conf
+```
+
+It reports only the missing `ver` action, tags and tests, which do not apply to templates, and two
+variables as unused that later rules read.
 
 ## Known limits
 
