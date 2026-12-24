@@ -5,7 +5,7 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
-- [@YouKyi] Add the Immich template (tested on BunkerWeb 1.6.20 and OWASP CRS 4 (4.30) with Immich 4.0.1, needs BunkerWeb 1.6.17 or later): photo and video uploads up to 50 GB on their own reverse proxy entry without ModSecurity, so a large video no longer fills the memory, while edits and deletions on the same address stay behind the WAF, rate, connection and ban settings that let several devices share an address and scroll a long timeline, sign-in limited to 60 attempts per hour and client under every spelling of its address, timeouts that survive a short network loss, the sign-in cookie, Permissions-Policy and error pages the web client needs, and CRS exceptions bound to a path, a method and a field for captions, album names, passwords, long lists and administration settings (rules `9888100` to `9888133`).
+- [@YouKyi] Add the Immich template (tested on BunkerWeb 1.6.20 and OWASP CRS 4 (4.30) with Immich 4.0.1, needs BunkerWeb 1.6.18 or later): photo and video uploads up to 50 GB on their own reverse proxy entry without ModSecurity, so a large video no longer fills the memory, while edits and deletions on the same address stay behind the WAF, rate, connection and ban settings that let several devices share an address and scroll a long timeline, sign-in limited to 60 attempts per hour and client under every spelling of its address, timeouts that survive a short network loss, the sign-in cookie, Permissions-Policy and error pages the web client needs, and CRS exceptions bound to a path, a method and a field for captions, album names, passwords, long lists and administration settings (rules `9888100` to `9888133`).
 
 ## Templates release v0.12 - 2026-12-21
 
