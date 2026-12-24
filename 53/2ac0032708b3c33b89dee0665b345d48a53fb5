@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_65b6feb3ab0531::t_23cc40a8ded1da 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "532ac0032708b3c33b89dee0665b345d48a53fb5",
+  "prompts": {},
+  "sessions": {
+    "s_65b6feb3ab0531": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7ea-35f6-7991-abea-8f84f6b97967",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
