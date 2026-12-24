@@ -5,6 +5,8 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+- [@YouKyi] Add the Immich template (tested on BunkerWeb 1.6.20 and OWASP CRS 4 (4.30) with Immich 4.0.1, needs BunkerWeb 1.6.17 or later): photo and video uploads up to 50 GB on their own reverse proxy entry without ModSecurity, so a large video no longer fills the memory, while edits and deletions on the same address stay behind the WAF, rate, connection and ban settings that let several devices share an address and scroll a long timeline, sign-in limited to 60 attempts per hour and client under every spelling of its address, timeouts that survive a short network loss, the sign-in cookie, Permissions-Policy and error pages the web client needs, and CRS exceptions bound to a path, a method and a field for captions, album names, passwords, long lists and administration settings (rules `9888100` to `9888133`).
+
 ## Templates release v0.12 - 2026-12-21
 
 - [@TheophileDiot] Update the CISO Assistant template to CISO Assistant 4.5.0 (tested on BunkerWeb 1.6.20 and OWASP CRS 4.30): the portal page save and rename accept the 4.5.0 multipart forms, the lists of terms, the statement of applicability export and the AI chat widget queries get narrow CRS exceptions (rules `9883122` to `9883124` and `9883403`), BunkerWeb adds the sandbox and nosniff headers on the two MCP paths, and the README now says exactly which `../` searches are refused.
