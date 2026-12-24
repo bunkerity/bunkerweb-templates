@@ -68,8 +68,7 @@
         "CUSTOM_SSL_KEY",
         "CUSTOM_SSL_CERT_DATA",
         "CUSTOM_SSL_KEY_DATA"
-      ],
-      "configs": null
+      ]
     },
     {
       "title": "Web service - Upstream service",
@@ -83,8 +82,7 @@
         "REVERSE_PROXY_SEND_TIMEOUT",
         "REVERSE_PROXY_INTERCEPT_ERRORS",
         "ALLOWED_METHODS"
-      ],
-      "configs": null
+      ]
     },
     {
       "title": "Web service - Uploads",
@@ -115,19 +113,16 @@
         "LIMIT_CONN_MAX_HTTP1",
         "LIMIT_CONN_MAX_HTTP2",
         "BAD_BEHAVIOR_STATUS_CODES"
-      ],
-      "configs": null
+      ]
     },
     {
       "title": "Security - Cookies and browser features",
       "subtitle": "Let the web client read its sign-in marker and use full screen, passkeys, video playback and the map position.",
-      "settings": ["COOKIE_FLAGS_1", "PERMISSIONS_POLICY"],
-      "configs": null
+      "settings": ["COOKIE_FLAGS_1", "PERMISSIONS_POLICY"]
     },
     {
       "title": "Security - CRS exclusions",
       "subtitle": "Without it, some captions, album names, passwords, settings and long lists are refused.",
-      "settings": null,
       "configs": ["modsec-crs/immich_false_positives.conf"]
     }
   ]

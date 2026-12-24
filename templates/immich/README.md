@@ -36,7 +36,7 @@ CRS in blocking mode.
 | ----------- | -------------------------------------------- |
 | Template id | `immich`                                     |
 | Tested with | BunkerWeb 1.6.20, OWASP CRS 4, Immich v4.0.1 |
-| Requires    | `BunkerWeb >= 1.6.17`                        |
+| Requires    | `BunkerWeb >= 1.6.18`                        |
 | Configs     | 2 (server-http, modsec-crs)                  |
 | Rule ids    | `9888000` to `9888999`                       |
 | Upstream    | `http://immich-server:2283`                  |
@@ -46,9 +46,10 @@ CRS in blocking mode.
 - Immich v4 running from the
   [official Docker Compose file](https://docs.immich.app/install/docker-compose), with BunkerWeb on
   a Docker network that reaches the `immich-server` container.
-- A running BunkerWeb with its web UI, 1.6.17 or later: before that version, the rewrite that keeps
-  edits and deletions behind the WAF would skip the bans, the rate limits and ModSecurity. Prefer
-  1.6.20, the only version tested: before 1.6.18, Easy mode did not keep Let's Encrypt turned off. The
+- A running BunkerWeb with its web UI, 1.6.18 or later: earlier versions give another number to the
+  rule that refuses long lists, and their Easy mode does not keep Let's Encrypt turned off. Before
+  1.6.17, the rewrite that keeps edits and deletions behind the WAF would also skip the bans, the
+  rate limits and ModSecurity. Prefer 1.6.20, the only version tested. The
   [quickstart guide](https://docs.bunkerweb.io/latest/quickstart-guide/) covers the installation
   and the setup wizard.
 - A hostname of its own, such as `photos.example.com`, on the standard port 443. Immich does not
