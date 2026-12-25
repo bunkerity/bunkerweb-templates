@@ -1,0 +1,62 @@
+templates/servarr/README.md
+  s_33cb1fef3d998d::t_a809c22de8d073 192-198,209-210,215
+  s_33cb1fef3d998d::t_b9be1022a3cf15 122-130,137-155
+  s_33cb1fef3d998d::t_62f6e8d20a1f1e 199
+  s_33cb1fef3d998d::t_a66e7765565ff7 200-205
+  s_33cb1fef3d998d::t_f7c7e930161f39 254,260,275-280,283,307-313,326,331-351,354-355,359-364
+  s_33cb1fef3d998d::t_51a0f5b862204c 156-184,188-191
+  s_33cb1fef3d998d::t_6d2a962700438d 322,324
+  s_33cb1fef3d998d::t_9c0ae6e486f0cb 1-41,50-57
+  s_33cb1fef3d998d::t_ce9814262c9fb3 185-187,272
+  s_33cb1fef3d998d::t_76e5fd20989267 234,314-321,323,325,356-358
+  s_33cb1fef3d998d::t_9d6182a3e11330 284-306
+  s_33cb1fef3d998d::t_b993e3b046c2ab 216-225,243-251,257-259,261-263,267-271,273-274
+  s_33cb1fef3d998d::t_7b120118dbbfbb 58-110,116-121
+  s_33cb1fef3d998d::t_69ef73afc46a21 206-208,211-214,252-253,255-256,264-266,281-282,352-353
+  s_33cb1fef3d998d::t_23a85e53fd5261 42-49,111-115,131-136,226-233,235-242
+  s_33cb1fef3d998d::t_ba6fad15e9b9af 327-330
+  s_257ff73879e51e::t_99f8a6c0c2af95 365
+templates/servarr/template.json
+  s_33cb1fef3d998d::t_28a1a069312293 24,31-34,37,40-41,47-91,93-112,114-115
+  s_33cb1fef3d998d::t_ec19a0eee1f30d 92,113
+  s_33cb1fef3d998d::t_26a6f45f119af0 1-23,25-30,42-46,116
+  s_33cb1fef3d998d::t_a66e7765565ff7 35-36
+  s_33cb1fef3d998d::t_e2cdca2d4dab54 38-39
+templates/servarr/configs/server-http/servarr_uploads.conf
+  s_33cb1fef3d998d::t_29e0b60ac66f3c 1-16
+templates/servarr/configs/modsec-crs/servarr_false_positives.conf
+  s_33cb1fef3d998d::t_97b771a1db0603 37-110
+  s_33cb1fef3d998d::t_76e5fd20989267 154-171
+  s_33cb1fef3d998d::t_9497de3049a292 174-177,195-243
+  s_33cb1fef3d998d::t_eb751398045a29 325
+  s_33cb1fef3d998d::t_55e0863e3bb92a 244-251,253-299
+  s_33cb1fef3d998d::t_38b1bcd56193b1 328-340
+  s_33cb1fef3d998d::t_5a7f5e1ce460fd 252
+  s_33cb1fef3d998d::t_43b4e78fc33c52 19-24,300-324,326-327
+  s_33cb1fef3d998d::t_f8fc0a13e262ab 111-153,172-173,178-194
+  s_33cb1fef3d998d::t_dde2f24db8f597 1-18,25-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f716ddb7f2217d703823780cab3f8743f6b9e91",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_33cb1fef3d998d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f45c7e9-b761-4c3a-9a55-807f20f2e11a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
