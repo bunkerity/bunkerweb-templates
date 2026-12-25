@@ -1,0 +1,116 @@
+{
+  "id": "servarr",
+  "name": "Servarr",
+  "settings": {
+    "SERVER_NAME": "www.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://sonarr:8989",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_READ_TIMEOUT": "300s",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE",
+    "REVERSE_PROXY_HOST_1": "http://sonarr:8989$request_uri",
+    "REVERSE_PROXY_URL_1": "^/servarr-upload$",
+    "REVERSE_PROXY_MODSECURITY_1": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "500m",
+    "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^(/[a-z0-9._-]+)?/login$",
+    "LIMIT_REQ_RATE_1": "60r/h",
+    "LIMIT_REQ_URL_2": "(?i)^(/[a-z0-9._-]+)?/api/v[13]/(command|customformat|episode(file)?|history|queue/details)$",
+    "LIMIT_REQ_RATE_2": "200r/s",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "800",
+    "LIMIT_CONN_MAX_HTTP3": "800",
+    "BLACKLIST_URI": "^(?!(/[a-z0-9._-]+)?/login$)(?i)(/[a-z0-9._-]+)?/login/?$",
+    "BAD_BEHAVIOR_STATUS_CODES": "403 405 429 444"
+  },
+  "configs": [
+    "server-http/servarr_uploads.conf",
+    "modsec-crs/servarr_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host name of one application. For a private name, turn Let's Encrypt off and enter your own certificate. Create one service per application.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of the application: http://sonarr:8989, http://radarr:7878, http://lidarr:8686 or http://prowlarr:9696. Finish its first start before you open the host name to the Internet.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "ALLOWED_METHODS"
+      ]
+    },
+    {
+      "title": "Web service - Restoring a backup",
+      "subtitle": "Set the same address here and keep $request_uri at its end. Backups of up to 500 MB go through this entry, which ModSecurity does not read.",
+      "settings": [
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_MODSECURITY_1",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
+        "REVERSE_PROXY_REQUEST_BUFFERING_1",
+        "CLIENT_BODY_TIMEOUT"
+      ],
+      "configs": ["server-http/servarr_uploads.conf"]
+    },
+    {
+      "title": "Security - Limits and bans",
+      "subtitle": "Leave room for several browsers behind one address. Each address gets 60 requests per hour on the sign-in page: the applications never block a visitor who guesses passwords.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "BLACKLIST_URI",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "Security - CRS exclusions",
+      "subtitle": "Without it, many titles, folders, indexers, notifications and custom formats are refused, and the error messages of the application do not show.",
+      "configs": ["modsec-crs/servarr_false_positives.conf"]
+    }
+  ]
+}
