@@ -1,0 +1,127 @@
+{
+  "id": "qbittorrent",
+  "name": "qBittorrent template with polling, torrent name and link-aware tuning",
+  "settings": {
+    "SERVER_NAME": "www.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://qbittorrent:8080",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_HOST_1": "http://qbittorrent:8080$request_uri",
+    "REVERSE_PROXY_URL_1": "^/qbittorrent-upload$",
+    "REVERSE_PROXY_MODSECURITY_1": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "64m",
+    "REVERSE_PROXY_AUTH_REQUEST_1": "/qbittorrent-session",
+    "REVERSE_PROXY_HOST_2": "http://qbittorrent:8080/api/v2/app/version",
+    "REVERSE_PROXY_URL_2": "^/qbittorrent-session$",
+    "REVERSE_PROXY_PASS_REQUEST_BODY_2": "no",
+    "REVERSE_PROXY_MODSECURITY_2": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_2": "64m",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "1048576",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/api/v2/auth/login$",
+    "LIMIT_REQ_RATE_1": "30r/m",
+    "LIMIT_REQ_URL_2": "^/api/v2/torrents/parseMetadata$",
+    "LIMIT_REQ_RATE_2": "120r/m",
+    "LIMIT_REQ_URL_3": "^/api/v2/torrents/(?!parseMetadata$)",
+    "LIMIT_REQ_RATE_3": "200r/s",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "LIMIT_CONN_MAX_HTTP3": "400",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 405 429 444",
+    "REFERRER_POLICY": "strict-origin",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(self), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
+  },
+  "configs": [
+    "server-http/qbittorrent_large_requests.conf",
+    "modsec-crs/qbittorrent_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set your qBittorrent host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the qBittorrent address. Turn on its reverse proxy support first: without it, one person guessing passwords locks everybody out.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
+      ]
+    },
+    {
+      "title": "Web service - Large requests",
+      "subtitle": "Set the same qBittorrent address in both hosts and keep what follows it. The .torrent files chosen in the interface do not go through ModSecurity, and only a signed-in user can send them.",
+      "settings": [
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_MODSECURITY_1",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
+        "REVERSE_PROXY_AUTH_REQUEST_1",
+        "REVERSE_PROXY_HOST_2",
+        "REVERSE_PROXY_URL_2",
+        "REVERSE_PROXY_PASS_REQUEST_BODY_2",
+        "REVERSE_PROXY_MODSECURITY_2",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_2",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ],
+      "configs": ["server-http/qbittorrent_large_requests.conf"]
+    },
+    {
+      "title": "Security - Limits and bans",
+      "subtitle": "Leave room for several browsers behind one address and for scripts that work on torrents. Each address gets 30 sign-in attempts per minute, and wrong passwords still lead to a ban.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "LIMIT_REQ_URL_3",
+        "LIMIT_REQ_RATE_3",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "Security - Browser headers",
+      "subtitle": "Keep both values. They let the windows of the interface put the cursor in their field, and stop links from coming back in a header that the WAF refuses.",
+      "settings": ["REFERRER_POLICY", "PERMISSIONS_POLICY"]
+    },
+    {
+      "title": "Security - CRS exclusions",
+      "subtitle": "Without it, you cannot save the options, and many torrent names, local trackers and links are refused.",
+      "configs": ["modsec-crs/qbittorrent_false_positives.conf"]
+    }
+  ]
+}
