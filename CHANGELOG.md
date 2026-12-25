@@ -5,6 +5,7 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+- [@YouKyi] Update the NetBird template to NetBird 0.86.0 on BunkerWeb 1.6.20 (#75): browser sign-in works for the client and services exposed with SSO, a site with many peers or dashboard users behind one address no longer gets banned by normal use, password and TOTP attempts are limited to 12 per minute, and names, private addresses, passwords, posture-check paths and MCP sign-in pass the CRS.
 - [@YouKyi] Add the Komodo template (tested on Komodo 2.4.0 with BunkerWeb 1.6.20 and OWASP CRS 4.30, needs BunkerWeb 1.6.18 or later): live updates, terminals and remote Periphery agents over WebSocket, an hourly limit on passwords and codes, passkeys, and CRS exceptions for code, commands, secrets and signed webhooks (rules `9897100` to `9897500`).
 - [@YouKyi] Add the Seerr template (tested on Seerr 3.5.2, the successor of Overseerr and Jellyseerr, with BunkerWeb 1.6.20 and OWASP CRS 4.30): hourly limits on sign-in and password reset, no ban for missing ratings or ended sessions, and CRS exceptions for titles, issues, passwords, local links and webhooks (rules `9896100` to `9896500`).
 - [@YouKyi] Add the Semaphore UI template (tested on Semaphore UI 2.20.26 with BunkerWeb 1.6.20 and OWASP CRS 4.30, needs BunkerWeb 1.6.18 or later): live task logs, remote runners, webhooks and restored backups, hourly limits on the sign-in, code and recovery addresses, and CRS exceptions for the fields that hold code (rules `9895100` to `9895500`).
