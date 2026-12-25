@@ -4,7 +4,7 @@
 
 <h1 align="center">Seerr</h1>
 
-<p align="center">Film and series request template for Jellyfin, Plex and Emby users</p>
+<p align="center">Film and series request template with title, issue and notification WAF tuning</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/BunkerWeb-1.6.20-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.20" />
@@ -150,8 +150,9 @@ and the fields or rules it covers. The CRS still checks the rest.
   as Markdown and does not run the HTML it holds.
 - **Passwords**, and the search box of the logs.
 - **The webhook form**, for administrators only.
-- **SQL and command injection in titles and searches.** The other families, such as cross-site
-  scripting, still read them.
+- **SQL and command injection in titles and searches**, and one rule each on PHP functions (`933160`)
+  and JavaScript (`941390`). The other rules, such as those on HTML, still read them.
+- **SQL injection in the name of the site.**
 - **Three rules about addresses and two about folders**, in the settings that hold them.
 - **Leaks in the answers** of the issues and of the logs.
 
