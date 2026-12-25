@@ -1,0 +1,102 @@
+{
+  "id": "komodo",
+  "name": "Komodo",
+  "settings": {
+    "SERVER_NAME": "komodo.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://komodo-core:9120",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_HEADERS": "X-Forwarded-For $remote_addr",
+    "REVERSE_PROXY_HOST_1": "http://komodo-core:9120",
+    "REVERSE_PROXY_URL_1": "/ws/",
+    "REVERSE_PROXY_WS_1": "yes",
+    "REVERSE_PROXY_HEADERS_1": "X-Forwarded-For $remote_addr",
+    "REVERSE_PROXY_HOST_2": "http://komodo-core:9120",
+    "REVERSE_PROXY_URL_2": "/terminal/execute",
+    "REVERSE_PROXY_BUFFERING_2": "no",
+    "REVERSE_PROXY_READ_TIMEOUT_2": "3600s",
+    "REVERSE_PROXY_HEADERS_2": "X-Forwarded-For $remote_addr",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/auth/login(/(LoginLocalUser|SignUpLocalUser|CompleteTotpLogin|CompleteTotpRecoveryLogin))?/?$",
+    "LIMIT_REQ_RATE_1": "60r/h",
+    "LIMIT_REQ_URL_2": "^/user$",
+    "LIMIT_REQ_RATE_2": "60r/s",
+    "BAD_BEHAVIOR_STATUS_CODES": "400 403 404 405 444",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(self), publickey-credentials-get=(self), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
+  },
+  "configs": ["modsec-crs/komodo_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host name of Komodo, the same as in KOMODO_HOST. For a private name, turn Let's Encrypt off and enter your own certificate.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of Komodo Core in the three HOST fields: port 9120 over HTTP. The second entry carries the WebSockets: live updates, terminals and remote Periphery agents. The third streams the output of the commands sent through the API, which can stay silent for a long time. The HEADERS fields give Komodo the address of the visitor, and only that one.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_HEADERS",
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_WS_1",
+        "REVERSE_PROXY_HEADERS_1",
+        "REVERSE_PROXY_HOST_2",
+        "REVERSE_PROXY_URL_2",
+        "REVERSE_PROXY_BUFFERING_2",
+        "REVERSE_PROXY_READ_TIMEOUT_2",
+        "REVERSE_PROXY_HEADERS_2"
+      ]
+    },
+    {
+      "title": "Rates, bans and passkeys",
+      "subtitle": "The dashboard sends many requests at once, a sign-in only a few: its addresses have their own hourly limit. Komodo answers 401 to an old tab and 429 to a whole address when pages are opened and closed quickly: these two codes no longer count towards a ban. The permissions policy is the default one, with passkeys allowed.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "PERMISSIONS_POLICY"
+      ]
+    },
+    {
+      "title": "WAF exceptions",
+      "subtitle": "Compose files, environments, scripts and commands are code. The exclusions cover those fields on those addresses only.",
+      "configs": ["modsec-crs/komodo_false_positives.conf"]
+    }
+  ]
+}
