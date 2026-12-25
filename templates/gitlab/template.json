@@ -1,0 +1,143 @@
+{
+  "id": "gitlab",
+  "name": "GitLab",
+  "settings": {
+    "SERVER_NAME": "gitlab.example.com registry.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://gitlab:80",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_READ_TIMEOUT": "3600s",
+    "REVERSE_PROXY_SEND_TIMEOUT": "3600s",
+    "REVERSE_PROXY_HOST_1": "http://gitlab:80$request_uri",
+    "REVERSE_PROXY_URL_1": "^/gitlab-upload$",
+    "REVERSE_PROXY_MODSECURITY_1": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "50000m",
+    "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
+    "REVERSE_PROXY_READ_TIMEOUT_1": "3600s",
+    "REVERSE_PROXY_SEND_TIMEOUT_1": "3600s",
+    "REVERSE_PROXY_HOST_2": "http://gitlab:80$request_uri",
+    "REVERSE_PROXY_URL_2": "^/gitlab-text$",
+    "REVERSE_PROXY_MODSECURITY_2": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_2": "50m",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "2m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/(assets|v2|api/v4/(groups?/.+/-/|projects/.+/)?packages)/",
+    "LIMIT_REQ_RATE_1": "300r/s",
+    "LIMIT_REQ_URL_2": "^(/o/default)?/users/(sign_in|password|auth/ldapmain/callback)$",
+    "LIMIT_REQ_RATE_2": "120r/h",
+    "LIMIT_REQ_URL_3": "^/api/graphql$",
+    "LIMIT_REQ_RATE_3": "100r/s",
+    "BLACKLIST_URI": "^(?!(/o/default)?/users/(sign_in|password|auth/ldapmain/callback)$)(/o/[^/]+)?/users/(sign_in|password|auth/ldapmain/callback)(\\.[^/]*)?/*$",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "LIMIT_CONN_MAX_HTTP3": "400",
+    "BAD_BEHAVIOR_STATUS_CODES": "403 405 429 444",
+    "COOKIE_FLAGS_1": "preferred_language SameSite=Lax",
+    "COOKIE_FLAGS_2": "event_filter SameSite=Lax"
+  },
+  "configs": [
+    "server-http/gitlab_uploads.conf",
+    "modsec-crs/gitlab_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host names of GitLab and of its container registry, separated by a space. Keep only the first one if you do not use the registry. For private names, turn Let's Encrypt off and enter your own certificate.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of GitLab: the NGINX of the Linux package, over HTTP on port 80. The registry uses the same address. One hour is the timeout of that NGINX: the server can stay silent while it prepares a large clone.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "REVERSE_PROXY_SEND_TIMEOUT"
+      ]
+    },
+    {
+      "title": "Uploads",
+      "subtitle": "Git, LFS, container images, packages, job logs, artifacts and repository files have their own entries, without ModSecurity, which would load them into memory: the first for files of any size, the second for text up to 50 MB. Set the same address as in the previous step in both and keep $request_uri at the end.",
+      "settings": [
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_MODSECURITY_1",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
+        "REVERSE_PROXY_REQUEST_BUFFERING_1",
+        "REVERSE_PROXY_READ_TIMEOUT_1",
+        "REVERSE_PROXY_SEND_TIMEOUT_1",
+        "REVERSE_PROXY_HOST_2",
+        "REVERSE_PROXY_URL_2",
+        "REVERSE_PROXY_MODSECURITY_2",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_2",
+        "CLIENT_BODY_TIMEOUT",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ],
+      "configs": ["server-http/gitlab_uploads.conf"]
+    },
+    {
+      "title": "Methods, rates and bans",
+      "subtitle": "GitLab, Git, Docker and Terraform use more methods than a website. Pages, packages and images need many requests at once, sign-in pages only a few. BLACKLIST_URI refuses other spellings of the sign-in address, which would each have their own limit. Git, Docker and npm start with a request that GitLab answers with 401 or 404, and the API answers 400 to a wrong value: these codes no longer count towards a ban.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "LIMIT_REQ_URL_3",
+        "LIMIT_REQ_RATE_3",
+        "BLACKLIST_URI",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "Headers and cookies",
+      "subtitle": "The interface reads the language cookie on the sign-in page and the filter cookie of the activity page: they must not be HttpOnly.",
+      "settings": ["COOKIE_FLAGS_1", "COOKIE_FLAGS_2"]
+    },
+    {
+      "title": "WAF exceptions",
+      "subtitle": "Issues, comments, wikis and code contain shell, SQL, HTML and PHP. The exclusions cover those fields on those addresses only.",
+      "configs": ["modsec-crs/gitlab_false_positives.conf"]
+    }
+  ]
+}
