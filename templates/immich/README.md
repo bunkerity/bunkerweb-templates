@@ -161,10 +161,10 @@ share an address.
   scrubber across 20 years of photos makes about 125 requests per second, and the CLI with 15
   parallel uploads of small files about 80.
 - `LIMIT_REQ_RATE_2` is `60r/h` on sign-in and on the password of a shared link, each counted on its
-  own. This limit is what slows down password guessing, because Immich has none: about 1,400 tries per
-  day and address. Correct passwords count too. After 60 tries, the address gets a `429` until the
-  oldest ones are an hour old, and it is banned if it insists (ten `429` within a minute). The rest of
-  the site keeps working before the ban. Raise the value if more than 60 people sign in or open a
+  own. Immich has no such limit. This one leaves a password guesser about 1,400 tries per day and
+  address. Correct passwords count too. After 60 tries, the address gets a `429` until the oldest
+  ones are an hour old, and it is banned if it insists (ten `429` within a minute). The rest of the
+  site keeps working before the ban. Raise the value if more than 60 people sign in or open a
   protected link from the same address within an hour, for example guests on the Wi-Fi of a wedding.
 - `BLACKLIST_URI` refuses every other spelling of those two addresses, such as `/api/Auth/login` or
   `/api/auth/login/`, with a `403` that counts for the bans. Immich ignores upper case and a trailing
@@ -195,7 +195,7 @@ share an address.
 - `COOKIE_FLAGS_1` keeps `Secure` and `SameSite=Lax` on `immich_is_authenticated` but leaves
   `HttpOnly` off: the web client reads this cookie to know that you are signed in. It only holds
   `true`. The session token, `immich_access_token`, stays `HttpOnly`.
-- `PERMISSIONS_POLICY` is BunkerWeb's default list with six features allowed for Immich itself:
+- `PERMISSIONS_POLICY` is BunkerWeb's default list with six features allowed for Immich:
 
 | Feature                                                        | Used for                                                                     |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -205,31 +205,42 @@ share an address.
 | `geolocation`                                                  | The "my position" button of the map                                          |
 | `screen-wake-lock`                                             | Keeping the screen on during uploads                                         |
 
+- `REFERRER_POLICY` is `strict-origin`. By default, the browser repeats the whole address of the page in
+  the `Referer` header of every image and API call. On a folder or a search called
+  `Photos d'été (2023)`, the CRS then refused the thumbnails, and ten refusals ban the address.
+
 Immich sends its own Content Security Policy and BunkerWeb keeps it, so the template sets none.
 
 ## WAF exceptions
 
-`configs/modsec-crs/immich_false_positives.conf` holds every exception. Each one names a path, a
-method, the rules it turns off and, apart from the lists, the fields. Everything else stays checked.
+`configs/modsec-crs/immich_false_positives.conf` holds every exception. Each one names the paths, the
+methods and the CRS rules it turns off, and the fields when there are only a few. Every other CRS rule
+still checks these requests, and every rule checks the other paths.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
 > `modsec-crs` files and the exceptions stop working.
 
-| Rules                  | What was blocked                                                                                                                                                   |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `9888100`              | The duplicate check when one file name looks like an attack: the CLI then reported that everything was already uploaded and sent nothing                           |
-| `9888101`, `9888102`   | Lists over 128 KiB (`9800200`): more than about 1,300 files in a duplicate check, or 3,300 photos added to an album, downloaded or deleted at once                 |
-| `9888110` to `9888115` | Album names such as `Photos d'été (2023)` (`942100`), captions such as "as seen from the street" (`942360`) or "people watch a man" (`932230`, `932235`, `932250`) |
-| `9888116`              | A description or a comment that starts with `http://192.168.1.20/` (`931100`)                                                                                      |
-| `9888117`              | Exclusion patterns of an external library such as `**/.DS_Store` (`930120`)                                                                                        |
-| `9888130`              | About 1 random password in 60, at sign-in, sign-up, password change, on user accounts, shared links and when a password confirms a PIN change                      |
-| `9888131`, `9888132`   | Administration settings: local service addresses, custom CSS, e-mail templates and secrets                                                                         |
-| `9888133`              | The return from a sign-in provider that runs on a numeric address (`931100`)                                                                                       |
+| Rules                                        | What was blocked                                                                                                                                                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `9888100`                                    | The duplicate check when one file name looks like an attack: the CLI then reported that everything was already uploaded and sent nothing                                                                                                                      |
+| `9888101`, `9888102`                         | Lists over 128 KiB (`9800200`): more than about 1,300 files in a duplicate check, or 3,300 photos added to an album, downloaded or deleted at once                                                                                                            |
+| `9888103`                                    | The mobile app confirming what it synchronised, once an account had been deleted (`932260`)                                                                                                                                                                   |
+| `9888110` to `9888115`, `9888118`, `9888119` | Names such as `Photos d'été (2023)` for an album, a person, a tag, an account, an API key, a passkey, an automation or a backup plan (`942100`), captions such as "as seen from the street" (`942360`) or "people watch a man" (`932230`, `932235`, `932250`) |
+| `9888116`                                    | An address such as `http://192.168.1.20/` in a description, a comment, an automation or the settings (`931100`)                                                                                                                                               |
+| `9888117`                                    | Exclusion patterns of an external library or a backup, such as `**/.DS_Store` (`930120`) or `**/*.{tif,psd}` (`932280`)                                                                                                                                       |
+| `9888120`, `9888121`                         | Brackets after a slash (`932130`): a tag or an album called `Trips/[2023] Nice`, the folder `/photos/[2023]`, a storage template, a server with an IPv6 address                                                                                               |
+| `9888122`                                    | Sizes of exactly 2 or 4 GiB (`942220`). Immich proposes 4 GiB for downloaded archives, so any download of several photos was refused                                                                                                                          |
+| `9888123`, `9888124`                         | Database backups, because their name ends in `.sql.gz` (`930120`, `930130`): download, deletion and restoration                                                                                                                                               |
+| `9888130`                                    | About 1 random password in 60, at sign-in, sign-up, password change, on user accounts, shared links and when a password confirms a PIN change                                                                                                                 |
+| `9888131`, `9888132`, `9888134`              | Administration settings and their test buttons: local service addresses, custom CSS, e-mail templates and secrets                                                                                                                                             |
+| `9888133`                                    | The return from a sign-in provider that runs on a numeric address (`931100`)                                                                                                                                                                                  |
+| `9888140`                                    | The error message of Immich when the sign-in provider does not answer (`956100`): the connection was cut instead                                                                                                                                              |
 
-**Text exceptions depend on the text.** Rules `9888110` and `9888111` first look for the signs of an
-attack in the whole request: operators, comments, separators, SQL verbs, pipes, substitutions. When one
-is there, the matching exceptions do not apply and the CRS judges the request as usual.
+**Text exceptions depend on the text.** Rules `9888110`, `9888111`, `9888118`, `9888119` and `9888120`
+first look for the signs of an attack in the whole request: operators, comments, separators, SQL verbs,
+pipes, substitutions. When one is there, the matching exceptions do not apply and the CRS judges the
+request as usual.
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
@@ -237,6 +248,15 @@ is there, the matching exceptions do not apply and the CRS judges the request as
   shared links as they are and shows them to the owner of the link. Only administrators can change the
   secrets.
 - **File names and checksums in the duplicate check.** Immich only sends the names back to the client.
+- **Local addresses in the settings and in automations.** An administrator can make Immich call any
+  address of your network. In an automation, any user can do so, except for the usual forms of
+  loopback and cloud metadata addresses, which stay refused.
+- **SQL in the texts of the administrator**: the message of the sign-in page and the e-mail templates.
+  Immich only displays or sends them.
+- **System folders among the import paths of a library or a backup** (`930120`): an administrator
+  chooses these folders.
+- **File names written with brackets**, a way to hide a path from a filter, in the requests of rule
+  `9888121`. Immich never gives these texts to a shell.
 - **Long lists.** Rules `9888101` and `9888102` turn off the check that refuses a body ModSecurity cannot
   read, because it passes 128 KiB or is malformed. These routes take UUIDs, a few numbers and switches,
   the names of the duplicate check and the name of a downloaded archive. On every other route, such a
@@ -259,53 +279,79 @@ rate or connection limit.
 
 ## Validation
 
-The template was imported through the BunkerWeb 1.6.20 web UI (**Raw** mode, then **Easy** mode) and
-tested in front of Immich v4.0.1 with its machine learning service, on Docker 26.1 with Docker
-Compose 2.26. Every scenario was first run directly on Immich, then through BunkerWeb with its
-defaults to find what breaks, then through this template.
+Tested on BunkerWeb 1.6.20, imported through the web UI (**Raw** mode, then **Easy** mode), in front
+of Immich v4.0.1 with its machine learning service, on Docker 26.1 with Docker Compose 2.26. There
+were two kinds of tests:
 
-| Scenario                                                                                                                                                    | Result through the template                                                                 |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Web client in Chromium: sign-in, timeline, viewer, video, map, albums, search, settings, shared links with and without a password                           | Same as direct                                                                              |
-| Passkey: added in the account settings, then 25 sign-ins (virtual authenticator)                                                                            | 25 of 25                                                                                    |
-| 5 browsers with an empty cache opening the timeline at once, then 8 open tabs                                                                               | No request refused, all 16 WebSocket connections open                                       |
-| A session ended from another device, then four old tabs opened again                                                                                        | Sign-in page, no ban                                                                        |
-| 60 wrong passwords, then more                                                                                                                               | `401` 60 times, then `429`; the other pages still open, then a ban when the address insists |
-| 7 other spellings of the two sign-in addresses (upper case, trailing or doubled slash, encoded letter), HTTP/1.1 and HTTP/2                                 | All `403`, then a ban                                                                       |
-| Dragging the scrubber across 20 years, then 125 timeline requests per second for 4 seconds                                                                  | No request refused                                                                          |
-| Official CLI: 14 files with difficult names, then 4,000 files with `-c 15`                                                                                  | All uploaded                                                                                |
-| Mobile upload requests, built with the Dart `http` library of the app                                                                                       | All accepted                                                                                |
-| Uploads of 1.1, 2.4 and 9 GB, then 3 of 2.4 GB at once                                                                                                      | All `201`                                                                                   |
-| 116 raw requests that try to reach the upload entry with something else (other methods, encoded or doubled slashes, `..`, letter case), HTTP/1.1 and HTTP/2 | None gets past the WAF                                                                      |
-| Database backups of 5 and 60 MB, 40 profile images                                                                                                          | All accepted                                                                                |
-| A download and an upload that stand still for 20 seconds, HTTP/1.1 and HTTP/2                                                                               | Both complete                                                                               |
-| Lists of 25,000 photo identifiers and of 5,000 file names, download of 4,000 photos in one archive, deletion of 3,900 photos                                | Accepted                                                                                    |
-| 36,000 real photo captions (English, French, German) as descriptions                                                                                        | None blocked                                                                                |
-| 448 French album names and 3,000 random passwords                                                                                                           | None blocked                                                                                |
+- **On the real service**, with the limits and bans on: every web page and API address of Immich, each
+  screen in Chromium, the requests of the mobile app, maintenance mode and a database restore. What
+  failed was compared with the same request sent directly to Immich.
+- **On the CRS alone**, with the limits and bans off and in front of a server that accepts everything:
+  12,872 requests that give every field its usual, longest, accented and extreme values.
+
+The mail server, the Apprise server, the sign-in provider and the passkey device were simulated, and
+the licence addresses ran in the test mode of Immich.
+
+| Scenario                                                                                                                                                    | Result through the template                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The 503 web and API addresses of Immich, on the real service                                                                                                | 475 succeed, 23 fail in the same way as direct, 5 stay blocked (see [Known limits](#known-limits))                                                        |
+| 87 pages in Chromium: 879 buttons and menus, 213 dialogs filled in and sent                                                                                 | No request refused by BunkerWeb                                                                                                                           |
+| Photos and an album downloaded as an archive in Chromium, by the owner and through a shared link                                                            | All received                                                                                                                                              |
+| The 19 sections of the system settings, changed and saved in Chromium                                                                                       | 18 saved; Immich refuses e-mail turned on without a mail server                                                                                           |
+| 12,872 requests with ordinary and extreme values, on the CRS alone                                                                                          | 310 refused: text that looks like SQL, numbers such as `2147483648`, bare IP addresses in the sign-in provider fields, and the addresses of the row above |
+| Web client in Chromium: sign-in, timeline, viewer, video, map, albums, search, settings, shared links with and without a password                           | Same as direct                                                                                                                                            |
+| Passkey: added in the account settings, then 25 sign-ins (virtual authenticator)                                                                            | 25 of 25                                                                                                                                                  |
+| 5 browsers with an empty cache opening the timeline at once, then 8 open tabs                                                                               | No request refused, all 16 WebSocket connections open                                                                                                     |
+| A session ended from another device, then four old tabs opened again                                                                                        | Sign-in page, no ban                                                                                                                                      |
+| 60 wrong passwords, then more                                                                                                                               | `401` 60 times, then `429`; the other pages still open, then a ban when the address insists                                                               |
+| 7 other spellings of the two sign-in addresses (upper case, trailing or doubled slash, encoded letter), HTTP/1.1 and HTTP/2                                 | All `403`, then a ban                                                                                                                                     |
+| Dragging the scrubber across 20 years, then 125 timeline requests per second for 4 seconds                                                                  | No request refused                                                                                                                                        |
+| Official CLI: 14 files with difficult names, then 4,000 files with `-c 15`                                                                                  | All uploaded                                                                                                                                              |
+| Mobile upload requests, built with the Dart `http` library of the app                                                                                       | All accepted                                                                                                                                              |
+| Uploads of 1.1, 2.4 and 9 GB, then 3 of 2.4 GB at once                                                                                                      | All `201`                                                                                                                                                 |
+| 116 raw requests that try to reach the upload entry with something else (other methods, encoded or doubled slashes, `..`, letter case), HTTP/1.1 and HTTP/2 | None gets past the WAF                                                                                                                                    |
+| Database backups of 5 and 60 MB, 40 profile images                                                                                                          | All accepted                                                                                                                                              |
+| A download and an upload that stand still for 20 seconds, HTTP/1.1 and HTTP/2                                                                               | Both complete                                                                                                                                             |
+| Lists of 25,000 photo identifiers and of 5,000 file names, download of 4,000 photos in one archive, deletion of 3,900 photos                                | Accepted                                                                                                                                                  |
+| 36,000 real photo captions (English, French, German) as descriptions                                                                                        | None blocked                                                                                                                                              |
+| 448 French album names and 3,000 random passwords                                                                                                           | None blocked                                                                                                                                              |
 
 <details>
 <summary>Attack requests sent through the template</summary>
 
-39 typical payloads (13 SQL injection, 7 XSS, 7 file access, 12 command injection) were sent to each
-place below, with the rate limits and bans off so that each request was judged by the CRS alone.
+Each request was judged by the CRS alone: rate limits and bans off, in front of a server that accepts
+everything.
 
-| Place                                                                                             | Blocked                                                                             |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 16 text fields with exceptions (descriptions, names, comments, searches, paths, e-mail templates) | 38 of 39 in each, as without the template. The one that passes is a bare `` `id` `` |
-| Custom CSS (administrators)                                                                       | 35 of 39, against 38 without the template                                           |
-| 5 other fields and query strings on the same routes                                               | 38 of 39 in each, as without the template                                           |
-| Bulk edit and deletion on `/api/assets`: 8 fields and query strings                               | 38 of 39 in each, as without the template                                           |
-| 8 places on other routes, headers and cookies included                                            | Same as without the template                                                        |
-| Attack placed after 200 KB or 2.2 MB of padding, outside the long lists                           | All refused with a `400`                                                            |
-| Password and name in the duplicate check                                                          | None: these fields are not checked (see [WAF exceptions](#waf-exceptions))          |
-| Any part of an upload                                                                             | None: uploads do not go through the WAF (see [Uploads](#uploads))                   |
+53 payloads (11 SQL injection, 6 XSS, 6 file access, 11 command injection, 14 shell expressions and
+patterns, 5 internal addresses) were sent to the 58 fields and 9 addresses that have exceptions, then
+again with another method, to another route, as a form or under another name. Of these 13,250 requests,
+12,042 were blocked. The others are:
+
+| Not blocked                                                                                                     | Requests |
+| --------------------------------------------------------------------------------------------------------------- | -------- |
+| Any payload in the passwords of the e-mail and Apprise settings: these fields are not checked                   | 318      |
+| Two file names written with brackets (rule `9888121`)                                                           | 366      |
+| A bare `` `id` `` and an unusual spelling of a loopback address, which no active CRS rule looks for             | 488      |
+| Loopback and metadata addresses in the machine learning, sign-in provider and Apprise addresses of the settings | 24       |
+| SQL in the message of the sign-in page                                                                          | 12       |
+
+39 typical payloads were also sent to each place below.
+
+| Place                                                                   | Blocked                                                                    |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Custom CSS (administrators)                                             | 35 of 39, against 38 without the template                                  |
+| Bulk edit and deletion on `/api/assets`: 8 fields and query strings     | 38 of 39 in each, as without the template                                  |
+| 8 places on other routes, headers and cookies included                  | Same as without the template                                               |
+| Attack placed after 200 KB or 2.2 MB of padding, outside the long lists | All refused with a `400`                                                   |
+| Password and name in the duplicate check                                | None: these fields are not checked (see [WAF exceptions](#waf-exceptions)) |
+| Any part of an upload                                                   | None: uploads do not go through the WAF (see [Uploads](#uploads))          |
 
 </details>
 
 With the limits and bans on, the web client, CLI and mobile scenarios ran without a `429` or a ban,
 and repeated attack requests got their address banned within a few seconds.
 
-The files were also checked with these commands, run from the root of the repository. All of them pass:
+These checks pass, run from the root of the repository:
 
 ```bash
 jq . templates/immich/template.json
@@ -319,25 +365,32 @@ of `immich_false_positives.conf`, with empty tag and exclusion lists (`tags`, `e
 crs-linter -v 4.30.0 -t tags -f excl -E excl -T tests -d . -r rules/immich_false_positives.conf
 ```
 
-It reports only the missing `ver` action, tags and tests, which do not apply to templates, and two
+It reports only the missing `ver` action, tags and tests, which do not apply to templates, and three
 variables as unused that later rules read.
 
 ## Known limits
 
-- **Text that stays blocked** (`403`): HTML with attributes such as an image or a link tag, complete
-  SQL queries, shell command lines, `../`, `/etc/hosts`, and a semicolon followed by an SQL verb, as
-  in "beach day; select the best". Immich shows a generic error and does not save the text. Ten such
-  refusals within a minute ban the address for a day: lift the ban on the **Bans** page.
+- **Text that stays blocked** (`403`): HTML with an image tag, complete SQL queries, shell command
+  lines, `../`, `/etc/hosts`, and a semicolon followed by an SQL verb, as in "beach day; select the
+  best". Immich shows a generic error and does not save the text. Ten such refusals within a minute ban
+  the address for a day: lift the ban on the **Bans** page.
+- **An automation that calls the same host** (`http://localhost`, `http://127.0.0.1`) or a cloud metadata
+  address is refused by rule `934110`, because any user can create one. Give the address of the service
+  on your network instead.
 - **A public port other than 443.** Immich compares the address of the page with the `Host` header, from
   which BunkerWeb drops the port. Set `REVERSE_PROXY_CUSTOM_HOST` to the name and port. Not tested.
 - **Editing more than about 3,300 photos at once** (date, description, archive) gets a `400`. Select
-  fewer photos, or raise `MODSECURITY_REQ_BODY_NO_FILES_LIMIT`: checking 1 MB of identifiers takes a
-  worker more than a minute.
+  fewer photos, or raise `MODSECURITY_REQ_BODY_NO_FILES_LIMIT` a little: the CRS reads long lists
+  slowly.
 - **The resumable upload API** (`/api/uploads`, marked alpha) is blocked by rule `920420`. Immich
   4.0.1 does not use it in the web client, the mobile app or the CLI.
+- **The polling fallback of the WebSocket** (`POST /api/socket.io`) is blocked by the same rule. The web
+  client and the mobile app connect with a WebSocket only.
+- **A tool that sends its API key in the address** (`?apiKey=`) can get a `403` on the duplicate check
+  when a file name holds an apostrophe. Send the key in the `x-api-key` header, as the official CLI does.
 - **Not tested**: the published mobile app (its upload requests were reproduced with the same Dart
-  HTTP library), sign-in with a real OAuth provider (only its return address was replayed), and
-  hardware transcoding.
+  HTTP library), sign-in with a real OAuth provider, the FUTO backup addresses that need a
+  FUTO account (they were called, and answer with the same error as direct), and hardware transcoding.
 
 ---
 
