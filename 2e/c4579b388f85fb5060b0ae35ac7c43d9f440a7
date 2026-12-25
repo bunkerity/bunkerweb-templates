@@ -1,0 +1,61 @@
+templates/home-assistant/template.json
+  s_0f418992359c5b::t_f6559f3149d14f 1-23,25,27-93,95-114,116-118,121-123
+  s_0f418992359c5b::t_9cbe2bafe8ba56 24
+  s_0f418992359c5b::t_cdc1d256bfaee5 26
+  s_0f418992359c5b::t_5927ea71f8d842 94,115,120
+  s_0f418992359c5b::t_e6cc8d766ceddc 119
+  s_257ff73879e51e::t_d20f1b9ba31f88 124-125
+templates/home-assistant/configs/server-http/home-assistant_uploads.conf
+  s_0f418992359c5b::t_214dbf74d92059 12
+  s_0f418992359c5b::t_f6559f3149d14f 1-4,17-19
+  s_0f418992359c5b::t_cdc1d256bfaee5 5-11,13-16
+templates/home-assistant/README.md
+  s_0f418992359c5b::t_b202d31554c5f6 34-36,38-41,143-144,207-215
+  s_0f418992359c5b::t_e6cc8d766ceddc 283
+  s_0f418992359c5b::t_564f6e598b15e3 360-361,381-384
+  s_0f418992359c5b::t_5251799db64048 131-132,157-159,223,261,275-276
+  s_0f418992359c5b::t_1ece789ee6408f 289-291,293-302
+  s_0f418992359c5b::t_f9b34e9fddaa62 345,355-356
+  s_0f418992359c5b::t_3a3ca5154d7ac8 48-49
+  s_0f418992359c5b::t_d900e754080665 292
+  s_0f418992359c5b::t_f816c92e9fc8c4 229-242,284-288,303-309,311-318,323-336,362
+  s_0f418992359c5b::t_155e14c7b4a845 145-147,339-344,346-353
+  s_0f418992359c5b::t_acdcdd5134a1ce 123-124,253-260
+  s_0f418992359c5b::t_2bab6a1a6d38ea 373-378
+  s_0f418992359c5b::t_15be5fde88b06c 250-252
+  s_0f418992359c5b::t_98ba33a3f19da2 279-282,319-322,337-338,354,357-359,363-372,379-380,385-390
+  s_0f418992359c5b::t_66c7e812e9ce0f 310
+  s_0f418992359c5b::t_5551177aa6c850 1-33,37,42-47,50-122,125-130,133-142,148-156,160-206,216-222,224-228,243-249,262-274,277-278
+  s_257ff73879e51e::t_7980c51a977fe9 391-394
+templates/home-assistant/configs/modsec-crs/home-assistant_false_positives.conf
+  s_0f418992359c5b::t_789c641d6a8ce6 216-254,274-286
+  s_0f418992359c5b::t_f4d60b752d7979 256-260,263,270-273
+  s_0f418992359c5b::t_f6559f3149d14f 1-35,66-67,70-72,74-75,77-87,92-95,98-108,113,118-121,123-125,127-128,142-145,151-157,159,161-182,215,255,261-262,264-269
+  s_0f418992359c5b::t_9cbe2bafe8ba56 36-65,68-69,76,146-150,158,160,186-213
+  s_0f418992359c5b::t_18c169673ba1c6 96-97,109-112,114-117,122,126,129-141,183-185,214
+  s_0f418992359c5b::t_ebeff5d71736da 73,88-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ec4579b388f85fb5060b0ae35ac7c43d9f440a7",
+  "prompts": {},
+  "sessions": {
+    "s_0f418992359c5b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8430f33b-d337-4f61-9290-69aea3935b03",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
