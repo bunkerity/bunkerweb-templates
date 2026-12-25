@@ -369,6 +369,16 @@ CRS gives to that setup rule.
 | `9885000` | `redmine` |
 | `9886000` | `proxmox-ve` |
 | `9887000` | `zimbra` |
+| `9888000` | `immich` |
+| `9889000` | `home-assistant` |
+| `9890000` | `qbittorrent` |
+| `9891000` | `adguard-home` |
+| `9892000` | `servarr` |
+| `9893000` | `gitlab` |
+| `9894000` | `stalwart` |
+| `9895000` | `semaphore` |
+| `9896000` | `seerr` |
+| `9897000` | `komodo` |
 
 ### Rule form
 
