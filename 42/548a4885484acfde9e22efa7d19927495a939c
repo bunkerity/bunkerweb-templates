@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_257ff73879e51e::t_bdd6c9b652e06c 8-18
+README.md
+  s_257ff73879e51e::t_73c520f6a0d473 93-94,112,121,125,132-133,137,139-140
+TEMPLATE_GUIDE.md
+  s_257ff73879e51e::t_70cb61ce991cd9 372-381
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42548a4885484acfde9e22efa7d19927495a939c",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "unknown"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
