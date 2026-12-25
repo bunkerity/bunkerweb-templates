@@ -1,0 +1,31 @@
+templates/stalwart/README.md
+  s_257ff73879e51e::t_107edfbb2351f3 169,283-295,299-300,304-307,314-316,358
+templates/stalwart/configs/modsec-crs/stalwart_false_positives.conf
+  s_46fcb0af5bcec5::t_2ca680f97b0f75 13,28,36,45,53,63,78,92,114,132,151,164,174,190,198,208,225,233,258,267,282,301,313,331,345-346,348
+templates/stalwart/configs/server-http/stalwart_sign_in.conf
+  s_46fcb0af5bcec5::t_2f271868f9dad1 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0292003d61225fc0c73028f118b9389391b12259",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_46fcb0af5bcec5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca28769a-afc4-4c50-bd3e-b33b7c3b24c9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
