@@ -175,7 +175,7 @@ torrents.
 `MODSECURITY_REQ_BODY_NO_FILES_LIMIT` is `1048576`, 1 MB, for forms without files. With the default,
 128 KB, pasting 100 magnet links with 20 trackers each, or selecting more than about 3,000 torrents,
 got a `400`. Above 128 KB, only the API is accepted, sign-in aside, and only when no field holds an
-HTML tag or `../` (rules `9890520` to `9890530`). The CRS then leaves the fields unread. The rest
+HTML tag or `../` (rules `9890190` to `9890200`). The CRS then leaves the fields unread. The rest
 gets a `413`, which keeps the load on BunkerWeb low.
 
 ### Rates, connections and bans
@@ -246,7 +246,7 @@ addresses, the method and the fields or rules it covers. The CRS still checks th
 | Rules                | What was blocked                                                                                                                                                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `9890100`            | 1 random password in 45 at sign-in                                                                                                                                                                                        |
-| `9890005`, `9890530` | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                                                                |
+| `9890180`, `9890200` | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                                                                |
 | `9890110`            | Every save of the options, 1 RSS rule in 10, cookies for downloads, the state of the interface                                                                                                                            |
 | `9890120`            | 1 torrent, file or category name in 30, such as `Perl Jam Session`, `PHP & MySQL` or `The Linux Command Line - bash, sed & awk`, and searches for them                                                                    |
 | `9890130`            | Trackers, web seeds, RSS feeds, search plugins and links to a numeric address, such as `http://192.168.1.20:9117/dl/...` (`931100`), or to the server itself, such as `http://127.0.0.1:9117/dl/...` (`934110`, `934190`) |
