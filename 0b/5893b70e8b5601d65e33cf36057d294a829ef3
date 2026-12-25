@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_257ff73879e51e::t_62fe1e6b83116b 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b5893b70e8b5601d65e33cf36057d294a829ef3",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "unknown"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
