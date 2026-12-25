@@ -7,7 +7,7 @@
 
 <h1 align="center">Servarr</h1>
 
-<p align="center">One template for Sonarr, Radarr, Lidarr and Prowlarr, with title, API and sign-in tuning</p>
+<p align="center">Sonarr, Radarr, Lidarr and Prowlarr template with title, API and sign-in tuning</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/BunkerWeb-1.6.20-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.20" />
@@ -253,8 +253,9 @@ the live updates and the sign-in, all of them concern addresses that need a sess
 - **System file names** (`930120`, one rule) in the requests of the buttons that sign in to Plex, Trakt, Spotify
   and the like, in the form and in the address. Every other rule still reads them.
 - **SQL and shell commands in titles, folders, links and searches**, the return address of the sign-in page
-  included, and one rule each on system files (`930120`), numeric addresses (`931100`) and JavaScript
-  (`934110`, `941390`). HTML in a title and paths that climb with `../` are still refused.
+  included, and one rule each on system files (`930120`), numeric addresses (`931100`), PHP functions
+  (`933160`), cloud metadata addresses (`934110`) and JavaScript (`941390`). HTML in a title and paths
+  that climb with `../` are still refused.
 - **Long lists**: the library import, and any body past 128 KB on the addresses of `9892170` and `9892171`. The
   address, the headers and the cookies of these requests stay checked.
 - **Data leaks in the answers of the API and in the logs**, that only a signed-in user reads.
