@@ -1,0 +1,36 @@
+templates/seerr/template.json
+  s_cc9b648d737f57::t_5a5a3c7e58fc81 35
+  s_cc9b648d737f57::t_744439b46ed568 61
+  s_cc9b648d737f57::t_f9ad7a03b9bda2 34,77,87
+  s_cc9b648d737f57::t_de4a6e3a43d8d6 23,66-67,72
+  s_cc9b648d737f57::t_23efee55e2a285 1-22,24-26,29,36,38-60,62-65,68-71,74-75,78-79,82-86,88-93,95-96
+  s_cc9b648d737f57::t_1e0d83f6090e83 37,73,94,97
+  s_cc9b648d737f57::t_5a5d8a547704fd 27-28,30-33,76,80-81
+templates/seerr/configs/modsec-crs/seerr_false_positives.conf
+  s_cc9b648d737f57::t_23efee55e2a285 1-9,11-68,70,72-91,114-223,228-250,271-274,276-288,290-298
+  s_cc9b648d737f57::t_70c78a4472984b 69,71,92-113,224-227,251-270,275,289
+  s_cc9b648d737f57::t_1a0595d37ac34a 10
+templates/seerr/README.md
+  s_cc9b648d737f57::t_1a0595d37ac34a 35-41,136-145,177-179,181-193,201-209
+  s_cc9b648d737f57::t_f5cb7765d29e8e 180
+  s_cc9b648d737f57::t_3da126501041db 118-119,168-173,176,194-200,210-220,224-226,229-235
+  s_cc9b648d737f57::t_0e5d640a3f9cb7 227-228
+  s_cc9b648d737f57::t_45274843373647 1-34,42-117,120-135,146-167,221-223,236-241
+  s_cc9b648d737f57::t_43810055197fad 174-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f0e7b1a1afb4c088b7dec6060a259707703a84b0",
+  "prompts": {},
+  "sessions": {
+    "s_cc9b648d737f57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3ed3266-4be4-40af-84af-2c43bbba59ef",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
