@@ -1,0 +1,92 @@
+{
+  "id": "semaphore",
+  "name": "Semaphore UI",
+  "settings": {
+    "SERVER_NAME": "semaphore.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://semaphore:3000",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_HOST_1": "http://semaphore:3000",
+    "REVERSE_PROXY_URL_1": "/api/ws",
+    "REVERSE_PROXY_WS_1": "yes",
+    "REVERSE_PROXY_READ_TIMEOUT_1": "300s",
+    "MAX_CLIENT_SIZE": "50m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE|OPTIONS|LOCK|UNLOCK",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/api/auth/login/?$",
+    "LIMIT_REQ_RATE_1": "60r/h",
+    "LIMIT_REQ_URL_2": "^/api/auth/(verify|recovery)/?$",
+    "LIMIT_REQ_RATE_2": "20r/h",
+    "BAD_BEHAVIOR_STATUS_CODES": "400 403 404 405 429 444"
+  },
+  "configs": ["modsec-crs/semaphore_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host name of Semaphore. For a private name, turn Let's Encrypt off and enter your own certificate.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of Semaphore in both HOST fields: port 3000 over HTTP. The second entry is the WebSocket that streams the task logs: Semaphore sends a ping every 108 seconds, longer than the default timeout of 60 seconds.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_WS_1",
+        "REVERSE_PROXY_READ_TIMEOUT_1"
+      ]
+    },
+    {
+      "title": "Methods, sizes, rates and bans",
+      "subtitle": "Terraform locks its state with LOCK and UNLOCK. Backups, webhooks and runner logs can weigh several megabytes. The sign-in, code and recovery addresses have their own hourly limits, because Semaphore does not limit the attempts. An old tab answers 401 in a loop once its session has expired: this code no longer counts towards a ban.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "MAX_CLIENT_SIZE",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "WAF exceptions",
+      "subtitle": "Playbook variables, inventories, scripts and task logs are code. The exclusions cover those fields on those addresses only.",
+      "configs": ["modsec-crs/semaphore_false_positives.conf"]
+    }
+  ]
+}
