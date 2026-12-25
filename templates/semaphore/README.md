@@ -165,13 +165,13 @@ addresses and the fields or rules it covers. The CRS still checks the rest.
 
 | Rules                                      | What was blocked                                                                                                                |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `9895010`, `9895020`, `9895030`            | Every Ansible template (`932260`), every variable group with a secret (`930120`), most variables, inventories, scripts and URLs |
-| `9895040`                                  | Random passwords, and an account named `ansible`                                                                                |
-| `9895050`                                  | OpenID Connect returns from a provider with a numeric address (`931100`)                                                        |
-| `9895060`, `9895070`, `9895080`, `9895090` | The Ansible results of a task, the list of playbooks of a repository, and two task numbers, `2147483648` and `4294967296`       |
-| `9895100`                                  | One kind of event in the filter of the audit log                                                                                |
-| `9895110`                                  | GitHub pull requests, many pushes, Terraform states and backups, and every one of them over 128 KB                              |
-| `9895120`                                  | Every registration and every log of a remote runner, sent without a `Content-Type` header (`920340`, `920640`)                  |
+| `9895100`, `9895110`, `9895120`            | Every Ansible template (`932260`), every variable group with a secret (`930120`), most variables, inventories, scripts and URLs |
+| `9895130`                                  | Random passwords, and an account named `ansible`                                                                                |
+| `9895140`                                  | OpenID Connect returns from a provider with a numeric address (`931100`)                                                        |
+| `9895150`, `9895160`, `9895170`, `9895180` | The Ansible results of a task, the list of playbooks of a repository, and two task numbers, `2147483648` and `4294967296`       |
+| `9895190`                                  | One kind of event in the filter of the audit log                                                                                |
+| `9895200`                                  | GitHub pull requests, many pushes, Terraform states and backups, and every one of them over 128 KB                              |
+| `9895210`                                  | Every registration and every log of a remote runner, sent without a `Content-Type` header (`920340`, `920640`)                  |
 | `9895500`                                  | Task logs that quote an error message or source code, and the description of the API, in the answers                            |
 
 **Cost.** The CRS no longer checks:
