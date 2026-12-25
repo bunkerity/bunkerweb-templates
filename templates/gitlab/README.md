@@ -159,7 +159,7 @@ proxy entries instead, where it is off. `configs/server-http/gitlab_uploads.conf
 - `MODSECURITY_REQ_BODY_NO_FILES_LIMIT` is `2m`, for the requests that do go through ModSecurity. A
   description or a comment can have a million characters, and with the default of 128 KB a long one
   gets a `400`. Above 128 KB, only the texts that the CRS leaves unread are accepted (rule
-  `9893045`). The rest gets a `413`, which keeps the load on BunkerWeb low.
+  `9893145`). The rest gets a `413`, which keeps the load on BunkerWeb low.
 
 > [!WARNING]
 > The WAF reads nothing of these uploads: not the body, nor the address, the headers and the cookies of that
@@ -260,32 +260,33 @@ file does not list them one by one: it looks at the fields that are **not** text
 
 | Rules                  | What was blocked                                                                                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `9893010` to `9893040` | Issues, comments, wiki pages, snippets, CI/CD variables, commit messages and settings that quote code or an error message, and random passwords                                      |
-| `9893025`              | Webhooks whose address has a masked part, such as `https://hooks.example.com/{token}`, and abuse reports with a link that contains an apostrophe                                     |
-| `9893005`, `9893045`   | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                           |
-| `9893050`              | The message of a commit that deletes a file                                                                                                                                          |
-| `9893060`              | The administration settings and the coverage of a commit status, sent through the API: their names look like files (`930120`)                                                        |
-| `9893070` to `9893090` | The queries of the interface: GraphQL variables look like MongoDB operators (`942290`), and a size of exactly 2 or 4 GiB like an attack (`942220`)                                   |
-| `9893100`              | Projects, groups and users with a name such as `example.com` or `site.conf`: the CRS refuses addresses that end like some files (`920440`)                                           |
-| `9893110` to `9893130` | Pages and API addresses of files such as `.env`, `wp-config.php`, `id_rsa`, `web.config` or `src/app/[slug]/page.tsx`, attachments and help pages, and invitations by e-mail address |
-| `9893140`              | Every script, style and request of a page whose address contains code, such as a code search: the browser sends that address in `Referer` (`942100`)                                 |
-| `9893150`              | A script of the interface, `pages.user_settings.profiles.show.js`: every visit to the profile page counted towards a ban (`930130`). The logos of Docker (`932260`)                  |
-| `9893160`              | Every `git clone`, `fetch` and `push`, and Git LFS: the address contains `.git/` (`930130`, `920420`)                                                                                |
-| `9893170`              | Every `docker push`: the content types of the manifests (`920420`)                                                                                                                   |
-| `9893180`              | Searches for code, commands and error messages, and searches in issues, merge requests and commits                                                                                   |
-| `9893190` to `9893220` | In the other lists: filters by name, label or milestone, and pages that take a path, a branch or a revision                                                                          |
-| `9893230`              | NuGet clients of version 2: the parameter `$filter` (`942290`)                                                                                                                       |
-| `9893240`              | Applications that sign in with GitLab, badges, mirrors, links and the commands of a Mattermost server, at an address such as `http://192.168.1.20:3000/callback` (`931100`)          |
-| `9893250`              | The custom domains of GitLab Pages: the names of the fields (`934100`)                                                                                                               |
-| `9893260`              | Attachments whose file name has an apostrophe, such as `Capture d'écran.png` (`920120`)                                                                                              |
-| `9893270`              | Pages and job logs that show code or an error message: the connection was cut (`95xxxx`)                                                                                             |
-| `9893280`              | The Web IDE saves its settings as `text/plain` (`920420`)                                                                                                                            |
+| `9893110` to `9893140` | Issues, comments, wiki pages, snippets, CI/CD variables, commit messages and settings that quote code or an error message, and random passwords                                      |
+| `9893125`              | Webhooks whose address has a masked part, such as `https://hooks.example.com/{token}`, and abuse reports with a link that contains an apostrophe                                     |
+| `9893100`, `9893145`   | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                           |
+| `9893150`              | The message of a commit that deletes a file                                                                                                                                          |
+| `9893160`              | The administration settings and the coverage of a commit status, sent through the API: their names look like files (`930120`)                                                        |
+| `9893170` to `9893190` | The queries of the interface: GraphQL variables look like MongoDB operators (`942290`), and a size of exactly 2 or 4 GiB like an attack (`942220`)                                   |
+| `9893200`              | Projects, groups and users with a name such as `example.com` or `site.conf`: the CRS refuses addresses that end like some files (`920440`)                                           |
+| `9893210` to `9893230` | Pages and API addresses of files such as `.env`, `wp-config.php`, `id_rsa`, `web.config` or `src/app/[slug]/page.tsx`, attachments and help pages, and invitations by e-mail address |
+| `9893240`              | Every script, style and request of a page whose address contains code, such as a code search: the browser sends that address in `Referer` (`942100`)                                 |
+| `9893250`              | A script of the interface, `pages.user_settings.profiles.show.js`: every visit to the profile page counted towards a ban (`930130`). The logos of Docker (`932260`)                  |
+| `9893260`              | Every `git clone`, `fetch` and `push`, and Git LFS: the address contains `.git/` (`930130`, `920420`)                                                                                |
+| `9893270`              | Every `docker push`: the content types of the manifests (`920420`)                                                                                                                   |
+| `9893280`              | Searches for code, commands and error messages, and searches in issues, merge requests and commits                                                                                   |
+| `9893290` to `9893320` | In the other lists: filters by name, label or milestone, and pages that take a path, a branch or a revision                                                                          |
+| `9893330`              | NuGet clients of version 2: the parameter `$filter` (`942290`)                                                                                                                       |
+| `9893340`              | Applications that sign in with GitLab, badges, mirrors, links and the commands of a Mattermost server, at an address such as `http://192.168.1.20:3000/callback` (`931100`)          |
+| `9893350`              | The custom domains of GitLab Pages: the names of the fields (`934100`)                                                                                                               |
+| `9893360`              | Attachments whose file name has an apostrophe, such as `Capture d'écran.png` (`920120`)                                                                                              |
+| `9893370`              | Pages and job logs that show code or an error message: the connection was cut (`95xxxx`)                                                                                             |
+| `9893380`              | The Web IDE saves its settings as `text/plain` (`920420`)                                                                                                                            |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
 - **Text and code in requests that write.** GitLab stores them as text and cleans the HTML when it displays them.
-  The query string, the names of the fields, the headers and the cookies are still checked, and so are the plain
-  fields.
+  The names of the fields, the headers and the cookies are still checked, and so are the plain fields. In the query
+  string of these requests, a text field such as `path` or `title` is not checked when the string only holds letters,
+  digits and simple punctuation.
 - **The text of GraphQL queries.** GitLab only accepts its own schema.
 - **The path of the addresses that end in a file, a branch or a tag**, for file names, shell commands and PHP. Steps
   towards a parent folder are still refused.
@@ -295,7 +296,7 @@ file does not list them one by one: it looks at the fields that are **not** text
   refuses webhooks to its own network unless an administrator allows them.
 - **The `Referer` header, when it is an address of the same site.** GitLab only takes a path from it, to bring the user
   back to the previous page.
-- **The names of attached files**, for quotes, `;` and `=` (`9893260`): the rule is off for every request that sends a
+- **The names of attached files**, for quotes, `;` and `=` (`9893360`): the rule is off for every request that sends a
   file, on every address.
 - **Error messages in the answers**, except on the sign-in, password reset and OAuth pages. In production GitLab shows its
   own error page, without details.
