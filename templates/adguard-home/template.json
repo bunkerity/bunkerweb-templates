@@ -1,0 +1,90 @@
+{
+  "id": "adguard-home",
+  "name": "AdGuard Home",
+  "settings": {
+    "SERVER_NAME": "www.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://adguard-home:3000",
+    "REVERSE_PROXY_HEADERS": "Authorization \"\";CF-Connecting-IP \"\";True-Client-IP \"\"",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|QUERY|PUT",
+    "MAX_CLIENT_SIZE": "1m",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/control/login$",
+    "LIMIT_REQ_RATE_1": "2r/m",
+    "LIMIT_REQ_URL_2": "^/dns-query(/|$)",
+    "LIMIT_REQ_RATE_2": "1000r/s",
+    "LIMIT_CONN_MAX_HTTP2": "500",
+    "LIMIT_CONN_MAX_HTTP3": "500",
+    "BAD_BEHAVIOR_STATUS_CODES": "400 403 404 405 429 444"
+  },
+  "configs": ["modsec-crs/adguard-home_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set your AdGuard Home host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the AdGuard Home address, port 3000 unless you chose another one. Finish its first-run assistant first: until then, anyone can set the administrator's password. MAX_CLIENT_SIZE holds about 35,000 filtering rules.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HEADERS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "ALLOWED_METHODS",
+        "MAX_CLIENT_SIZE"
+      ]
+    },
+    {
+      "title": "Security - Limits and bans",
+      "subtitle": "Leave room for the DNS questions of a whole household behind one address. Each address gets 2 sign-in attempts per minute: behind a proxy, AdGuard Home cannot tell one visitor from another.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "Security - CRS exclusions",
+      "subtitle": "Without it, browsers and scripts that send their DNS questions with POST get no answer, and many filtering rules, upstream servers and certificates cannot be saved. Every DNS question also takes longer.",
+      "configs": ["modsec-crs/adguard-home_false_positives.conf"]
+    }
+  ]
+}
