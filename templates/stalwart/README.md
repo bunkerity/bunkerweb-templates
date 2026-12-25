@@ -166,7 +166,7 @@ off. `configs/server-http/stalwart_uploads.conf` sends these requests there, and
 - `CLIENT_BODY_TIMEOUT` is `60s`, NGINX's own default: how long an upload may stand still.
 - `MODSECURITY_REQ_BODY_NO_FILES_LIMIT` is `2m`, for the requests that do go through ModSecurity.
   With the default of 128 KB, a draft with a long HTML text gets a `400`. Above 128 KB, only the
-  texts that the CRS leaves unread are accepted (rule `9894055`). The rest gets a `413`, which
+  texts that the CRS leaves unread are accepted (rule `9894155`). The rest gets a `413`, which
   keeps the load on BunkerWeb low.
 
 > [!WARNING]
@@ -280,37 +280,40 @@ list the fields that hold text: it looks at those that do **not**.
 
 | Rules                  | What was blocked                                                                                                                                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `9894010` to `9894050` | Drafts, messages, signatures, vacation replies, notes, Sieve scripts, spam rules and expressions that contain HTML, code or an address                                                                              |
-| `9894005`, `9894055`   | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                                                          |
-| `9894052`              | Calendars and address books with more than about 1,000 entries: the list that a client asks for is over 128 KB                                                                                                      |
-| `9894060` to `9894075` | Settings whose name looks like a file, such as `forwardedHops` (`930120`), answers on several lines to the questions of a booking (`921150`), and lists of addresses such as `[fd00::10]:9092` (`932130`, `934110`) |
-| `9894100`, `9894110`   | Random passwords on the sign-in page and secrets of OAuth clients                                                                                                                                                   |
-| `9894120` to `9894135` | Applications that sign in with an address of the device, such as `http://127.0.0.1:8400/callback` (`931100`)                                                                                                        |
-| `9894200`              | Addresses that end with an account name, such as `/dav/cal/alice@example.com`: `.com` looks like a program (`920440`)                                                                                               |
-| `9894210`              | Files and attachments with a name such as `config.php`, `.env` or `d'été (1).txt`                                                                                                                                   |
-| `9894220`              | The settings of a web client that Stalwart serves, such as Bulwark: `/webmail/config.json` (`930130`)                                                                                                               |
-| `9894300`              | The headers `If` and `Lock-Token`, which lock a file while it is open in an office suite (`920450`)                                                                                                                 |
-| `9894310`              | The name and the description of a calendar or an address book that contain code                                                                                                                                     |
-| `9894320`              | rclone sends its XML without a type (`920340`, `920640`). The WAF now reads it as XML                                                                                                                               |
-| `9894400`              | Messages, files and events that quote a database error, PHP code or a stack trace: the connection was cut when they were read (`95xxxx`)                                                                            |
+| `9894110` to `9894150` | Drafts, messages, signatures, vacation replies, notes, Sieve scripts, spam rules and expressions that contain HTML, code or an address                                                                              |
+| `9894100`, `9894155`   | These two refuse: more than 10,000 fields (`413`, or `400` in JSON), and more than 128 KB for the CRS to read (`413`). They keep the load on BunkerWeb low                                                          |
+| `9894152`              | Calendars and address books with more than about 1,000 entries: the list that a client asks for is over 128 KB                                                                                                      |
+| `9894160` to `9894175` | Settings whose name looks like a file, such as `forwardedHops` (`930120`), answers on several lines to the questions of a booking (`921150`), and lists of addresses such as `[fd00::10]:9092` (`932130`, `934110`) |
+| `9894200`, `9894210`   | Random passwords on the sign-in page and secrets of OAuth clients                                                                                                                                                   |
+| `9894220` to `9894235` | Applications that sign in with an address of the device, such as `http://127.0.0.1:8400/callback` (`931100`)                                                                                                        |
+| `9894300`              | Addresses that end with an account name, such as `/dav/cal/alice@example.com`: `.com` looks like a program (`920440`)                                                                                               |
+| `9894310`              | Files and attachments with a name such as `config.php`, `.env` or `d'été (1).txt`                                                                                                                                   |
+| `9894320`              | The settings of a web client that Stalwart serves, such as Bulwark: `/webmail/config.json` (`930130`)                                                                                                               |
+| `9894400`              | The headers `If` and `Lock-Token`, which lock a file while it is open in an office suite (`920450`)                                                                                                                 |
+| `9894410`              | The name and the description of a calendar or an address book that contain code                                                                                                                                     |
+| `9894420`              | rclone sends its XML without a type (`920340`, `920640`). The WAF now reads it as XML                                                                                                                               |
+| `9894500`              | Messages, files and events that quote a database error, PHP code or a stack trace: the connection was cut when they were read (`95xxxx`)                                                                            |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
-- **The answers of JMAP, CalDAV, CardDAV and WebDAV**, for leaked error messages. The public pages
-  keep that check.
+- **The answers of JMAP, CalDAV, CardDAV and WebDAV**, for leaked error messages and web shells. The
+  public pages keep these checks.
 - **The text of JMAP requests.** Stalwart asks for an account before it reads them, stores them as
   text, and has no SQL query or shell command that uses them. The query string, the headers and the
   cookies are still checked.
-- **The password of the sign-in page.** The other fields of that page are still checked.
+- **The password of the sign-in page**, and the secret of an OAuth client on `/auth/token`. The other
+  fields are still checked.
+- **The return address of an application on the device**, such as `http://127.0.0.1:8400/callback`,
+  for three rules (`931100`, `932130`, `934110`).
 - **The names of files** under `/dav/file/` and `/jmap/download/`, for file names and shell
   commands. Steps towards a parent folder, variables and commands after a separator are still
   refused.
 - **The name and the description of calendars, address books and folders**, sent with `PROPPATCH`,
   `MKCOL` and `MKCALENDAR`.
 
-The public pages, open to strangers, keep the whole CRS: sign-in, device authorisation, answer to an
-invitation, booking, poll and contact form. So a visitor who writes code there gets a `403`: see
-[Known limits](#known-limits).
+Apart from these sign-in fields, the public pages, open to strangers, keep the whole CRS: sign-in,
+device authorisation, answer to an invitation, booking, poll and contact form. So a visitor who
+writes code there gets a `403`: see [Known limits](#known-limits).
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -352,7 +355,7 @@ everything, to judge many values of each field.
 | Command line client                 | stalwart-cli 2.0.2                                                                                                                                                                                                                                                                                                                                                        |
 | iOS, macOS, DAVx⁵ and Thunderbird   | Their requests replayed, from their documentation and their code. The applications were not run                                                                                                                                                                                                                                                                           |
 | Public pages                        | Booking with an e-mail code, moved and cancelled, poll, answer to an invitation, contact form                                                                                                                                                                                                                                                                             |
-| Messages that quote errors or code  | 13 kinds, read as a message, an attachment and a file: 36 readings out of 65 were cut, none with `9894400`                                                                                                                                                                                                                                                                |
+| Messages that quote errors or code  | 13 kinds, read as a message, an attachment and a file: 36 readings out of 65 were cut, none with `9894500`                                                                                                                                                                                                                                                                |
 | Selection                           | 100, 300 and 500 messages changed in one request                                                                                                                                                                                                                                                                                                                          |
 | Large files and pauses              | JMAP upload of 20 MB and WebDAV file of 24 MB with 20 seconds without data, the same pause in a download: complete. Above 50 MB: `413`                                                                                                                                                                                                                                    |
 | Uploads without an account          | 12 at once: refused before the file is read, nothing stored by BunkerWeb or by Stalwart                                                                                                                                                                                                                                                                                   |
