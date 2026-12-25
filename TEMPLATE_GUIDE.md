@@ -369,7 +369,6 @@ CRS gives to that setup rule.
 | `9885000` | `redmine` |
 | `9886000` | `proxmox-ve` |
 | `9887000` | `zimbra` |
-| `9888000` | `immich` |
 
 ### Rule form
 

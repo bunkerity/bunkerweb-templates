@@ -124,7 +124,6 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 
 | Template | Summary |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/immich.svg" align="absmiddle" alt="" width="24" height="24" /> [Immich](templates/immich/) | Photo and video library template with upload-aware WAF tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/jellyfin.svg" align="absmiddle" alt="" width="24" height="24" /> [Jellyfin](templates/jellyfin/) | Media streaming template with reverse proxy tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/opengym.svg" align="absmiddle" alt="" width="24" height="24" /> [openGym](templates/opengym/) | Passkey PWA template with JSON sync and WebAuthn tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/open-webui-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/open-webui.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Open WebUI](templates/open-webui/) | AI chat template with WebSocket and prompt-aware WAF tuning |
