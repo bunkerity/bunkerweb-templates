@@ -1,0 +1,21 @@
+templates/qbittorrent/README.md
+  s_46fcb0af5bcec5::t_d196e64b729fd7 178,249
+templates/qbittorrent/configs/modsec-crs/qbittorrent_false_positives.conf
+  s_46fcb0af5bcec5::t_72a2b5af955aba 13,215,223,234,252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9099ad42b3c39b7cefea447880ca0e4b9d1cb4eb",
+  "prompts": {},
+  "sessions": {
+    "s_46fcb0af5bcec5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca28769a-afc4-4c50-bd3e-b33b7c3b24c9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
