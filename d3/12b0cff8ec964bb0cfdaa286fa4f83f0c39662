@@ -1,0 +1,93 @@
+templates/gitlab/template.json
+  s_33fddc8aff2660::t_aac4ae6901a9b6 33-36,95,104-107
+  s_33fddc8aff2660::t_c4e3a4a0edf0cd 45-46,123-124
+  s_33fddc8aff2660::t_6e937c69497372 38
+  s_33fddc8aff2660::t_59043b8441f68d 43,47,125
+  s_33fddc8aff2660::t_f43fa191fec08e 111,135,140
+  s_33fddc8aff2660::t_1b57b2d279a7ac 1-32,37,40,42,44,48-50,52-94,96-103,110,112-114,116-122,126-134,136-139,141-143
+  s_33fddc8aff2660::t_960b6828b679c4 51,115
+  s_33fddc8aff2660::t_3bf71336156f84 39,41
+  s_33fddc8aff2660::t_868a628ecb6684 108-109
+templates/gitlab/README.md
+  s_33fddc8aff2660::t_543208f881d167 1-32,36,41-78,82-95,100-121,125-128,130,244-245,249,306-309,311-314,401,405-407,426-429,431
+  s_33fddc8aff2660::t_4e704df7454ef4 33-35,37-40,145-148,197,260-262,264-267,269-280,372-389,419
+  s_33fddc8aff2660::t_1eff4db3152ad7 343
+  s_33fddc8aff2660::t_a3a8b203773d82 81,96-99,137-138,199-200,294-295
+  s_33fddc8aff2660::t_716140b77bad3d 129,131-136,139-142,157-167,172-190,198,201-203,207-212,217-243,246-248,250-259,281-293,298-305,315-316,318-322,347-371,390-400,402-404,408-409,412,415-418,420-425
+  s_33fddc8aff2660::t_6ed89cf5cc68d0 413-414
+  s_33fddc8aff2660::t_0ac980670427f7 268,410-411
+  s_33fddc8aff2660::t_adae2f5c94a549 263,296-297,326,331,346
+  s_33fddc8aff2660::t_82fcbadfd0444f 122-124,143-144,149-156,168,193-196,317
+  s_33fddc8aff2660::t_f68ae097d2b554 215-216
+  s_33fddc8aff2660::t_f9672b4595a8be 191-192,204-206
+  s_33fddc8aff2660::t_de42c55d855d6e 169-171,310
+  s_33fddc8aff2660::t_df1ee7077c5ff1 323-325,327-330,332-342,344-345
+  s_33fddc8aff2660::t_9b36e0ac91c979 430
+  s_33fddc8aff2660::t_b5effbe2ba68a8 79-80,213-214
+  s_facc1526a79d96::t_e07acca0b0bc1b 432-435
+templates/gitlab/configs/server-http/gitlab_uploads.conf
+  s_33fddc8aff2660::t_d8c9feb053d158 4-5,13,15-17,22-23,25-35,37-39,42-44,58-59,66-67
+  s_33fddc8aff2660::t_c7e9a2d9a4fa79 1-3,47-49,52-53
+  s_33fddc8aff2660::t_298a29026048b1 36
+  s_33fddc8aff2660::t_aac4ae6901a9b6 6-12,14,18-21,24,40-41,45-46,50-51,54-57,60-65
+templates/gitlab/configs/modsec-crs/gitlab_false_positives.conf
+  s_33fddc8aff2660::t_9179ede781f3af 26,44-47,49-55
+  s_33fddc8aff2660::t_525add7c3f0a7c 39
+  s_33fddc8aff2660::t_774773447e9ad0 76
+  s_33fddc8aff2660::t_49ef370ab773e0 57,60-65,105-110,112-113,282-283
+  s_33fddc8aff2660::t_c1fcbdb5da07f8 88-89,101-103,111,121,155-157,159-166,384,386,390-392,394-401
+  s_33fddc8aff2660::t_960b6828b679c4 238,240-243,246
+  s_33fddc8aff2660::t_6be34ce85f01d5 375-376
+  s_33fddc8aff2660::t_f562c82b72fc03 377,387-389
+  s_33fddc8aff2660::t_55f45a7f5b212b 48
+  s_33fddc8aff2660::t_441597091215bb 127-130,132-135,150-154,293-296,298,304-311,313-331,333-339,341-359
+  s_33fddc8aff2660::t_5e807a512852e8 4,13-19,21,27-32,34-38,40-43,56,66-69,71-75,77,79-86,117-120,136-148,268,403
+  s_33fddc8aff2660::t_25a15d9be9fc9d 185
+  s_33fddc8aff2660::t_30fca3545669b5 186,200-213,228,239,249-259,275,297,312,332,340,363,378,393,407-423
+  s_33fddc8aff2660::t_10235672224a74 227,229-232,235
+  s_33fddc8aff2660::t_66b5b7ac5667f6 22-25,91-94,97,99,123-126,149,187-190,214-217,260-264,266,276-279,284,299-302,424-427,429,431-443
+  s_33fddc8aff2660::t_761ee8a6cd9c81 78
+  s_33fddc8aff2660::t_c0f3922600be12 181-182,224-225
+  s_33fddc8aff2660::t_cc36acc4397a35 226,233-234
+  s_33fddc8aff2660::t_846967969aa380 236-237,244-245
+  s_33fddc8aff2660::t_928a66e6e4cbb6 197-199
+  s_33fddc8aff2660::t_7ff4feda46e70b 285,361-362,364-372
+  s_33fddc8aff2660::t_0ac980670427f7 20,33,59,70,90,104,122,131,158,169-178,195,222
+  s_33fddc8aff2660::t_c25442abaadf8b 286-291
+  s_33fddc8aff2660::t_47bffa2168006d 5-6
+  s_33fddc8aff2660::t_ca45b18491bdbf 58,303
+  s_33fddc8aff2660::t_bf7a7518c4c25b 272-274,373-374,379-383,385,402
+  s_257ff73879e51e::t_260a1f4ff1c484 1-3,7-12,87,95-96,98,100,114-116,167-168,179-180,183-184,191-194,196,218-221,223,247-248,265,267,269-271,280-281,292,360,404-406,428,430,444-473
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d312b0cff8ec964bb0cfdaa286fa4f83f0c39662",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_33fddc8aff2660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "317dad29-dc2c-47ae-998a-9b46365a2c05",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_facc1526a79d96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ae60-05e3-7ca0-8117-a3d20a385c7f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
