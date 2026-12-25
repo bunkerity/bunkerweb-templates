@@ -1,0 +1,118 @@
+{
+  "id": "stalwart",
+  "name": "Stalwart",
+  "settings": {
+    "SERVER_NAME": "mail.example.com autoconfig.example.com autodiscover.example.com mta-sts.example.com ua-auto-config.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://stalwart:8080",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_READ_TIMEOUT": "3600s",
+    "REVERSE_PROXY_SEND_TIMEOUT": "3600s",
+    "REVERSE_PROXY_HOST_1": "http://stalwart:8080$request_uri",
+    "REVERSE_PROXY_URL_1": "^/stalwart-upload$",
+    "REVERSE_PROXY_MODSECURITY_1": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "50m",
+    "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "2m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS|PROPFIND|PROPPATCH|REPORT|MKCOL|MKCALENDAR|COPY|MOVE|LOCK|UNLOCK|ACL",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/api/auth$",
+    "LIMIT_REQ_RATE_1": "120r/h",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "200",
+    "LIMIT_CONN_MAX_HTTP3": "200",
+    "BAD_BEHAVIOR_STATUS_CODES": "403 444",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(self), publickey-credentials-get=(self), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
+  },
+  "configs": [
+    "server-http/stalwart_sign_in.conf",
+    "server-http/stalwart_uploads.conf",
+    "modsec-crs/stalwart_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host names of Stalwart, separated by a space: the main one first, then the names that mail applications look for. Remove those you do not use. For private names, turn Let's Encrypt off and enter your own certificate.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of the HTTP listener of Stalwart, port 8080 by default. One hour is for the connections that stay open and silent while they wait for new mail.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_READ_TIMEOUT",
+        "REVERSE_PROXY_SEND_TIMEOUT",
+        "PERMISSIONS_POLICY"
+      ]
+    },
+    {
+      "title": "Uploads",
+      "subtitle": "Attachments, calendars, contacts and files have their own entry, without ModSecurity, which would load them into memory. Set the same address as in the previous step and keep $request_uri at the end.",
+      "settings": [
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_MODSECURITY_1",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
+        "REVERSE_PROXY_REQUEST_BUFFERING_1",
+        "CLIENT_BODY_TIMEOUT",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ],
+      "configs": ["server-http/stalwart_uploads.conf"]
+    },
+    {
+      "title": "Methods, rates and bans",
+      "subtitle": "Calendars, contacts and files use the methods of WebDAV. Applications start without a password and Stalwart answers 401, a file that does not exist yet answers 404, a folder that already exists 405, and a device waiting for its authorisation gets 400: these codes no longer count towards a ban. The sign-in page has its own limit.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ],
+      "configs": ["server-http/stalwart_sign_in.conf"]
+    },
+    {
+      "title": "WAF exceptions",
+      "subtitle": "Messages, signatures, events and Sieve scripts contain shell, SQL and HTML. The exclusions cover those fields on those addresses only.",
+      "configs": ["modsec-crs/stalwart_false_positives.conf"]
+    }
+  ]
+}
