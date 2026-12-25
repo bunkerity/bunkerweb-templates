@@ -1,0 +1,97 @@
+{
+  "id": "seerr",
+  "name": "Seerr",
+  "settings": {
+    "SERVER_NAME": "seerr.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://seerr:5055",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "REVERSE_PROXY_HEADERS": "X-Forwarded-For $remote_addr",
+    "REFERRER_POLICY": "strict-origin",
+    "COOKIE_FLAGS_1": "XSRF-TOKEN SameSite=Lax",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|DELETE",
+    "LIMIT_CONN_MAX_HTTP2": "500",
+    "LIMIT_CONN_MAX_HTTP3": "500",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/api/v1/auth/(local|jellyfin)$",
+    "LIMIT_REQ_RATE_1": "60r/h",
+    "LIMIT_REQ_URL_2": "^/api/v1/auth/reset-password$",
+    "LIMIT_REQ_RATE_2": "20r/h",
+    "BLACKLIST_URI": "^(?!/api/v1/auth/(local|jellyfin|reset-password)$)(?i)/api/v1/auth/(local|jellyfin|reset-password)/?$",
+    "BAD_BEHAVIOR_STATUS_CODES": "403 405 429 444"
+  },
+  "configs": ["modsec-crs/seerr_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host name of Seerr. For a private name, turn Let's Encrypt off and enter your own certificate.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the address of Seerr: port 5055 over HTTP. Seerr then receives the address of the visitor from BunkerWeb only, so a visitor cannot write a false one in its log. If another trusted proxy stands in front of BunkerWeb, set up USE_REAL_IP.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "REVERSE_PROXY_HEADERS"
+      ]
+    },
+    {
+      "title": "Browser headers",
+      "subtitle": "The search text no longer goes to TMDB and to the other sites that hold the pictures. The XSRF-TOKEN cookie stays readable by the page, which the CSRF protection option of Seerr needs.",
+      "settings": ["REFERRER_POLICY", "COOKIE_FLAGS_1"]
+    },
+    {
+      "title": "Methods, limits and bans",
+      "subtitle": "Seerr edits and deletes with PUT and DELETE. A screen full of posters sends many requests at once. The sign-in and password reset addresses have their own hourly limits, because Seerr does not limit the attempts, and their other spellings are refused. Ended sessions (401), missing ratings and pictures (404) and searches that Seerr refuses (400) no longer count towards a ban.",
+      "settings": [
+        "ALLOWED_METHODS",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "BLACKLIST_URI",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "WAF exceptions",
+      "subtitle": "Titles, issues, passwords, links and the webhook body look like attacks to the WAF. The exclusions cover those fields on those addresses only.",
+      "configs": ["modsec-crs/seerr_false_positives.conf"]
+    }
+  ]
+}
