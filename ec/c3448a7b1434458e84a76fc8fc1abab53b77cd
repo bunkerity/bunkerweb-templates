@@ -1,0 +1,70 @@
+templates/stalwart/template.json
+  s_0da413e399e6d0::t_fa75de5137f856 44,109
+  s_0da413e399e6d0::t_ce2b11c1b25ff1 41,79-80
+  s_0da413e399e6d0::t_a53be9e18bc1b5 40,99
+  s_0da413e399e6d0::t_50bdf713dfb109 95,110,115
+  s_0da413e399e6d0::t_b458b6c46bd464 1-39,42-43,45-78,81-94,96-98,100-108,111-114,116-118
+templates/stalwart/configs/server-http/stalwart_uploads.conf
+  s_0da413e399e6d0::t_b458b6c46bd464 1-7,9-20,24-26
+  s_0da413e399e6d0::t_56d2cd44a73161 8,21-23
+templates/stalwart/configs/server-http/stalwart_sign_in.conf
+  s_0da413e399e6d0::t_fa75de5137f856 1-7
+templates/stalwart/README.md
+  s_0da413e399e6d0::t_f9eabb08e6708e 1-27,32-46,56-57,62-66,71-80,86-88,90-91,94,100,103-105,109,112-114,133-138,147-149,153-163,166,170,175,179-181,184-185,189,200-201,204-208,217-221,224,230-239,245-260
+  s_0da413e399e6d0::t_573813c158c77c 281-283,285-293,329-331,363-366,369-379,385-403,424-429
+  s_0da413e399e6d0::t_68ccc482e7fd63 89,261,264-266,271,276,280,294-296,302,312-314,318-321
+  s_0da413e399e6d0::t_933578e38ecad1 97
+  s_0da413e399e6d0::t_3a05bfc8fdb3ef 240-242
+  s_0da413e399e6d0::t_a2a03cc83708ae 284
+  s_0da413e399e6d0::t_a36e43797ba468 342
+  s_0da413e399e6d0::t_a53be9e18bc1b5 186
+  s_0da413e399e6d0::t_e3b80982f1d819 58-59,81-82,171-172,225-226,277-278
+  s_0da413e399e6d0::t_5e88ac95568efa 28-31,47-55,60-61,67-70,83-85,92-93,95-96,98-99,101-102,106-108,110-111,115-132,139-146,150-152,164-165,167-169,173-174,176-178,182-183,187-188,190-199,202-203,209-216,222-223,227-229,243-244,262-263,267-270,272-275,279,297-301,303-311,315-317,322-328,332-339,367-368,380-384,404-423
+  s_0da413e399e6d0::t_9482880d947b38 340-341,343-362
+  s_facc1526a79d96::t_d48f12f7a40abe 430
+templates/stalwart/configs/modsec-crs/stalwart_false_positives.conf
+  s_0da413e399e6d0::t_c770eca3ca8aa6 297-310
+  s_0da413e399e6d0::t_919e6a4104bbc0 54-55
+  s_0da413e399e6d0::t_ed9939ed16d9ef 1-53,56-62,64-77,79-93,95-118,143-177,209-213,215-221,235-236,239-247,253-268,286-296
+  s_0da413e399e6d0::t_3978f4313353c5 94,119-142,178-180,182-208,237-238,248-252
+  s_0da413e399e6d0::t_50bdf713dfb109 78
+  s_0da413e399e6d0::t_1b4cb5275a12a4 222-234
+  s_0da413e399e6d0::t_aec873e77c6882 270,277,280,282-284
+  s_0da413e399e6d0::t_fed6edd370c4e0 63
+  s_0da413e399e6d0::t_76e9d579266148 181
+  s_0da413e399e6d0::t_ce2b11c1b25ff1 214
+  s_0da413e399e6d0::t_2c2f0e208bec03 269,271-276,278-279,281,285
+  s_257ff73879e51e::t_6ad952c23b048f 311-353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecc3448a7b1434458e84a76fc8fc1abab53b77cd",
+  "prompts": {},
+  "sessions": {
+    "s_0da413e399e6d0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9597670-15da-4e8c-86f2-132932e0367e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_facc1526a79d96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ae60-05e3-7ca0-8117-a3d20a385c7f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
