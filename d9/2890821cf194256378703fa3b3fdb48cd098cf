@@ -1,0 +1,19 @@
+templates/semaphore/configs/modsec-crs/semaphore_false_positives.conf
+  s_e3e7b6ced88fea::t_a950a34e25a8cb 110-113,125-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d92890821cf194256378703fa3b3fdb48cd098cf",
+  "prompts": {},
+  "sessions": {
+    "s_e3e7b6ced88fea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "64d23975-c830-4523-b06c-769820bae4d8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
