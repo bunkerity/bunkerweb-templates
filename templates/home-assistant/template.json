@@ -1,0 +1,125 @@
+{
+  "id": "home-assistant",
+  "name": "Home Assistant template with WebSocket, camera and automation-aware WAF tuning",
+  "settings": {
+    "SERVER_NAME": "www.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://homeassistant:8123",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS",
+    "REVERSE_PROXY_HOST_1": "http://homeassistant:8123$request_uri",
+    "REVERSE_PROXY_URL_1": "^/home-assistant-upload$",
+    "REVERSE_PROXY_MODSECURITY_1": "no",
+    "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "0",
+    "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
+    "REVERSE_PROXY_READ_TIMEOUT_1": "3600s",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "HTTP3": "no",
+    "LIMIT_REQ_RATE": "20r/s",
+    "LIMIT_REQ_URL_1": "^/api/(hls|webhook)/",
+    "LIMIT_REQ_RATE_1": "100r/s",
+    "LIMIT_REQ_URL_2": "^/auth/login_flow$",
+    "LIMIT_REQ_RATE_2": "60r/h",
+    "LIMIT_REQ_URL_3": "^/auth/login_flow/",
+    "LIMIT_REQ_RATE_3": "10r/h",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 403 404 405 429 444",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(self), bluetooth=(), camera=(self), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=*, gamepad=(), geolocation=(self), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(self), microphone=(self), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(self), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(self), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
+    "REFERRER_POLICY": "no-referrer"
+  },
+  "configs": [
+    "server-http/home-assistant_uploads.conf",
+    "modsec-crs/home-assistant_false_positives.conf"
+  ],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set your Home Assistant host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "settings": [
+        "SERVER_NAME",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream service",
+      "subtitle": "Set the Home Assistant address. Trust BunkerWeb in the network settings of Home Assistant first: until then every request gets a 400.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS",
+        "ALLOWED_METHODS"
+      ]
+    },
+    {
+      "title": "Web service - Uploads",
+      "subtitle": "Set the same Home Assistant address again and keep $request_uri at its end. Backups, media and integration files do not go through ModSecurity.",
+      "settings": [
+        "REVERSE_PROXY_HOST_1",
+        "REVERSE_PROXY_URL_1",
+        "REVERSE_PROXY_MODSECURITY_1",
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
+        "REVERSE_PROXY_REQUEST_BUFFERING_1",
+        "REVERSE_PROXY_READ_TIMEOUT_1",
+        "CLIENT_BODY_TIMEOUT",
+        "HTTP3"
+      ],
+      "configs": ["server-http/home-assistant_uploads.conf"]
+    },
+    {
+      "title": "Security - Limits and bans",
+      "subtitle": "Leave room for several devices behind one address, live cameras and the mobile app. Each address gets 60 sign-in pages per hour, with 10 tries each.",
+      "settings": [
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "LIMIT_REQ_URL_3",
+        "LIMIT_REQ_RATE_3",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "BAD_BEHAVIOR_STATUS_CODES"
+      ]
+    },
+    {
+      "title": "Security - Browser features",
+      "subtitle": "Allow the microphone, the camera, the position, full screen and media playback for Home Assistant, and keep its referrer policy.",
+      "settings": ["PERMISSIONS_POLICY", "REFERRER_POLICY"]
+    },
+    {
+      "title": "Security - CRS exclusions",
+      "subtitle": "Without it, you cannot sign in, and many automations, templates and integration forms are refused.",
+      "configs": ["modsec-crs/home-assistant_false_positives.conf"]
+    }
+  ]
+}
