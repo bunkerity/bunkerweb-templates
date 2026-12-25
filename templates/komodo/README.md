@@ -166,14 +166,14 @@ and the fields or rules it covers. The CRS still checks the rest.
 
 | Rules                                      | What was blocked                                                                                                                     |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `9897010`, `9897020`, `9897030`, `9897040` | Compose files, environments, Dockerfiles, scripts, commands, log searches, secrets and URLs, and every resource named like a program |
-| `9897050`                                  | Resource syncs, compose files, Dockerfiles, scripts and logos over 128 KB                                                            |
-| `9897060`                                  | Random passwords at sign-in and sign-up                                                                                              |
-| `9897070`                                  | OpenID Connect when Komodo or the provider has a numeric address (`931100`)                                                          |
-| `9897080`                                  | Terminals opened with a command, or on a container named like a program                                                              |
-| `9897090`                                  | Remote agents, which send no `User-Agent`, and servers named like a program                                                          |
-| `9897100`                                  | GitHub and GitLab webhooks, and every one of them over 128 KB                                                                        |
-| `9897110`                                  | The pages of configs, secrets, volumes and images named like a protected file, and three files of the interface                      |
+| `9897100`, `9897110`, `9897120`, `9897130` | Compose files, environments, Dockerfiles, scripts, commands, log searches, secrets and URLs, and every resource named like a program |
+| `9897140`                                  | Resource syncs, compose files, Dockerfiles, scripts and logos over 128 KB                                                            |
+| `9897150`                                  | Random passwords at sign-in and sign-up                                                                                              |
+| `9897160`                                  | OpenID Connect when Komodo or the provider has a numeric address (`931100`)                                                          |
+| `9897170`                                  | Terminals opened with a command, or on a container named like a program                                                              |
+| `9897180`                                  | Remote agents, which send no `User-Agent`, and servers named like a program                                                          |
+| `9897190`                                  | GitHub and GitLab webhooks, and every one of them over 128 KB                                                                        |
+| `9897200`                                  | The pages of configs, secrets, volumes and images named like a protected file, and three files of the interface                      |
 | `9897500`                                  | Logs, compose files and command output that quote an error message or source code, in the answers                                    |
 
 **Cost.** The CRS no longer checks:
