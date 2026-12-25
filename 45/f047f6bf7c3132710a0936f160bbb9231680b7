@@ -1,0 +1,23 @@
+templates/netbird/README.md
+  s_b10c09796e4f00::t_8a20cb74d56a8f 10,12,28-29,36,47-52,101-143,164-170,175-178,206-237,244-259
+templates/netbird/configs/modsec-crs/netbird_false_positives.conf
+  s_b10c09796e4f00::t_abcddbbe17f477 1-7,21,36-112,117,119-123,125,132-136,138,146-184,192,199-242,248,251-271
+templates/netbird/template.json
+  s_b10c09796e4f00::t_38c7850053e190 22-27,29-31,146-147,152-155,158-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45f047f6bf7c3132710a0936f160bbb9231680b7",
+  "prompts": {},
+  "sessions": {
+    "s_b10c09796e4f00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ace8224-4e18-4cb1-9ebe-1e0fb0986bd0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
