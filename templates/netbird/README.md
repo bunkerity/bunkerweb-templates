@@ -213,21 +213,22 @@ path available for certificate issuance.
     form and six named JSON fields (`password`, `old_password`, `new_password`, `client_secret`,
     `api_key` and `auth.password_auth.password`) on the routes that save them. JSON requests with
     500 arguments or more get no exception.
-  - **Names, descriptions and addresses** (`9862200` to `9862203`). `SSH to prod servers`,
+  - **Names, descriptions and addresses** (`9862200` to `9862204`). `SSH to prod servers`,
     `wget mirror`, `Delete old peers; update DNS`, `web.config.example` or `http://10.0.0.5` pass
     in any field and any list entry of `GET`, `POST` and `PUT` requests to the REST API and MCP.
-    Rules `930120`, `931100`, `932120`, `932250` and `932260` are off while no argument holds a
-    pipe, backtick, dollar sign, angle bracket or line break. Rules `932370`, `942100` and
-    `942350` need the arguments to be free of quotes, round brackets, equals signs and asterisks
-    as well. Password, secret, API key and service header values do not count in either
-    condition.
+    Rules `930120`, `931100`, `932120`, `932250` and `932260` skip the arguments while none holds a
+    pipe, backtick, dollar sign, angle bracket or line break. Rules `932370`, `942100` and `942350`
+    need the arguments to be free of quotes, round brackets, equals signs and asterisks as well.
+    Password, secret, API key and service header values do not count in either condition, nor does
+    a well-formed PEM certificate. Cookies and headers stay inspected.
   - **Posture-check paths** (`9862210`, `9862211`). `/usr/bin/python3` or
     `C:\Windows\System32\cmd.exe` pass for any number of processes, while every path is free of
-    semicolons, double quotes and the signs above.
+    semicolons and double quotes, and no argument holds one of the signs above. Rule `932160` then
+    skips all arguments of the request.
   - **AI limits** (`9862220`). Rule `942220` is off for budget rules and AI policies, where a cap
     can be `2147483648`.
-  - **IPv6 addresses** (`9862230`). Rule `932130` skips the issuer and upstream address while one
-    of them is a plain URL such as `https://[fd00::10]:8443/dex`.
+  - **IPv6 addresses** (`9862230`, `9862231`). Rule `932130` skips the issuer, or the upstream
+    address, when that field is a plain URL such as `https://[fd00::10]:8443/dex`.
   - **Access log search** (`9862240`). Searching the proxy and AI access logs for `/.env` or
     `/etc/passwd` skips the system file rules `930120` and `930130` and the command rule `932160`
     on `search` and `path`. Commands such as `; cat /etc/passwd` or `| nc -e /bin/sh` therefore
