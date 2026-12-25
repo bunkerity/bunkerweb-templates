@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_46fcb0af5bcec5::t_f4428417a5259a 8,10-12,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3a480e39cce8047df20b52392509cd79416b1f2",
+  "prompts": {},
+  "sessions": {
+    "s_46fcb0af5bcec5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca28769a-afc4-4c50-bd3e-b33b7c3b24c9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
