@@ -1,0 +1,31 @@
+templates/komodo/template.json
+  s_6620e82ffffbd7::t_8a84f9b5fe128c 36-37,90-91
+  s_6620e82ffffbd7::t_d91af886027124 23,27,32,65,71,75,79-80
+  s_6620e82ffffbd7::t_2ea4ec271a3b63 38
+  s_6620e82ffffbd7::t_2cc04329931956 85
+  s_6620e82ffffbd7::t_7693e1c0a1ebcb 1-22,24-26,28-31,33-35,39-64,66-70,72-74,76-78,81-84,86-89,92-102
+templates/komodo/README.md
+  s_6620e82ffffbd7::t_41df230daf5352 39-46,104,167-168,170-177,213-217,219,221-227,236-243
+  s_6620e82ffffbd7::t_9162614464478c 208-211,218,220,228
+  s_6620e82ffffbd7::t_f636499589a0a4 1-38,47-103,105-166,169,178-207,212,229-235,244-275
+templates/komodo/configs/modsec-crs/komodo_false_positives.conf
+  s_6620e82ffffbd7::t_46451a04e6064a 26,46,57-58
+  s_6620e82ffffbd7::t_0a85d828631234 14
+  s_6620e82ffffbd7::t_7693e1c0a1ebcb 1-13,15-25,27-45,47-56,59-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7505b1ecc7d59e8ac765d0cfd1dc82e7f7746ad8",
+  "prompts": {},
+  "sessions": {
+    "s_6620e82ffffbd7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "11775c97-d1cb-49f6-85d6-5411349609a1",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
