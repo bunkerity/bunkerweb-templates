@@ -1,0 +1,21 @@
+templates/netbird/README.md
+  s_15c8d4543e291f::t_dd3b0c0a7ffe27 148-149,223,226,228-230,234-235
+templates/netbird/configs/modsec-crs/netbird_false_positives.conf
+  s_15c8d4543e291f::t_1515d8210b00fb 1-3,159-160,169,194-196,205-212,268,270-274,289,291-295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72ee7639dd29607a3a48bb9e93bbb7adadb8c0fc",
+  "prompts": {},
+  "sessions": {
+    "s_15c8d4543e291f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2afda-f796-7381-86b5-d7b16df224f3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
