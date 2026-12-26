@@ -232,7 +232,8 @@ path available for certificate issuance.
     can be `2147483648`.
   - **IPv6 addresses** (`9862230`, `9862231`). Rule `932130` skips the issuer, or the upstream
     address, when that field is sent once and is a plain URL such as `https://[fd00::10]:8443/dex`.
-    IPv4 addresses written as IPv6 (`::ffff:`) stay blocked.
+    Global, private, link-local and loopback (`::1`) addresses pass. IPv4-mapped addresses
+    (`::ffff:`) stay blocked, in any spelling.
   - **Access log search** (`9862240`). Searching the proxy and AI access logs for `/.env` or
     `/etc/passwd` skips the system file rules `930120` and `930130` and the command rule `932160`
     on `search` and `path`. Commands such as `; cat /etc/passwd` or `| nc -e /bin/sh` therefore
