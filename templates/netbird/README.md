@@ -218,7 +218,8 @@ path available for certificate issuance.
     in any field and any list entry of `GET`, `POST` and `PUT` requests to the REST API and MCP.
     Rules `930120`, `931100`, `932120`, `932250` and `932260` skip the arguments while none holds a
     pipe, backtick, dollar sign, angle bracket or line break. Rules `932370`, `942100` and `942350`
-    need the arguments to be free of quotes, round brackets, equals signs and asterisks as well.
+    need the arguments to be free of quotes, round brackets, equals signs and asterisks as well. The
+    brackets of the Windows folder `Program Files (x86)` do not count.
     Password, secret, API key and service header values do not count in either condition, nor does
     a well-formed PEM certificate. Cookies and headers stay inspected.
   - **Posture-check paths** (`9862210`, `9862211`). `/usr/bin/python3` or
