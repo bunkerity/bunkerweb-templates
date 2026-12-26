@@ -19,9 +19,16 @@
     "ALLOWED_METHODS": "GET|POST|HEAD|OPTIONS|PUT|DELETE|PATCH",
     "USE_LIMIT_REQ": "yes",
     "LIMIT_REQ_RATE": "15r/s",
-    "LIMIT_CONN_MAX_HTTP1": "30",
-    "LIMIT_CONN_MAX_HTTP2": "200",
+    "LIMIT_REQ_URL_1": "^/(signalexchange\\.|management\\.|relay)",
+    "LIMIT_REQ_RATE_1": "1000r/s",
+    "LIMIT_REQ_URL_2": "^/oauth2/(auth/.+/login|mfa/totp)",
+    "LIMIT_REQ_RATE_2": "12r/m",
+    "LIMIT_CONN_MAX_HTTP1": "100",
+    "LIMIT_CONN_MAX_HTTP2": "400",
     "LIMIT_CONN_MAX_HTTP3": "200",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 403 404 405 444",
+    "BAD_BEHAVIOR_THRESHOLD": "50",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; frame-ancestors 'self';",
     "USE_REVERSE_PROXY": "yes",
     "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
     "REVERSE_PROXY_URL": "/relay",
@@ -136,15 +143,22 @@
       "configs": ["server-http/netbird_idle.conf"]
     },
     {
-      "title": "Step 5 - Request limits and ModSecurity",
-      "subtitle": "Tune allowed methods and limits (raise LIMIT_REQ_RATE for many peers behind one address), and keep the CRS exceptions for sign-in, dashboard names and posture checks.",
+      "title": "Step 5 - Request limits, headers and ModSecurity",
+      "subtitle": "Raise the limits for many peers behind one address: signal calls, one HTTP/1 connection and three HTTP/2 streams per peer. Keep the lower limit on the sign-in pages, which protects passwords and TOTP codes. Keep 400 and 429 out of the bad behavior codes, or normal use can ban a busy site. Keep form-action out of the CSP, or browser sign-in of clients fails. Keep the CRS exceptions.",
       "settings": [
         "ALLOWED_METHODS",
         "USE_LIMIT_REQ",
         "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
         "LIMIT_CONN_MAX_HTTP1",
         "LIMIT_CONN_MAX_HTTP2",
-        "LIMIT_CONN_MAX_HTTP3"
+        "LIMIT_CONN_MAX_HTTP3",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_THRESHOLD",
+        "CONTENT_SECURITY_POLICY"
       ],
       "configs": ["modsec-crs/netbird_false_positives.conf"]
     }
