@@ -145,7 +145,8 @@ for any service, is applied until you set the value back to the global one.
   locations because it cannot inspect gRPC traffic reliably. The CRS covers the dashboard, the
   REST API, `/oauth2/` and the relay paths.
 - To turn off one of the CRS exceptions, open step 5 of the service (or **Configs**, then the
-  `netbird_false_positives` config) and delete its rule block.
+  `netbird_false_positives` config) and delete the rule block that contains `ctl:`. Keep the rules
+  that only set a `tx` variable, such as `9862204`: other exceptions read them.
 
 ## Using NetBird’s built-in proxy on a separate host
 
@@ -219,17 +220,19 @@ path available for certificate issuance.
     Rules `930120`, `931100`, `932120`, `932250` and `932260` skip the arguments while none holds a
     pipe, backtick, dollar sign, angle bracket or line break. Rules `932370`, `942100` and `942350`
     need the arguments to be free of quotes, round brackets, equals signs and asterisks as well. The
-    brackets of the Windows folder `Program Files (x86)` do not count.
+    brackets of the Windows folders `Program Files (x86)` and `Program Files (Arm)` do not count.
     Password, secret, API key and service header values do not count in either condition, nor does
     a well-formed PEM certificate. Cookies and headers stay inspected.
-  - **Posture-check paths** (`9862210`, `9862211`). `/usr/bin/python3` or
+  - **Posture-check paths** (`9862210` to `9862212`). `/usr/bin/python3` or
     `C:\Windows\System32\cmd.exe` pass for any number of processes, while every path is free of
-    semicolons and double quotes, and no argument holds one of the signs above. Rule `932160` then
-    skips all arguments of the request.
+    semicolons and double quotes, no other argument names a path such as `/etc/shadow` or
+    `/bin/sh`, and no argument holds a pipe, backtick, dollar sign, angle bracket or line break.
+    Rule `932160` then skips all arguments of the request.
   - **AI limits** (`9862220`). Rule `942220` is off for budget rules and AI policies, where a cap
     can be `2147483648`.
   - **IPv6 addresses** (`9862230`, `9862231`). Rule `932130` skips the issuer, or the upstream
-    address, when that field is a plain URL such as `https://[fd00::10]:8443/dex`.
+    address, when that field is sent once and is a plain URL such as `https://[fd00::10]:8443/dex`.
+    IPv4 addresses written as IPv6 (`::ffff:`) stay blocked.
   - **Access log search** (`9862240`). Searching the proxy and AI access logs for `/.env` or
     `/etc/passwd` skips the system file rules `930120` and `930130` and the command rule `932160`
     on `search` and `path`. Commands such as `; cat /etc/passwd` or `| nc -e /bin/sh` therefore
