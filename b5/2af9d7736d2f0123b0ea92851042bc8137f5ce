@@ -1,0 +1,21 @@
+templates/netbird/README.md
+  s_257ff73879e51e::t_081ab96447964e 235-236
+templates/netbird/configs/modsec-crs/netbird_false_positives.conf
+  s_257ff73879e51e::t_aee8d35f810ee3 210-211,270,291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b52af9d7736d2f0123b0ea92851042bc8137f5ce",
+  "prompts": {},
+  "sessions": {
+    "s_257ff73879e51e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8ca9e46-cfd7-4b4f-913f-b13dde6b8d54",
+        "model": "unknown"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
