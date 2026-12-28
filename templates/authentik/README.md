@@ -162,7 +162,7 @@ Sign-in and applications, used without an account:
 | Address | What the WAF no longer checks |
 | --- | --- |
 | `/api/v3/flows/executor/<flow>/` | The `password` and `password_repeat` fields. |
-| `/application/o/token/`, `introspect/`, `revoke/` | `client_secret`, `password` and `device_code`. |
+| `/application/o/token/`, `introspect/`, `revoke/` | `client_secret`, `password` and `device_code`, in the form or in the address. |
 | OAuth, SAML, WS-Federation and `/if/flow/` | Rules `931100`, `932130` and `934110` on the return address, only when every copy of it is a plain `http(s)` address on localhost or an IP address. |
 | Every address | `932260` on names such as `docker-1` or `ansible`, unless a value holds a character that chains commands, such as `;`, `\|` or `$`. |
 
@@ -175,10 +175,10 @@ Administration and API (some addresses, such as `core/brands/current/`, are publ
 | `stages/prompt/prompts/` | Shell, SQL and four XSS rules on `placeholder` and `initial_value`; `941100` and `941160` on `sub_text`. |
 | `managed/blueprints/` | The `content` field. |
 | `core/`, `endpoints/`, `providers/`, `sources/`, `stages/` | The fields for passwords and secrets. |
-| Every JSON write | Six rules that refuse private addresses, paths and free text, on all fields; `932160` on login shells and remote access commands; `942100` (SQL) on free text such as names, descriptions, messages and attributes, unless another field matches it; `932120`, `932160`, `932260` and `942100` on the reports of the authentik agent. They apply again if a value holds a shell substitution, `/etc/passwd`, `/etc/shadow`, `/proc/`, the address of a cloud metadata service, or a host written as anything but four decimal numbers. |
+| Every JSON write | Six rules that refuse private addresses, paths and free text, on all fields; `932160` on login shells and remote access commands; `942100` (SQL) on free text such as names, descriptions, messages, attributes, `context` and `fixed_data`, unless another field matches it; `932120`, `932160`, `932260` and `942100` on the reports of the authentik agent. They apply again if a value holds a shell substitution, `/etc/passwd`, `/etc/shadow`, `/proc/`, the address of a cloud metadata service, or a host written as anything but four decimal numbers. |
 | `providers/oauth2/`, `core/transactional/applications/` | `931120` on return address patterns that end with `?`. |
 | Every address | `942220` (large numbers); SQL rules, `931100` and `932160` on `search`. |
-| File imports | `920120`, for a file name with an apostrophe. |
+| File uploads and imports | `920120`, for the whole request: it refuses a file name with an apostrophe, an equals sign or a semicolon. |
 | `core/users/<id>/`, `policies/bindings/<id>/` | Two read-only fields that authentik ignores. |
 | `events/`, `tasks/`, `policies/`, `propertymappings/`, `managed/blueprints/` | Leaks in answers: the event log quotes error messages, and one was enough to cut the page. |
 
@@ -204,7 +204,7 @@ more through. They are `9851120` (for `9851121`), `9851131` (for `9851132`, `985
 On 2026-12-27 the template was imported through the web UI of BunkerWeb 1.6.20 (CRS 4.30) in front of
 authentik 2026.11.1 with PostgreSQL 16, in `block` mode with limits and bans on. Sign-in, recovery,
 enrolment, TOTP, a passkey, 73 pages, an OpenID Connect and a SAML application, inbound SCIM, a proxy
-outpost, a 24 MiB upload and 966 of the 1,212 API operations worked. The others need a license, a
+outpost, a 24 MiB upload and 966 of the 1,212 API operations worked. The others need a licence, a
 third-party service or missing data, or fail in authentik itself. The WAF refused two calls of the test
 script, which held the path of a shell or a command. Three expired tabs and an authentik restart with
 200 WebSockets open caused no ban; 31 attacks did. The tabs ran in a Chromium where
