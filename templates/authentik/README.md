@@ -117,13 +117,13 @@ and `SEND_TIMEOUT`, its defaults): start it again.
 authentik answers `200` to a wrong password, so BunkerWeb's bans never see password guessing. The
 template limits the calls of a flow instead: `300r/h` on `/api/v3/flows/executor/`. BunkerWeb counts
 each flow and each client address apart, and other spellings of the address count too. Measured on
-the default flow, a sign-in takes about five calls and a wrong password one: about 220 wrong
-passwords went through before the first `429`. The address then waits up to an hour, and 30 of these
+the default flow, a sign-in takes six calls and a wrong password one: about 220 wrong passwords went
+through before the first `429`. The address then waits up to an hour, and 30 of these
 `429` in one minute ban it for 24 hours, together with everyone behind it.
 
-- People who share one address share the limit: about 60 sign-ins per hour, per address and per flow.
-  For a larger office, set `LIMIT_REQ_RATE_1` to five calls for each sign-in of the busiest hour, plus
-  a margin: 200 sign-ins need at least `1000r/h`, so `1500r/h` is a fair value.
+- People who share one address share the limit: 50 sign-ins per hour, per address and per flow. For a
+  larger office, set `LIMIT_REQ_RATE_1` to six calls for each sign-in of the busiest hour, plus a
+  margin: 200 sign-ins need at least `1200r/h`, so `1500r/h` is a fair value.
 - The limit does not stop guessing from many addresses. It does not cover
   `/application/o/token/`, which takes application secrets and the tokens of service accounts, nor
   passwords sent to an outpost.
@@ -164,6 +164,7 @@ Sign-in and applications, used without an account:
 | `/api/v3/flows/executor/<flow>/` | The `password` and `password_repeat` fields. |
 | `/application/o/token/`, `introspect/`, `revoke/` | `client_secret`, `password` and `device_code`. |
 | OAuth, SAML, WS-Federation and `/if/flow/` | Rules `931100`, `932130` and `934110` on the return address, only when every copy of it is a plain `http(s)` address on localhost or an IP address. |
+| Every address | `932260` on names such as `docker-1` or `ansible`, unless a value holds a character that chains commands, such as `;`, `\|` or `$`. |
 
 Administration and API (some addresses, such as `core/brands/current/`, are public):
 
@@ -188,10 +189,15 @@ and in rare cases the random key of an authentik agent: create another one. File
 form are refused as well: the browser sends the file as a `data:` address inside the JSON, which the
 WAF inspects and limits to 128 KiB. An application that registers itself is refused if its return
 addresses mix IP addresses and names, or if more than three of them are on IP addresses. The path of
-a shell passes only in the `loginShell` attribute, in remote access commands and in agent reports.
+a shell passes only in the `loginShell` attribute, in remote access commands and in agent reports. A
+description that starts with a word such as `ansible` is refused if another value holds a character
+such as `;` or `$`.
 
 To turn one exception off, open the last step of the service in easy mode and delete that rule block
-in the editor.
+in the editor. Six rules only hold another one back, so never delete one of them alone: that would let
+more through. They are `9851120` (for `9851121`), `9851131` (for `9851132`, `9851143` and `9851144`),
+`9851139` (for `9851140`), `9851142` (for `9851143`), `9851150` (for `9851151`) and `9851152` (for
+`9851153`).
 
 ## Validation
 
@@ -205,6 +211,10 @@ script, which held the path of a shell or a command. Three expired tabs and an a
 `navigator.webdriver` is false, because authentik opens no WebSocket in an automated browser. A bench
 without authentik sent about 36,000 ordinary requests, 11,000 attacks and agent reports written from
 the API schema to the same rules.
+
+On 2026-12-28 the rules for names and for administrator secrets changed. The same tests ran again with
+the same results, except those on WebSockets and bans, which these rules do not touch. An application,
+its provider and its user named `ansible` or `docker-1` worked from creation to sign-in.
 
 On 2026-11-03, the packaged template was imported through a local test plugin into BunkerWeb
 `:tests` (1.6.18-rc2, libmodsecurity 3.0.17, CRS 4.30.0). Applied defaults matched the JSON and
