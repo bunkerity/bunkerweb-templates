@@ -218,7 +218,8 @@ address within 40 seconds.
 
 `configs/modsec-crs/servarr_false_positives.conf` holds every exception. Each one names the
 addresses, the method and the fields or rules it covers. The CRS still checks the rest. Except for
-the live updates and the sign-in, all of them concern addresses that need a session or the API key.
+the live updates, the sign-in and the names of commands, all of them concern addresses that need a
+session or the API key.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -240,6 +241,8 @@ the live updates and the sign-in, all of them concern addresses that need a sess
 | `9892161`            | All                      | The page that adds a title, reloaded with such a search in its address                                                               |
 | `9892170`            | Sonarr, Radarr           | Library import: `400` from about 17 series                                                                                           |
 | `9892171`            | All                      | Manual import from about 240 files, long forms of some Prowlarr indexers: `400` past 128 KB                                          |
+| `9892200`            | All                      | Names such as `ansible` or `docker-compose` in the address of a title (`932260`)                                                     |
+| `9892210`, `9892211` | All                      | The same names for a tag, a profile, a folder or an account                                                                          |
 | `9892500`, `9892501` | All                      | Error messages of the applications and their logs: the connection was cut                                                            |
 
 **Cost.** Besides restored backups (see [Restoring a backup](#restoring-a-backup)), the CRS no longer checks:
@@ -260,6 +263,9 @@ the live updates and the sign-in, all of them concern addresses that need a sess
   address, the headers and the cookies of these requests stay checked.
 - **Data leaks in the answers of the API and in the logs**, that only a signed-in user reads.
 - **The body of the live updates**, which holds the name of a protocol. It needs the API key.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -306,6 +312,8 @@ breaks.
 | Passwords guessed from one address, with 64 spellings of the sign-in address, while somebody else signs in                                                                      | 60 passwords judged per hour, then `429` and a ban. The other person signs in                                               |
 | Private addresses forged in 52 ways, with **Disabled for Local Addresses**                                                                                                      | No visitor with a public address gets in, whatever **Trusted Networks** holds                                               |
 | **URL Base** set to the name of the application, with the same calls and the same guesses                                                                                       | Same as direct, and the same 60 passwords per hour                                                                          |
+| Tags, profiles, custom formats, folders and the account of Sonarr named `ansible` or `docker-1`                                                                                 | None refused, through the API and in Chromium                                                                               |
+| 2,000 requests with such a name in each field and part of an address, on the CRS alone                                                                                          | None refused. Without these rules, 629                                                                                      |
 
 <details>
 <summary>Attack requests sent through the template</summary>
