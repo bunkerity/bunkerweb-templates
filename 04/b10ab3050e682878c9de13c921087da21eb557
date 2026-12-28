@@ -1,0 +1,21 @@
+templates/home-assistant/README.md
+  s_684087e5fadf7c::t_114c3a5e1082d8 226-227,247-248,268-270,312-313
+templates/home-assistant/configs/modsec-crs/home-assistant_false_positives.conf
+  s_684087e5fadf7c::t_1803a1c28e9cb9 3-5,258-292
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "04b10ab3050e682878c9de13c921087da21eb557",
+  "prompts": {},
+  "sessions": {
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
