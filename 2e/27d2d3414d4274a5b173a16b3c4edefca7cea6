@@ -1,0 +1,21 @@
+templates/servarr/README.md
+  s_684087e5fadf7c::t_da43341538732b 221-222,244-245,266-268,315-316
+templates/servarr/configs/modsec-crs/servarr_false_positives.conf
+  s_684087e5fadf7c::t_40af97ddf21b1f 4-8,317-351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e27d2d3414d4274a5b173a16b3c4edefca7cea6",
+  "prompts": {},
+  "sessions": {
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
