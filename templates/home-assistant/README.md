@@ -223,7 +223,8 @@ it, remove the address from `ip_bans.yaml` in the configuration folder and resta
 ## WAF exceptions
 
 `configs/modsec-crs/home-assistant_false_positives.conf` holds every exception. Each one names a
-path, a method and the fields or the rule it covers. The CRS still checks the rest.
+path, a method and the fields or the rule it covers. Only the three about the names of commands apply to
+every path. The CRS still checks the rest.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -243,6 +244,8 @@ path, a method and the fields or the rule it covers. The CRS still checks the re
 | `9889140`, `9889141` | Pictures whose file name has an apostrophe, such as `photo d'été.png` (`920120`), and media in a folder such as `[1973] Album` (`932130`)                                             |
 | `9889150`            | The explanation when an automation, a helper, a template or an action has a mistake: the page only showed a network error (`953100`, `956100`)                                        |
 | `9889151`            | The log, as soon as one of its lines holds an error such as `TypeError:`                                                                                                              |
+| `9889200`            | Names such as `ansible` or `docker-compose` in the address of an automation, a webhook or an area (`932260`)                                                                          |
+| `9889210`, `9889211` | The same names for an automation, a script, a phone or an account                                                                                                                     |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
@@ -262,6 +265,9 @@ path, a method and the fields or the rule it covers. The CRS still checks the re
 - **Two rules on the answers** that explain an error, and all of them on the logs, which Home Assistant
   only gives to an administrator.
 - **An apostrophe in the file name of a picture.** Home Assistant stores the picture under a random name.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 The interface sends almost everything else over its WebSocket, which ModSecurity never reads, with or
 without this template.
@@ -303,6 +309,8 @@ to judge many values of each field.
 | New Home Assistant restored from that backup at its first start, in Chromium                                                                                                              | Complete, sign-in with the restored account                                                                                                                                 |
 | 336 raw requests that try to reach the upload entry with something else (other methods, encoded or doubled slashes, `..`, letter case)                                                    | None gets past the WAF                                                                                                                                                      |
 | Sign-in limits, with 9 spellings of the address                                                                                                                                           | 60 pages and 10 tries, whatever the spelling                                                                                                                                |
+| Automations, scripts, scenes, webhooks, phones and an account named `ansible` or `docker-1`                                                                                               | None refused, through the API and in Chromium                                                                                                                               |
+| 2,000 requests with such a name in each field and part of an address, on the CRS alone                                                                                                    | 29 refused, in addresses with encoded characters. Without these rules, 1,809                                                                                                |
 
 These scenarios ran on the version before, and were not run again: the last change added `PATCH` and
 rules `9889101`, `9889102`, `9889132` to `9889135`, `9889141` and `9889151`, and extended `9889110`,
