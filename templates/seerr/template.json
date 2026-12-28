@@ -90,7 +90,7 @@
     },
     {
       "title": "WAF exceptions",
-      "subtitle": "Titles, issues, passwords, links and the webhook body look like attacks to the WAF. The exclusions cover those fields on those addresses only.",
+      "subtitle": "Titles, issues, passwords, links and the webhook body look like attacks to the WAF. Each exclusion says what it covers and what it costs.",
       "configs": ["modsec-crs/seerr_false_positives.conf"]
     }
   ]

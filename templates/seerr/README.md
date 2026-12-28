@@ -127,7 +127,8 @@ These limits are per address. Somebody with many addresses gets more tries: use 
 ## WAF exceptions
 
 `configs/modsec-crs/seerr_false_positives.conf` holds every exception. Each one names the addresses
-and the fields or rules it covers. The CRS still checks the rest.
+and the fields or rules it covers. Only the three about the names of commands apply to every address.
+The CRS still checks the rest.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -143,6 +144,8 @@ and the fields or rules it covers. The CRS still checks the rest.
 | `9896140`, `9896141`, `9896142` | Links to local services, folders, some site names and the password of an outgoing proxy                        |
 | `9896143`, `9896144`            | Notifications: local addresses, passwords and the default body of the webhook (`942550`)                       |
 | `9896145`, `9896146`            | The search box of the logs, and the button that empties the DNS cache of `localhost` and similar names         |
+| `9896200`                       | Names such as `ansible` or `docker-compose` in an address (`932260`)                                           |
+| `9896210`, `9896211`            | The same names for a server, a folder, a user or a search                                                      |
 
 **Cost.** The CRS no longer checks:
 
@@ -155,6 +158,9 @@ and the fields or rules it covers. The CRS still checks the rest.
 - **SQL injection in the name of the site.**
 - **Three rules about addresses and two about folders**, in the settings that hold them.
 - **Leaks in the answers** of the issues and of the logs.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -192,6 +198,8 @@ ban codes. `BLACKLIST_URI` came last, after every line but the one about guessed
 | **Enable CSRF Protection** on: sign-in and a saved form                                                        | Accepted                                                                                |
 | API calls with a key and the names of 10 kinds of client, such as Home Assistant and mobile apps               | Accepted                                                                                |
 | Passwords and resets guessed, with 15 spellings of each address                                                | `429` after 60 passwords and 20 resets. The other spellings are refused or count too    |
+| Users, Radarr and Sonarr servers, folders and a search named `ansible` or `docker-1`                           | None refused, through the API and in Chromium                                           |
+| 2,000 requests with such a name in each field and part of an address, on the CRS alone                         | 5 refused, in addresses with encoded characters. Without these rules, 1,951             |
 
 <details>
 <summary>Attack requests sent through the template ¹</summary>
