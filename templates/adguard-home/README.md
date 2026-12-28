@@ -237,7 +237,8 @@ Check the password of these clients: the sign-in limit does not apply to them.
 ## WAF exceptions
 
 `configs/modsec-crs/adguard-home_false_positives.conf` holds every exception. Each one names the
-addresses, the method and the fields or rules it covers. The CRS still checks the rest.
+addresses, the method and the fields or rules it covers. Only the three about the names of commands
+apply to every address. The CRS still checks the rest.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -254,6 +255,8 @@ addresses, the method and the fields or rules it covers. The CRS still checks th
 | `9891140`            | Blocklists and allowlists with a numeric address, such as `http://192.168.1.10/list.txt` (`931100`)                                                                                                                                                                                          |
 | `9891150`            | Certificates and keys given by their path under `/etc/letsencrypt` or `/etc/ssl` (`930120`)                                                                                                                                                                                                  |
 | `9891160`            | `4294967295`, the largest number that the DNS, client and DHCP settings accept, such as a lease without an end (`942220`)                                                                                                                                                                    |
+| `9891200`            | Names such as `ansible` or `docker-compose` in an address (`932260`)                                                                                                                                                                                                                         |
+| `9891210`, `9891211` | The same names for a client, a DNS rewrite, a list or the account                                                                                                                                                                                                                            |
 
 **Cost.** The CRS no longer checks:
 
@@ -275,6 +278,9 @@ addresses, the method and the fields or rules it covers. The CRS still checks th
 - **The largest numbers**, for one rule, in ten number fields.
 - **System file names**, for one rule, in the two paths of the encryption settings. Paths that climb
   with `../` are still refused.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -317,6 +323,8 @@ everything below ran on the final version. Lines marked ¹ ran before the last t
 | 11,509 requests with realistic rules, names, servers, lists, paths and passwords, in English and French                                                                                                                                                                    | 176 refused. With the defaults, 2,563                                                                                                           |
 | 10,000 questions about popular domain names                                                                                                                                                                                                                                | None refused, before the template was written                                                                                                   |
 | 40 requests of 0.9 MB at once without a session ¹                                                                                                                                                                                                                          | 28 MB of disk, 103 MB of memory                                                                                                                 |
+| Clients, DNS rewrites, searches and the account named `ansible` or `docker-1`                                                                                                                                                                                              | None refused, through the API and in Chromium                                                                                                   |
+| 207 requests with such a name in each field and part of an address, on the CRS alone                                                                                                                                                                                       | None refused. Without these rules, 192                                                                                                          |
 
 <details>
 <summary>Attack requests sent through the template</summary>
