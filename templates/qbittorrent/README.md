@@ -237,7 +237,8 @@ stay under it. Encoded spellings of the address count in the same limit.
 ## WAF exceptions
 
 `configs/modsec-crs/qbittorrent_false_positives.conf` holds every exception. Each one names the
-addresses, the method and the fields or rules it covers. The CRS still checks the rest.
+addresses, the method and the fields or rules it covers. Only the three about the names of commands
+apply to every address. The CRS still checks the rest.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -254,6 +255,8 @@ addresses, the method and the fields or rules it covers. The CRS still checks th
 | `9890150`            | The windows that open with such a name, link or folder in their address: they stayed empty                                                                                                                                |
 | `9890160`            | `.torrent` files sent by VueTorrent, `qbittorrent-api` and others, with an apostrophe in their name (`920120`)                                                                                                            |
 | `9890170`            | Speed limits, share limits and sizes of exactly 2 or 4 GiB, or the largest value a field takes (`942220`)                                                                                                                 |
+| `9890300`            | Names such as `ansible` or `docker-compose` in an address (`932260`)                                                                                                                                                      |
+| `9890310`, `9890311` | The same names for a category, a tag, a torrent, a folder or the account                                                                                                                                                  |
 | `9890500`            | Text files downloaded from the **Content** tab that hold a line of PHP or a database error: the connection was cut                                                                                                        |
 | `9890510`            | The message `Save path cannot be empty`, sent to a client that gives no folder: the connection was cut (`953100`)                                                                                                         |
 
@@ -275,6 +278,9 @@ addresses, the method and the fields or rules it covers. The CRS still checks th
 - **The names of `.torrent` files**, for one rule. qBittorrent ignores these names.
 - **Data leaks in the files you download**, which only come from your torrents, and one rule
   (`953100`) on the answers of the two addresses that change a folder.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -325,6 +331,8 @@ widened (`9890130`, `9890140`, `9890150`) and `9890170` was added. No setting ha
 | 164 raw requests that try to reach the upload entry or its check with something else (other methods, encoded or doubled slashes, `..`, letter case) | None gets past the WAF. 44 do without the `server-http` file                              |
 | 40 uploads of 60 MB at once without a session, then 120 more                                                                                        | `403` before the files are read, then `429` and a ban                                     |
 | Passwords guessed from one address, with 15 spellings of the sign-in address, HTTP/1.1 and HTTP/2, while somebody else signs in                     | 5 tries reach qBittorrent, then a ban. The other person signs in                          |
+| Categories, tags, folders, RSS rules, torrents and the account named `ansible` or `docker-1`                                                        | None refused, through the API and in Chromium                                             |
+| 1,078 requests with such a name in each field and part of an address, on the CRS alone                                                              | None refused. Without these rules, 779                                                    |
 
 **The CRS alone, on a stand-in server.** 42,610 requests with realistic names, links, folders, comments,
 passwords and options, in English and French, went through the same template to a small Node.js server
