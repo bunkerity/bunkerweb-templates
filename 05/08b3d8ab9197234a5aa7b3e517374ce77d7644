@@ -1,0 +1,29 @@
+templates/authentik/README.md
+  s_cb6c863b26865f::t_313ad57fdad803 165,178,181,207
+templates/authentik/configs/modsec-crs/authentik_false_positives.conf
+  s_684087e5fadf7c::t_aefc80a3ec434f 107-108,189-190,307-311,584-585
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0508b3d8ab9197234a5aa7b3e517374ce77d7644",
+  "prompts": {},
+  "sessions": {
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_cb6c863b26865f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5186f3be-debb-496c-80f9-ac39ccdb71c3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
