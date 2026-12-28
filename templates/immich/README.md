@@ -213,9 +213,9 @@ Immich sends its own Content Security Policy and BunkerWeb keeps it, so the temp
 
 ## WAF exceptions
 
-`configs/modsec-crs/immich_false_positives.conf` holds every exception. Each one names the paths, the
-methods and the CRS rules it turns off, and the fields when there are only a few. Every other CRS rule
-still checks these requests, and every rule checks the other paths.
+`configs/modsec-crs/immich_false_positives.conf` holds every exception. Each one names the CRS rules it
+turns off, the paths and the methods, and the fields when there are only a few. Only the three
+about the names of commands apply to every path. Every other CRS rule still checks these requests.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
@@ -236,6 +236,8 @@ still checks these requests, and every rule checks the other paths.
 | `9888131`, `9888132`, `9888134`              | Administration settings and their test buttons: local service addresses, custom CSS, e-mail templates and secrets                                                                                                                                             |
 | `9888133`                                    | The return from a sign-in provider that runs on a numeric address (`931100`)                                                                                                                                                                                  |
 | `9888140`                                    | The error message of Immich when the sign-in provider does not answer (`956100`): the connection was cut instead                                                                                                                                              |
+| `9888200`                                    | Names such as `ansible` or `docker-compose` in the address of a shared link (`932260`)                                                                                                                                                                        |
+| `9888210`, `9888211`                         | The same names for an album, a tag, a person, a library or an account                                                                                                                                                                                         |
 
 **Text exceptions depend on the text.** Rules `9888110`, `9888111`, `9888118`, `9888119` and `9888120`
 first look for the signs of an attack in the whole request: operators, comments, separators, SQL verbs,
@@ -261,6 +263,9 @@ request as usual.
   read, because it passes 128 KiB or is malformed. These routes take UUIDs, a few numbers and switches,
   the names of the duplicate check and the name of a downloaded archive. On every other route, such a
   body gets a `400`.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -315,6 +320,8 @@ the licence addresses ran in the test mode of Immich.
 | Lists of 25,000 photo identifiers and of 5,000 file names, download of 4,000 photos in one archive, deletion of 3,900 photos                                | Accepted                                                                                                                                                  |
 | 36,000 real photo captions (English, French, German) as descriptions                                                                                        | None blocked                                                                                                                                              |
 | 448 French album names and 3,000 random passwords                                                                                                           | None blocked                                                                                                                                              |
+| Albums, tags, people, libraries, accounts and shared links named `ansible` or `docker-1`                                                                    | None refused, through the API and in Chromium                                                                                                             |
+| 1,950 requests with such a name in each field and part of an address, on the CRS alone                                                                      | 12 refused, in addresses with an accent or a space. Without these rules, 1,880                                                                            |
 
 <details>
 <summary>Attack requests sent through the template</summary>
