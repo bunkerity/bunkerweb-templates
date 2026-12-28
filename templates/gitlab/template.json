@@ -136,7 +136,7 @@
     },
     {
       "title": "WAF exceptions",
-      "subtitle": "Issues, comments, wikis and code contain shell, SQL, HTML and PHP. The exclusions cover those fields on those addresses only.",
+      "subtitle": "Issues, comments, wikis and code contain shell, SQL, HTML and PHP. A rule of the template checks the other fields: when they look plain, the CRS does not read the body.",
       "configs": ["modsec-crs/gitlab_false_positives.conf"]
     }
   ]

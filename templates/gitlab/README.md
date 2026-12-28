@@ -285,9 +285,10 @@ file does not list them one by one: it looks at the fields that are **not** text
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
 - **Text and code in requests that write.** GitLab stores them as text and cleans the HTML when it displays them.
-  The names of the fields, the headers and the cookies are still checked, and so are the plain fields. In the query
-  string of these requests, a text field such as `path` or `title` is not checked when the string only holds letters,
-  digits and simple punctuation.
+  The names of the fields, the headers and the cookies are still checked. In the query string of these requests, a text
+  field such as `path` or `title` is not checked when the string only holds letters, digits and simple punctuation.
+- **The plain fields of these requests**, which a rule of the template checks in place of the CRS. It refuses the signs
+  of SQL, shell and HTML, and lets through a file name such as `.git/config` or `wp-config.php`.
 - **The text of GraphQL queries.** GitLab only accepts its own schema.
 - **The path of the addresses that end in a file, a branch or a tag**, for file names, shell commands and PHP. Steps
   towards a parent folder are still refused.
@@ -347,7 +348,7 @@ values of each field.
 | Live updates                           | The WebSocket stays open for 11 minutes without activity; a change of title reaches the page in one second                                                                                                                                                                                                               |
 | Forged `X-Forwarded-For`               | GitLab records the real address of the client                                                                                                                                                                                                                                                                            |
 | Sign-in limit                          | After 120 requests, the sign-in page answers `429` and the rest of GitLab still works. Other spellings of its address share the limit or get a `403`, and the page under `/o/default/` has a limit of its own                                                                                                            |
-| Uploads entries                        | 828 requests written to reach them with something else than an upload: none skipped the WAF (WAF only)                                                                                                                                                                                                                   |
+| Uploads entries                        | 828 requests written to reach them with something else than an upload, and 2,213 addresses with an empty, `.` or `..` segment, encoded or not: none skipped the WAF (WAF only)                                                                                                                                           |
 | Files of the interface                 | 7,204 files (WAF only)                                                                                                                                                                                                                                                                                                   |
 | Values of each field                   | 69,071 requests on every address of the interface and the API, 18,441 of them refused by the CRS without these exceptions and 741 with them: text such as `<script>` or `../` in the filter of a list, and values that no client sends. 1,185 complete forms, texts and code of the interface: 701, then none (WAF only) |
 | Names that are also commands           | Groups and projects named `ansible`, `docker-compose` or `python3-tools`: created, renamed, cloned, pushed, with an image and issues, 13 pages in Chromium. None refused. Of 5,384 addresses of a project named `ansible`, the name got 1,887 refused, now 33: they hold an accent, a space or a sign (WAF only)         |
