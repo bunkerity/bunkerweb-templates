@@ -1,0 +1,21 @@
+templates/authentik/README.md
+  s_684087e5fadf7c::t_62bb2b264e6a4f 120-121,124-126,167,192-194,197-200,215-218
+templates/authentik/configs/modsec-crs/authentik_false_positives.conf
+  s_684087e5fadf7c::t_061ca88cd7045d 186-236,395-396,398-411,417-425,427-435,437-445,447-455,457-465,467-475,477-485,487-495,497-505,507-515,517-525,527-535,537-545,548-549
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f676728f66398dc4f5066109a4c8754ca7a3fd8",
+  "prompts": {},
+  "sessions": {
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
