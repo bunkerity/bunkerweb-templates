@@ -1,0 +1,19 @@
+templates/authentik/template.json
+  s_1e5bb5ab2a4787::t_bec951ba114b7f 69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da0aa4e171fc342b6e002639c2aec350eda51202",
+  "prompts": {},
+  "sessions": {
+    "s_1e5bb5ab2a4787": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee807997-f1ff-4fd8-a88f-1b7d8871f735",
+        "model": "unknown"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
