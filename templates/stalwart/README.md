@@ -292,6 +292,8 @@ list the fields that hold text: it looks at those that do **not**.
 | `9894400`              | The headers `If` and `Lock-Token`, which lock a file while it is open in an office suite (`920450`)                                                                                                                 |
 | `9894410`              | The name and the description of a calendar or an address book that contain code                                                                                                                                     |
 | `9894420`              | rclone sends its XML without a type (`920340`, `920640`). The WAF now reads it as XML                                                                                                                               |
+| `9894430`              | Names such as `ansible` or `docker-compose` in the address of an account, a calendar, a contact or a folder (`932260`)                                                                                              |
+| `9894440`, `9894441`   | The same names for an account or a server, in searches and on the public pages                                                                                                                                      |
 | `9894500`              | Messages, files and events that quote a database error, PHP code or a stack trace: the connection was cut when they were read (`95xxxx`)                                                                            |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
@@ -310,10 +312,13 @@ list the fields that hold text: it looks at those that do **not**.
   refused.
 - **The name and the description of calendars, address books and folders**, sent with `PROPPATCH`,
   `MKCOL` and `MKCALENDAR`.
+- **The name of a command** (`932260` only), on every address: in an address made of letters, digits and
+  `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
+  `;`, `|` or `$`.
 
-Apart from these sign-in fields, the public pages, open to strangers, keep the whole CRS: sign-in,
-device authorisation, answer to an invitation, booking, poll and contact form. So a visitor who
-writes code there gets a `403`: see [Known limits](#known-limits).
+Apart from these sign-in fields and the names of commands, the public pages, open to strangers, keep
+the whole CRS: sign-in, device authorisation, answer to an invitation, booking, poll and contact form.
+So a visitor who writes code there gets a `403`: see [Known limits](#known-limits).
 
 To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
 
@@ -365,6 +370,7 @@ everything, to judge many values of each field.
 | Exchange, with the entry added      | 160 operations of EWS, ActiveSync, MAPI and the offline address book: none refused by BunkerWeb. 102 of the 111 EWS operations get an error of Stalwart, which does not support 46 of them and found no valid object in the others. `exchangelib`, with real objects: 19 actions succeed. ActiveSync `Ping` of 120 seconds: complete. Outlook and the phones were not run |
 | Uploads and Exchange entries        | 5,426 requests written to reach the uploads entry with something else, 8,899 with the Exchange entry: none skipped the WAF (WAF only)                                                                                                                                                                                                                                     |
 | Values of each field                | 35,733 requests on every address, JMAP method and administration object: 6,692 refused with BunkerWeb's defaults, 97 with the template. Those are code in a name or on a public page, paths under `/proc` and a draft of 3 MB (WAF only)                                                                                                                                  |
+| Names of commands                   | Accounts, calendars, contacts, folders and files named `ansible` or `docker-1`: created, listed, renamed and read, none refused. 2,000 requests with such a name in each field and part of an address: 175 refused, 1,163 without these rules (WAF only)                                                                                                                  |
 
 <details>
 <summary>Attack requests sent through the template</summary>

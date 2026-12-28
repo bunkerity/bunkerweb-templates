@@ -111,7 +111,7 @@
     },
     {
       "title": "WAF exceptions",
-      "subtitle": "Messages, signatures, events and Sieve scripts contain shell, SQL and HTML. The exclusions cover those fields on those addresses only.",
+      "subtitle": "Messages, signatures, events and Sieve scripts contain shell, SQL and HTML. Each exclusion says what it covers and what it costs.",
       "configs": ["modsec-crs/stalwart_false_positives.conf"]
     }
   ]
