@@ -1,0 +1,21 @@
+templates/gitlab/README.md
+  s_684087e5fadf7c::t_6ea9610556db2a 283,294-295,353,419-420
+templates/gitlab/configs/modsec-crs/gitlab_false_positives.conf
+  s_684087e5fadf7c::t_e368b3f0213b1f 477-520
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17cd1f811f5b669a8f2ccece0186fe3104c9d456",
+  "prompts": {},
+  "sessions": {
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
