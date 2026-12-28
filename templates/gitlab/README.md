@@ -280,6 +280,7 @@ file does not list them one by one: it looks at the fields that are **not** text
 | `9893360`              | Attachments whose file name has an apostrophe, such as `Capture d'écran.png` (`920120`)                                                                                              |
 | `9893370`              | Pages and job logs that show code or an error message: the connection was cut (`95xxxx`)                                                                                             |
 | `9893380`              | The Web IDE saves its settings as `text/plain` (`920420`)                                                                                                                            |
+| `9893400` to `9893430` | Names such as `ansible`, `docker-compose` or `python3-tools` for a project, a group, a user or an image, in addresses, forms and searches: they look like commands (`932260`)        |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
 
@@ -290,6 +291,8 @@ file does not list them one by one: it looks at the fields that are **not** text
 - **The text of GraphQL queries.** GitLab only accepts its own schema.
 - **The path of the addresses that end in a file, a branch or a tag**, for file names, shell commands and PHP. Steps
   towards a parent folder are still refused.
+- **The name of a command** (`932260` only), in an address made of letters, digits and `_ . / : @ ~ + -`, and in the fields
+  when none of them holds a character that chains commands, such as `;`, `|` or `$`.
 - **The words of a search**, and in the other lists the filters and paths, for shell commands, file names and PHP, and for
   SQL when no path or revision is asked. HTML and scripts still are checked in those lists.
 - **An address on `localhost` in a plain field**, the usual callback of tools such as `glab`. GitLab
@@ -347,6 +350,7 @@ values of each field.
 | Uploads entries                        | 828 requests written to reach them with something else than an upload: none skipped the WAF (WAF only)                                                                                                                                                                                                                   |
 | Files of the interface                 | 7,204 files (WAF only)                                                                                                                                                                                                                                                                                                   |
 | Values of each field                   | 69,071 requests on every address of the interface and the API, 18,441 of them refused by the CRS without these exceptions and 741 with them: text such as `<script>` or `../` in the filter of a list, and values that no client sends. 1,185 complete forms, texts and code of the interface: 701, then none (WAF only) |
+| Names that are also commands           | Groups and projects named `ansible`, `docker-compose` or `python3-tools`: created, renamed, cloned, pushed, with an image and issues, 13 pages in Chromium. None refused. Of 5,384 addresses of a project named `ansible`, the name got 1,887 refused, now 33: they hold an accent, a space or a sign (WAF only)         |
 
 <details>
 <summary>GitLab on a small machine</summary>
@@ -412,7 +416,8 @@ curl -s -o /dev/null -w '%{http_code}\n' 'https://gitlab.example.com/help?x=<scr
   that contains `<script>`, `document.cookie` or `../` gets a `403`. Searches for code, issues,
   merge requests and commits accept them, except `../` in the middle of a list address. A wiki page
   whose title contains `<script>` cannot be opened, nor a project or a group with the exact name of
-  a protected file, such as `app.config`.
+  a protected file, such as `app.config`, `compose.yml` or `Dockerfile`. In a project named `openvpn`,
+  `anaconda3` or `miniconda3`, the pages below the first one are refused too, issues for example.
 - **Text next to an unusual plain field.** When a plain field holds a quote, a bracket or a word of SQL, the CRS reads the
   whole request again, and a text that quotes code can then be refused. Example: a webhook whose address contains brackets,
   such as `https://ci.example.com/hook?x[]=1`, next to a description or a custom template that quotes SQL. Above 128 KB,
