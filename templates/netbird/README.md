@@ -68,17 +68,20 @@ names, addresses and posture-check paths.
 2. **Create the service.** Select `Netbird` in the Easy mode **Templates** dropdown.
 3. **Set the domain and TLS** in step 1. Replace the example hostname and choose a certificate
    trusted by your peers, proxy and management server.
-4. **Confirm the upstreams** in step 2. The unlabeled boxes are, in order, `/relay`, `/ws-proxy/`,
-   `/api/`, `/oauth2/`, gRPC Signal, gRPC Management, gRPC Proxy and dashboard `/`. The gRPC
+4. **Confirm the upstreams.** Step 2 holds `/relay`. Step 3 holds, in order, `/ws-proxy/`, `/api/`,
+   `/oauth2/` and the dashboard `/`. Step 4 holds gRPC Signal, gRPC Management and gRPC Proxy. The gRPC
    Proxy upstream is **netbird-server**, even when the built-in proxy runs on another machine.
 5. **Save the service** and check dashboard sign-in, peer registration and relay connectivity.
 
 **Upgrading an existing service.** In the UI, update the installed template and upload the new
-`server-http/netbird_idle.conf` when prompted. For a managed plugin, replace the bundle in place,
-reload the plugin and reapply the service once the scheduler has loaded the updated template.
-In the service editor, check that the gRPC Proxy host in step 2 matches your Management host,
-especially if you use custom names or ports. Step 4 should show `/management.ProxyService/`,
-keepalive `on`, both gRPC timeouts at `1d`, and the `netbird_idle` config.
+`modsec-crs/netbird_false_positives.conf` (and `server-http/netbird_idle.conf` if asked). For a managed
+plugin, replace the bundle in place, reload the plugin and reapply the service once the scheduler has
+loaded the updated template. In the service editor, check that the gRPC Proxy host in step 4 matches
+your Management host, especially if you use custom names or ports. Step 4 should show
+`/management.ProxyService/`, keepalive `on`, both gRPC timeouts at `1d`, and the `netbird_idle` config.
+The update sets more fields than before, `SECURITY_MODE` and the ban time among them, and the template's
+values win over your global settings. If you changed one of them globally, set it on this service after
+the upgrade.
 
 The snippet allows up to one day between request body reads on this entire virtual host,
 including the dashboard and API. Keep connection limits appropriate for clients that send a
@@ -90,6 +93,17 @@ value renders the directive a second time in the same server block as the snippe
 rejects the whole configuration with `"client_body_timeout" directive is duplicate`. The web UI
 still saves the value. BunkerWeb keeps running the previous configuration, and no other change,
 for any service, is applied until you set the value back to the global one.
+
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use NetBird as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
 
 ## Settings
 
@@ -144,8 +158,8 @@ for any service, is applied until you set the value back to the global one.
 - The gRPC routes (Management, Signal and Proxy) run without ModSecurity: BunkerWeb turns it off on gRPC
   locations because it cannot inspect gRPC traffic reliably. The CRS covers the dashboard, the
   REST API, `/oauth2/` and the relay paths.
-- To turn off one of the CRS exceptions, open step 5 of the service (or **Configs**, then the
-  `netbird_false_positives` config) and delete the rule block that contains `ctl:`. Keep the rules
+- To turn off one of the CRS exceptions, open the **Security - ModSecurity** step of the service (or **Configs**,
+  then the `netbird_false_positives` config) and delete the rule block that contains `ctl:`. Keep the rules
   that only set a `tx` variable, such as `9862204`: other exceptions read them.
 
 ## Using NetBird’s built-in proxy on a separate host
@@ -216,7 +230,8 @@ path available for certificate issuance.
     500 arguments or more get no exception.
   - **Names, descriptions and addresses** (`9862200` to `9862204`). `SSH to prod servers`,
     `wget mirror`, `Delete old peers; update DNS`, `web.config.example` or `http://10.0.0.5` pass
-    in any field and any list entry of `GET`, `POST` and `PUT` requests to the REST API and MCP.
+    in any field and any list entry of `GET`, `POST` and `PUT` requests to the REST API, MCP and
+    three dashboard search pages.
     Rules `930120`, `931100`, `932120`, `932250` and `932260` skip the arguments while none holds a
     pipe, backtick, dollar sign, angle bracket or line break. Rules `932370`, `942100` and `942350`
     need the arguments to be free of quotes, round brackets, equals signs and asterisks as well. The
