@@ -147,6 +147,17 @@ A ban taken with BunkerWeb's defaults, before you installed this template, stays
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then sign in through the
    hostname.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use AdGuard Home as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream, errors and methods
@@ -182,7 +193,9 @@ allows a burst of 30 requests, then about 15 per second.
   browser sends two questions for each name on a page. Three of them, opening pages with 60 names at
   the same time, sent 360 per second for two seconds. Every device of the house uses this same path,
   unless it has a ClientID. While one address asked 480 questions per second, another service behind
-  the same BunkerWeb answered as fast as usual.
+  the same BunkerWeb answered as fast as usual. Each ClientID is a path of its own, with a count of its
+  own: a client that changes it at every question has no rate limit. List your devices under **Allowed
+  clients** in AdGuard Home to refuse the others.
 - `LIMIT_CONN_MAX_HTTP2` and `LIMIT_CONN_MAX_HTTP3` are `500`. BunkerWeb counts each question that
   waits for its answer. With the default of 100 and a slow upstream server, one page with 60 names
   in one browser passed the limit, and the address was banned: no more DNS for the whole house.
@@ -263,7 +276,7 @@ apply to every address. The CRS still checks the rest.
 - **Well-formed DNS questions**, headers, cookies and body included. A `GET` question holds a single
   argument, `dns`, made of letters, digits, `-` and `_`. A `POST` question has the type
   `application/dns-message` and no argument. Everything else on this address is still checked, and
-  the rate limits and the bans still apply to all of it. ModSecurity rules of your own do not run on
+  the rate limits, counted for each exact address, and the bans still apply. ModSecurity rules of your own do not run on
   these questions either.
 - **The password at sign-in.** AdGuard Home compares it with a hash. The user name stays checked.
 - **The content of the filtering rules, the access lists and the names left out of the query log and
