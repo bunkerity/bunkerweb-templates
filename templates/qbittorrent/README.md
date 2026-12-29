@@ -120,6 +120,18 @@ A ban taken with BunkerWeb's defaults, before you installed this template, stays
    hostname.
 5. In Sonarr, Radarr and other clients, use the hostname, port `443` and SSL.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use qBittorrent as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit. The upload of a `.torrent` file to `parseMetadata` also
+still needs a signed-in session.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream and errors

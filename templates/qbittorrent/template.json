@@ -3,9 +3,16 @@
   "name": "qBittorrent template with polling, torrent name and link-aware tuning",
   "settings": {
     "SERVER_NAME": "www.example.com",
+    "SECURITY_MODE": "block",
     "AUTO_LETS_ENCRYPT": "yes",
     "USE_LETS_ENCRYPT_STAGING": "no",
     "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_SERVER": "letsencrypt",
+    "LETS_ENCRYPT_ZEROSSL_API_KEY": "",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY": "3",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY": "2s",
+    "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT": "5s",
+    "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME": "20s",
     "LETS_ENCRYPT_CHALLENGE": "http",
     "LETS_ENCRYPT_DNS_PROVIDER": "",
     "LETS_ENCRYPT_DNS_PROPAGATION": "default",
@@ -17,8 +24,13 @@
     "CUSTOM_SSL_CERT_DATA": "",
     "CUSTOM_SSL_KEY_DATA": "",
     "USE_REVERSE_PROXY": "yes",
-    "REVERSE_PROXY_URL": "/",
     "REVERSE_PROXY_HOST": "http://qbittorrent:8080",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_CUSTOM_HOST": "",
+    "REVERSE_PROXY_SSL_SNI": "no",
+    "REVERSE_PROXY_SSL_SNI_NAME": "",
+    "REVERSE_PROXY_WS": "no",
+    "REVERSE_PROXY_KEEPALIVE": "no",
     "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
     "REVERSE_PROXY_HOST_1": "http://qbittorrent:8080$request_uri",
     "REVERSE_PROXY_URL_1": "^/qbittorrent-upload$",
@@ -30,7 +42,29 @@
     "REVERSE_PROXY_PASS_REQUEST_BODY_2": "no",
     "REVERSE_PROXY_MODSECURITY_2": "no",
     "REVERSE_PROXY_MAX_CLIENT_SIZE_2": "64m",
+    "MAX_CLIENT_SIZE": "10m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|QUERY",
+    "HTTP2": "yes",
+    "HTTP3": "yes",
     "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "1048576",
+    "COOKIE_FLAGS": "* HttpOnly SameSite=Lax",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; form-action 'self'; frame-ancestors 'self';",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(self), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
+    "REFERRER_POLICY": "strict-origin",
+    "KEEP_UPSTREAM_HEADERS": "Content-Security-Policy Content-Security-Policy-Report-Only Permissions-Policy X-Frame-Options",
+    "USE_CORS": "no",
+    "CORS_ALLOW_ORIGIN": "self",
+    "USE_BAD_BEHAVIOR": "yes",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 405 429 444",
+    "BAD_BEHAVIOR_BAN_TIME": "1d",
+    "BAD_BEHAVIOR_THRESHOLD": "10",
+    "BAD_BEHAVIOR_COUNT_TIME": "1m",
+    "USE_LIMIT_CONN": "yes",
+    "LIMIT_CONN_MAX_HTTP1": "10",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "LIMIT_CONN_MAX_HTTP3": "400",
+    "USE_LIMIT_REQ": "yes",
+    "LIMIT_REQ_URL": "/",
     "LIMIT_REQ_RATE": "30r/s",
     "LIMIT_REQ_URL_1": "^/api/v2/auth/login$",
     "LIMIT_REQ_RATE_1": "30r/m",
@@ -38,11 +72,8 @@
     "LIMIT_REQ_RATE_2": "120r/m",
     "LIMIT_REQ_URL_3": "^/api/v2/torrents/(?!parseMetadata$)",
     "LIMIT_REQ_RATE_3": "200r/s",
-    "LIMIT_CONN_MAX_HTTP2": "400",
-    "LIMIT_CONN_MAX_HTTP3": "400",
-    "BAD_BEHAVIOR_STATUS_CODES": "401 405 429 444",
-    "REFERRER_POLICY": "strict-origin",
-    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(self), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
+    "USE_MODSECURITY": "yes",
+    "MODSECURITY_CRS_VERSION": "4"
   },
   "configs": [
     "server-http/qbittorrent_large_requests.conf",
@@ -51,12 +82,19 @@
   "steps": [
     {
       "title": "Web service - Front service",
-      "subtitle": "Set your qBittorrent host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "subtitle": "Set your qBittorrent host name, and turn Let's Encrypt off for a LAN name with no public DNS. For a first try, set Security mode to detect.",
       "settings": [
         "SERVER_NAME",
+        "SECURITY_MODE",
         "AUTO_LETS_ENCRYPT",
         "USE_LETS_ENCRYPT_STAGING",
         "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_SERVER",
+        "LETS_ENCRYPT_ZEROSSL_API_KEY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY",
+        "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT",
+        "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME",
         "LETS_ENCRYPT_CHALLENGE",
         "LETS_ENCRYPT_DNS_PROVIDER",
         "LETS_ENCRYPT_DNS_PROPAGATION",
@@ -70,12 +108,17 @@
       ]
     },
     {
-      "title": "Web service - Upstream service",
+      "title": "Web service - Upstream server",
       "subtitle": "Set the qBittorrent address. Turn on its reverse proxy support first: without it, one person guessing passwords locks everybody out.",
       "settings": [
         "USE_REVERSE_PROXY",
         "REVERSE_PROXY_HOST",
         "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_CUSTOM_HOST",
+        "REVERSE_PROXY_SSL_SNI",
+        "REVERSE_PROXY_SSL_SNI_NAME",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_KEEPALIVE",
         "REVERSE_PROXY_INTERCEPT_ERRORS"
       ]
     },
@@ -92,35 +135,68 @@
         "REVERSE_PROXY_URL_2",
         "REVERSE_PROXY_PASS_REQUEST_BODY_2",
         "REVERSE_PROXY_MODSECURITY_2",
-        "REVERSE_PROXY_MAX_CLIENT_SIZE_2",
-        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+        "REVERSE_PROXY_MAX_CLIENT_SIZE_2"
       ],
       "configs": ["server-http/qbittorrent_large_requests.conf"]
     },
     {
-      "title": "Security - Limits and bans",
-      "subtitle": "Leave room for several browsers behind one address and for scripts that work on torrents. Each address gets 30 sign-in attempts per minute, and wrong passwords still lead to a ban.",
+      "title": "HTTP - General",
+      "subtitle": "The body limit of 1 MB leaves room for long option forms and lists of links.",
       "settings": [
+        "MAX_CLIENT_SIZE",
+        "ALLOWED_METHODS",
+        "HTTP2",
+        "HTTP3",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ]
+    },
+    {
+      "title": "HTTP - Headers",
+      "subtitle": "Keep these values. They let the windows of the interface put the cursor in their field, and stop links from coming back in a header that the WAF refuses.",
+      "settings": [
+        "COOKIE_FLAGS",
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY",
+        "REFERRER_POLICY",
+        "KEEP_UPSTREAM_HEADERS",
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN"
+      ]
+    },
+    {
+      "title": "Security - Bad behavior",
+      "subtitle": "qBittorrent answers 400, 403 and 404 in normal use, for example to a tab whose session has ended. These codes no longer count towards a ban, and wrong passwords still lead to one.",
+      "settings": [
+        "USE_BAD_BEHAVIOR",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_BAN_TIME",
+        "BAD_BEHAVIOR_THRESHOLD",
+        "BAD_BEHAVIOR_COUNT_TIME"
+      ]
+    },
+    {
+      "title": "Security - Limiting",
+      "subtitle": "Leave room for several browsers behind one address and for scripts that work on torrents. Each address gets 30 sign-in attempts per minute.",
+      "settings": [
+        "USE_LIMIT_CONN",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "USE_LIMIT_REQ",
+        "LIMIT_REQ_URL",
         "LIMIT_REQ_RATE",
         "LIMIT_REQ_URL_1",
         "LIMIT_REQ_RATE_1",
         "LIMIT_REQ_URL_2",
         "LIMIT_REQ_RATE_2",
         "LIMIT_REQ_URL_3",
-        "LIMIT_REQ_RATE_3",
-        "LIMIT_CONN_MAX_HTTP2",
-        "LIMIT_CONN_MAX_HTTP3",
-        "BAD_BEHAVIOR_STATUS_CODES"
+        "LIMIT_REQ_RATE_3"
       ]
     },
     {
-      "title": "Security - Browser headers",
-      "subtitle": "Keep both values. They let the windows of the interface put the cursor in their field, and stop links from coming back in a header that the WAF refuses.",
-      "settings": ["REFERRER_POLICY", "PERMISSIONS_POLICY"]
-    },
-    {
-      "title": "Security - CRS exclusions",
-      "subtitle": "Without it, you cannot save the options, and many torrent names, local trackers and links are refused.",
+      "title": "Security - ModSecurity",
+      "subtitle": "Without the CRS exclusions, you cannot save the options, and many torrent names, local trackers and links are refused.",
+      "settings": ["USE_MODSECURITY", "MODSECURITY_CRS_VERSION"],
       "configs": ["modsec-crs/qbittorrent_false_positives.conf"]
     }
   ]
