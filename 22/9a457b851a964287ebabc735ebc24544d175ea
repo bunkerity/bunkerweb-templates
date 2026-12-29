@@ -1,0 +1,46 @@
+templates/gitlab/README.md
+  s_eded75cac9d206::t_9273a2032f0ac6 127-137,157-160,163-168,173-175,184-185,187,301,309-311,325-327,442-445
+templates/gitlab/configs/modsec-crs/gitlab_false_positives.conf
+  s_eded75cac9d206::t_e2603ec3b7070b 351,479-500
+templates/gitlab/configs/server-http/gitlab_uploads.conf
+  s_eded75cac9d206::t_692998e741654b 4,30,43-44,57-58
+  s_33fddc8aff2660::t_c7e9a2d9a4fa79 63
+  s_33fddc8aff2660::t_aac4ae6901a9b6 5-7,10,45,68-71
+  s_684087e5fadf7c::t_bef54768e21757 11-12
+  s_33fddc8aff2660::t_d8c9feb053d158 13,24-25,37,41-42,46-48,67,72
+  s_eded75cac9d206::t_ba223b52a57783 34-36
+templates/gitlab/template.json
+  s_eded75cac9d206::t_94329b940fc132 6,10-15,29-31,33,36,48-51,54-73,81-83,92,95,99-104,118-119,124-126,128,130-131,135-136,148,153-154,156,158-199,207,211,213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "229a457b851a964287ebabc735ebc24544d175ea",
+  "prompts": {},
+  "sessions": {
+    "s_33fddc8aff2660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "317dad29-dc2c-47ae-998a-9b46365a2c05",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_684087e5fadf7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fba095-3459-453a-8d16-8c722ab76ba5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    },
+    "s_eded75cac9d206": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cdcba4c-98b3-4741-8ee1-fa4dbf06b29a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
