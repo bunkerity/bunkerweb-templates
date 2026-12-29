@@ -1,0 +1,25 @@
+templates/gitlab/README.md
+  s_eded75cac9d206::t_9273a2032f0ac6 127-137,157-160,163-168,173-175,184-185,187,301,309-311,325-327,442-445
+templates/gitlab/configs/modsec-crs/gitlab_false_positives.conf
+  s_eded75cac9d206::t_e2603ec3b7070b 351,479-500
+templates/gitlab/configs/server-http/gitlab_uploads.conf
+  s_eded75cac9d206::t_692998e741654b 4-7,10-13,24-25,30,34-37,41-48,57-58,63,67-72
+templates/gitlab/template.json
+  s_eded75cac9d206::t_94329b940fc132 6,10-15,29-31,33,36,48-51,54-73,81-83,92,95,99-104,118-119,124-126,128,130-131,135-136,148,153-154,156,158-199,207,211,213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fef177ab237f82b1e8d508f5ed6cc62ade446045",
+  "prompts": {},
+  "sessions": {
+    "s_eded75cac9d206": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cdcba4c-98b3-4741-8ee1-fa4dbf06b29a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
