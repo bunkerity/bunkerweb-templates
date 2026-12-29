@@ -167,7 +167,7 @@ Sign-in and applications, used without an account:
 | `/api/v3/flows/executor/<flow>/` | The `password` and `password_repeat` fields. |
 | `/application/o/token/`, `introspect/`, `revoke/` | `client_secret`, `password` and `device_code`, in the form or in the address. |
 | OAuth, SAML, WS-Federation and `/if/flow/` | Rules `931100`, `932130` and `934110` on the return address, only when every copy of it is a plain `http(s)` address on localhost or an IP address. |
-| Every address | `932260` on every parameter, unless a value holds a character that chains commands, such as `;`, `\|` or `$`. Made for names such as `docker-1` or `ansible`. |
+| Every address | `932260` on every parameter, and `932250` (short commands such as `ssh`, `df` or `sed`) on `search` and on seven JSON fields (`name`, `group`, `username`, `uid_field`, `app.name`, `app.group`, `provider.name`), so that names such as `docker-1` or `SSH users` pass. The `?name=` and `?username=` filters of the API are not covered: `?username=ssh admin` is refused. Neither is lifted from `search` or other fields if any value holds a character that chains commands, such as `;`, `\|` or `$`, nor from name fields if a name, slug or client id holds one. A command without such a character, such as `ssh root@10.0.0.5 id`, passes these rules. |
 
 Administration and API (some addresses, such as `core/brands/current/`, are public):
 
@@ -193,8 +193,9 @@ form are refused as well: the browser sends the file as a `data:` address inside
 WAF inspects and limits to 128 KiB. An application that registers itself is refused if its return
 addresses mix IP addresses and names, or if more than three of them are on IP addresses. The path of
 a shell passes only in the `loginShell` attribute, in remote access commands and in agent reports. A
-description that starts with a word such as `ansible` is refused if another value holds a character
-such as `;` or `$`.
+description or attribute that starts with a short command word and a space, such as
+`SSH access to the servers`, is refused (`932250`): write `Grants SSH access` instead. One that starts
+with a word such as `ansible` is refused if another value holds a character such as `;` or `$`.
 
 To turn one exception off, open the last step of the service in easy mode and delete that rule block
 in the editor. Six rules only hold another one back, so never delete one of them alone: that would let
@@ -218,6 +219,12 @@ the API schema to the same rules.
 On 2026-12-28 the rules for names and for administrator secrets changed. The same tests ran again with
 the same results, except those on WebSockets and bans, which these rules do not touch. An application,
 its provider and its user named `ansible` or `docker-1` worked from creation to sign-in.
+
+On 2026-12-29 `932250` was lifted for names and the search box. The edited template was imported
+again through the web UI in front of authentik 2026.11.1: names such as `SSH users` on groups, a user,
+applications and providers, searches for groups, users and applications, and the sign-in of a user
+named `ssh admin` worked, as did the initial setup and sign-out. Chained commands in names and
+searches, and the WAF probes, stayed refused.
 
 On 2026-11-03, the packaged template was imported through a local test plugin into BunkerWeb
 `:tests` (1.6.18-rc2, libmodsecurity 3.0.17, CRS 4.30.0). Applied defaults matched the JSON and
