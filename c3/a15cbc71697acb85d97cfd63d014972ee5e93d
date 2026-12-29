@@ -1,0 +1,23 @@
+templates/servarr/README.md
+  s_eded75cac9d206::t_6007476b556d2f 157-167,221-222,231-233
+templates/servarr/configs/server-http/servarr_uploads.conf
+  s_eded75cac9d206::t_ac25fda534f508 8-10
+templates/servarr/template.json
+  s_eded75cac9d206::t_61b3fcdcd04335 6,10-15,28-31,33,35,41-44,46-63,69-71,80,83,87-92,106,112-114,116,118,129,134-170,172-177,183,187-189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3a15cbc71697acb85d97cfd63d014972ee5e93d",
+  "prompts": {},
+  "sessions": {
+    "s_eded75cac9d206": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cdcba4c-98b3-4741-8ee1-fa4dbf06b29a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
