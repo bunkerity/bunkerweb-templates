@@ -140,6 +140,9 @@ at the default threshold. Such a tab also opens the WebSocket `/ws/client/` agai
 once a second: in the test, one tab was enough to ban its address in 15 seconds. Rule `9851141`
 turns this one refusal by authentik into `400`, which is not counted.
 
+Wrong application secrets no longer count towards a ban either (`400`): only `LIMIT_REQ_RATE` applies, so
+keep them long and random.
+
 To list the bans and lift one, run these commands in the BunkerWeb container. Give the service name:
 without `-service`, BunkerWeb 1.6.20 also lifts the bans of this address on your other services.
 
@@ -164,7 +167,7 @@ Sign-in and applications, used without an account:
 | `/api/v3/flows/executor/<flow>/` | The `password` and `password_repeat` fields. |
 | `/application/o/token/`, `introspect/`, `revoke/` | `client_secret`, `password` and `device_code`, in the form or in the address. |
 | OAuth, SAML, WS-Federation and `/if/flow/` | Rules `931100`, `932130` and `934110` on the return address, only when every copy of it is a plain `http(s)` address on localhost or an IP address. |
-| Every address | `932260` on names such as `docker-1` or `ansible`, unless a value holds a character that chains commands, such as `;`, `\|` or `$`. |
+| Every address | `932260` on every parameter, unless a value holds a character that chains commands, such as `;`, `\|` or `$`. Made for names such as `docker-1` or `ansible`. |
 
 Administration and API (some addresses, such as `core/brands/current/`, are public):
 
