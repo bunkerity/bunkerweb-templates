@@ -131,6 +131,17 @@ BunkerWeb passes the name on.
 **Certificates.** BunkerWeb answers `/.well-known/acme-challenge/` for its own certificates. For the
 certificate of the mail ports, use a DNS challenge in Stalwart, or import a certificate.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use Stalwart as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit. `POST` below `/api/auth/` also still answers `404`.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream and errors
