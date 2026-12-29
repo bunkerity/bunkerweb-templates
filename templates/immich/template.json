@@ -3,9 +3,16 @@
   "name": "Immich photo and video template with upload-aware WAF tuning",
   "settings": {
     "SERVER_NAME": "www.example.com",
+    "SECURITY_MODE": "block",
     "AUTO_LETS_ENCRYPT": "yes",
     "USE_LETS_ENCRYPT_STAGING": "no",
     "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_SERVER": "letsencrypt",
+    "LETS_ENCRYPT_ZEROSSL_API_KEY": "",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY": "3",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY": "2s",
+    "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT": "5s",
+    "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME": "20s",
     "LETS_ENCRYPT_CHALLENGE": "http",
     "LETS_ENCRYPT_DNS_PROVIDER": "",
     "LETS_ENCRYPT_DNS_PROPAGATION": "default",
@@ -17,34 +24,55 @@
     "CUSTOM_SSL_CERT_DATA": "",
     "CUSTOM_SSL_KEY_DATA": "",
     "USE_REVERSE_PROXY": "yes",
-    "REVERSE_PROXY_URL": "/",
     "REVERSE_PROXY_HOST": "http://immich-server:2283",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_CUSTOM_HOST": "",
+    "REVERSE_PROXY_SSL_SNI": "no",
+    "REVERSE_PROXY_SSL_SNI_NAME": "",
     "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_KEEPALIVE": "no",
     "REVERSE_PROXY_READ_TIMEOUT": "600s",
     "REVERSE_PROXY_SEND_TIMEOUT": "600s",
     "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
-    "REVERSE_PROXY_URL_1": "^/api/(assets|admin/database-backups/upload)$",
     "REVERSE_PROXY_HOST_1": "http://immich-server:2283",
+    "REVERSE_PROXY_URL_1": "^/api/(assets|admin/database-backups/upload)$",
     "REVERSE_PROXY_MODSECURITY_1": "no",
     "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "50000m",
     "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
     "REVERSE_PROXY_READ_TIMEOUT_1": "600s",
     "REVERSE_PROXY_SEND_TIMEOUT_1": "600s",
-    "CLIENT_BODY_TIMEOUT": "60s",
-    "HTTP3": "no",
+    "MAX_CLIENT_SIZE": "10m",
     "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE",
+    "HTTP2": "yes",
+    "HTTP3": "no",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "COOKIE_FLAGS": "* HttpOnly SameSite=Lax",
+    "COOKIE_FLAGS_1": "immich_is_authenticated SameSite=Lax",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; form-action 'self'; frame-ancestors 'self';",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(self), gamepad=(), geolocation=(self), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(self), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(self), publickey-credentials-get=(self), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(self), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
+    "REFERRER_POLICY": "strict-origin",
+    "KEEP_UPSTREAM_HEADERS": "Content-Security-Policy Content-Security-Policy-Report-Only Permissions-Policy X-Frame-Options",
+    "USE_CORS": "no",
+    "CORS_ALLOW_ORIGIN": "self",
+    "USE_BAD_BEHAVIOR": "yes",
+    "BAD_BEHAVIOR_STATUS_CODES": "400 403 405 429 444",
+    "BAD_BEHAVIOR_BAN_TIME": "1d",
+    "BAD_BEHAVIOR_THRESHOLD": "10",
+    "BAD_BEHAVIOR_COUNT_TIME": "1m",
+    "USE_LIMIT_CONN": "yes",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "LIMIT_CONN_MAX_HTTP3": "100",
+    "USE_LIMIT_REQ": "yes",
+    "LIMIT_REQ_URL": "/",
     "LIMIT_REQ_RATE": "20r/s",
     "LIMIT_REQ_URL_1": "^/api/(assets|timeline/bucket)$",
     "LIMIT_REQ_RATE_1": "300r/s",
     "LIMIT_REQ_URL_2": "^/api/(auth|shared-links)/login$",
     "LIMIT_REQ_RATE_2": "60r/h",
-    "LIMIT_CONN_MAX_HTTP1": "50",
-    "LIMIT_CONN_MAX_HTTP2": "400",
-    "BAD_BEHAVIOR_STATUS_CODES": "400 403 405 429 444",
     "BLACKLIST_URI": "^(?!/api/(auth|shared-links)/login$)(?i)/api/(auth|shared-links)/login/?$",
-    "COOKIE_FLAGS_1": "immich_is_authenticated SameSite=Lax",
-    "REFERRER_POLICY": "strict-origin",
-    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(self), gamepad=(), geolocation=(self), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(self), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(self), publickey-credentials-get=(self), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(self), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
+    "USE_MODSECURITY": "yes",
+    "MODSECURITY_CRS_VERSION": "4"
   },
   "configs": [
     "server-http/immich_uploads.conf",
@@ -53,12 +81,19 @@
   "steps": [
     {
       "title": "Web service - Front service",
-      "subtitle": "Set your Immich host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "subtitle": "Set your Immich host name, and turn Let's Encrypt off for a LAN name with no public DNS. For a first try, set Security mode to detect.",
       "settings": [
         "SERVER_NAME",
+        "SECURITY_MODE",
         "AUTO_LETS_ENCRYPT",
         "USE_LETS_ENCRYPT_STAGING",
         "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_SERVER",
+        "LETS_ENCRYPT_ZEROSSL_API_KEY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY",
+        "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT",
+        "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME",
         "LETS_ENCRYPT_CHALLENGE",
         "LETS_ENCRYPT_DNS_PROVIDER",
         "LETS_ENCRYPT_DNS_PROPAGATION",
@@ -72,17 +107,20 @@
       ]
     },
     {
-      "title": "Web service - Upstream service",
+      "title": "Web service - Upstream server",
       "subtitle": "Set the Immich server address. The Immich guide asks for WebSocket and 600 second timeouts.",
       "settings": [
         "USE_REVERSE_PROXY",
         "REVERSE_PROXY_HOST",
         "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_CUSTOM_HOST",
+        "REVERSE_PROXY_SSL_SNI",
+        "REVERSE_PROXY_SSL_SNI_NAME",
         "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_KEEPALIVE",
         "REVERSE_PROXY_READ_TIMEOUT",
         "REVERSE_PROXY_SEND_TIMEOUT",
-        "REVERSE_PROXY_INTERCEPT_ERRORS",
-        "ALLOWED_METHODS"
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
       ]
     },
     {
@@ -95,35 +133,68 @@
         "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
         "REVERSE_PROXY_REQUEST_BUFFERING_1",
         "REVERSE_PROXY_READ_TIMEOUT_1",
-        "REVERSE_PROXY_SEND_TIMEOUT_1",
-        "CLIENT_BODY_TIMEOUT",
-        "HTTP3"
+        "REVERSE_PROXY_SEND_TIMEOUT_1"
       ],
       "configs": ["server-http/immich_uploads.conf"]
     },
     {
-      "title": "Security - Limits and bans",
+      "title": "HTTP - General",
+      "subtitle": "Immich edits and deletes with PUT, PATCH and DELETE. HTTP/3 is off because uploads stay slow over it, and an upload may stand still for 60 seconds.",
+      "settings": [
+        "MAX_CLIENT_SIZE",
+        "ALLOWED_METHODS",
+        "HTTP2",
+        "HTTP3",
+        "CLIENT_BODY_TIMEOUT"
+      ]
+    },
+    {
+      "title": "HTTP - Headers",
+      "subtitle": "The web client reads its sign-in marker cookie and uses full screen, passkeys, video playback and the map position. The referrer policy keeps folder names and searches out of the Referer header.",
+      "settings": [
+        "COOKIE_FLAGS",
+        "COOKIE_FLAGS_1",
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY",
+        "REFERRER_POLICY",
+        "KEEP_UPSTREAM_HEADERS",
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN"
+      ]
+    },
+    {
+      "title": "Security - Bad behavior",
+      "subtitle": "Signed-out tabs answer 401 and thumbnails not generated yet answer 404. These codes no longer count towards a ban.",
+      "settings": [
+        "USE_BAD_BEHAVIOR",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_BAN_TIME",
+        "BAD_BEHAVIOR_THRESHOLD",
+        "BAD_BEHAVIOR_COUNT_TIME"
+      ]
+    },
+    {
+      "title": "Security - Limiting",
       "subtitle": "Leave room for several devices behind one address, fast browsing and the CLI. Sign-in is limited to 60 attempts per hour and client, and other spellings of its address are refused.",
       "settings": [
+        "USE_LIMIT_CONN",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "USE_LIMIT_REQ",
+        "LIMIT_REQ_URL",
         "LIMIT_REQ_RATE",
         "LIMIT_REQ_URL_1",
         "LIMIT_REQ_RATE_1",
         "LIMIT_REQ_URL_2",
         "LIMIT_REQ_RATE_2",
-        "BLACKLIST_URI",
-        "LIMIT_CONN_MAX_HTTP1",
-        "LIMIT_CONN_MAX_HTTP2",
-        "BAD_BEHAVIOR_STATUS_CODES"
+        "BLACKLIST_URI"
       ]
     },
     {
-      "title": "Security - Cookies and browser features",
-      "subtitle": "Let the web client read its sign-in marker and use full screen, passkeys, video playback and the map position. Keep folder names and searches out of the Referer header.",
-      "settings": ["COOKIE_FLAGS_1", "REFERRER_POLICY", "PERMISSIONS_POLICY"]
-    },
-    {
-      "title": "Security - CRS exclusions",
-      "subtitle": "Without it, some captions, names, passwords, settings, downloads, backups and long lists are refused, and the mobile app can stop synchronising.",
+      "title": "Security - ModSecurity",
+      "subtitle": "Without the CRS exclusions, some captions, names, passwords, settings, downloads, backups and long lists are refused, and the mobile app can stop synchronising.",
+      "settings": ["USE_MODSECURITY", "MODSECURITY_CRS_VERSION"],
       "configs": ["modsec-crs/immich_false_positives.conf"]
     }
   ]
