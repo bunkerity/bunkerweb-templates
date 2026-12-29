@@ -1,0 +1,21 @@
+templates/semaphore/README.md
+  s_eded75cac9d206::t_88ca737f6d282a 115-116,120-130
+templates/semaphore/template.json
+  s_eded75cac9d206::t_c4b99310d1d35a 5-6,10-15,29-33,41-60,66-67,73,76,80-85,99-100,105-116,124-154,156-161,166,170,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1cd7a35759e9fb86270ac7150fc909249c8ed5c2",
+  "prompts": {},
+  "sessions": {
+    "s_eded75cac9d206": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cdcba4c-98b3-4741-8ee1-fa4dbf06b29a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
