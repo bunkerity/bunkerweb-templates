@@ -90,6 +90,8 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/atuin.svg" align="absmiddle" alt="" width="24" height="24" /> [Atuin sync server](templates/atuin/) | Shell history sync server template with API client tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/forgejo.svg" align="absmiddle" alt="" width="24" height="24" /> [Forgejo](templates/forgejo/) | Git forge template with HTTPS, LFS and package API tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/gitlab.svg" align="absmiddle" alt="" width="24" height="24" /> [GitLab](templates/gitlab/) | Git forge template with HTTPS, LFS, container registry, package and runner tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/komodo.svg" align="absmiddle" alt="" width="24" height="24" /> [Komodo](templates/komodo/) | Docker deployment manager template with terminals, remote agents and webhooks |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/n8n.svg" align="absmiddle" alt="" width="24" height="24" /> [n8n](templates/n8n/) | Workflow automation template with editor and webhook tuning |
 
 ### Monitoring and analytics
@@ -107,6 +109,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 | Template | Summary |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/ntfy.svg" align="absmiddle" alt="" width="24" height="24" /> [ntfy](templates/ntfy/) | Push notification template with publish and subscribe tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/stalwart.svg" align="absmiddle" alt="" width="24" height="24" /> [Stalwart](templates/stalwart/) | Mail server template with JMAP, calendar, contact and file sync and public page tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Synapse](templates/synapse/) | Matrix homeserver template with well-known delegation |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/matrix.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Tuwunel](templates/tuwunel/) | Matrix homeserver reverse proxy with WebSocket and delegation |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/zimbra.svg" align="absmiddle" alt="" width="24" height="24" /> [Zimbra](templates/zimbra/) | Mail and calendar template with web client, upload and CalDAV or CardDAV routes |
@@ -115,19 +118,26 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 
 | Template | Summary |
 | --- | --- |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/adguard-home.svg" align="absmiddle" alt="" width="24" height="24" /> [AdGuard Home](templates/adguard-home/) | DNS filter template with DNS-over-HTTPS, long filtering lists and lockout protection |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/netbird.svg" align="absmiddle" alt="" width="24" height="24" /> [NetBird](templates/netbird/) | Self-hosted template with gRPC and websocket routing |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/pi-hole.svg" align="absmiddle" alt="" width="24" height="24" /> [Pi-hole](templates/pi-hole/) | Reverse proxy template with admin UI and API tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/proxmox.svg" align="absmiddle" alt="" width="24" height="24" /> [Proxmox VE](templates/proxmox-ve/) | Hypervisor web interface template with console and API tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/semaphore.svg" align="absmiddle" alt="" width="24" height="24" /> [Semaphore UI](templates/semaphore/) | Ansible and Terraform interface template with live logs, remote runners and webhooks |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/xen-orchestra.svg" align="absmiddle" alt="" width="24" height="24" /> [Xen Orchestra](templates/xen-orchestra/) | Reverse proxy template with WebSocket and rate limiting defaults |
 
 ### Media, search and personal apps
 
 | Template | Summary |
 | --- | --- |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/home-assistant.svg" align="absmiddle" alt="" width="24" height="24" /> [Home Assistant](templates/home-assistant/) | Home automation template with WebSocket, camera and automation-aware WAF tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/immich.svg" align="absmiddle" alt="" width="24" height="24" /> [Immich](templates/immich/) | Photo and video library template with upload-aware WAF tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/jellyfin.svg" align="absmiddle" alt="" width="24" height="24" /> [Jellyfin](templates/jellyfin/) | Media streaming template with reverse proxy tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/opengym.svg" align="absmiddle" alt="" width="24" height="24" /> [openGym](templates/opengym/) | Passkey PWA template with JSON sync and WebAuthn tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/open-webui-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/open-webui.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Open WebUI](templates/open-webui/) | AI chat template with WebSocket and prompt-aware WAF tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/qbittorrent.svg" align="absmiddle" alt="" width="24" height="24" /> [qBittorrent](templates/qbittorrent/) | BitTorrent client template with polling, torrent name and link-aware tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/searxng.svg" align="absmiddle" alt="" width="24" height="24" /> [SearXNG](templates/searxng/) | Metasearch template with query-aware WAF tuning |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/seerr.svg" align="absmiddle" alt="" width="24" height="24" /> [Seerr](templates/seerr/) | Film and series request template with title, issue and notification WAF tuning |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/servarr-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/servarr.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Servarr](templates/servarr/) | Sonarr, Radarr, Lidarr and Prowlarr template with title, API and sign-in tuning |
 
 ## Install
 
