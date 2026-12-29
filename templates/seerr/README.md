@@ -83,6 +83,17 @@ per account.
 3. If Seerr has another address, replace `http://seerr:5055` in `REVERSE_PROXY_HOST`, in step 2.
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then open the hostname.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use Seerr as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream and browser headers
@@ -115,7 +126,9 @@ second and the whole one before: `30r/s` allows a burst of 30 requests, then abo
   apart. Seerr accepts any number of passwords, so this limit is the only one. Raise it if many people
   share one address.
 - `LIMIT_REQ_RATE_2` is `20r/h` on `/api/v1/auth/reset-password`: each request can send an email.
-- `BLACKLIST_URI` refuses the other ways to write these three addresses, such as `/API/v1/auth/local`.
+- `LIMIT_REQ_RATE_3` is `60r/h` on `/api/v1/user/<id>/settings/linked-accounts/jellyfin`. A signed-in
+  user links a Jellyfin account there, and Seerr tries the password on Jellyfin without any limit.
+- `BLACKLIST_URI` refuses the other ways to write these four addresses, such as `/API/v1/auth/local`.
   Seerr accepts them, and each one would get its own count.
 - `BAD_BEHAVIOR_STATUS_CODES` leaves out three codes that Seerr sends in normal use: `401` for a tab
   whose session has ended, `404` for a title without ratings, and `400` for a search of the logs with a
