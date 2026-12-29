@@ -112,10 +112,21 @@ Semaphore never blocks an account or an address.
 2. Create a service in **Easy** mode and pick **Semaphore UI** in the **Templates** dropdown.
    Replace `www.example.com` with your hostname. If the name is private, turn Let's Encrypt off,
    turn on `USE_CUSTOM_SSL` in the same step and enter your certificate and key.
-3. If Semaphore has another address, replace `http://semaphore:3000` in both `REVERSE_PROXY_HOST`
-   and `REVERSE_PROXY_HOST_1`, in step 2.
+3. If Semaphore has another address, replace `http://semaphore:3000` in `REVERSE_PROXY_HOST` in step 2
+   and in `REVERSE_PROXY_HOST_1` in step 3.
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then sign in through the
    hostname.
+
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use Semaphore as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
 
 ## Settings
 
