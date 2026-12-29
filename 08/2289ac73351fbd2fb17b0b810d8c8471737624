@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_bb2d635886984a::t_7d12d54eb14f29 8
+templates/authentik/README.md
+  s_bb2d635886984a::t_6bc07351b3c19c 224-227
+  s_d65d5b1b3b84ca::t_09aa487f2004d6 170
+  s_bb2d635886984a::t_e994a2c5de94d9 223
+  s_bb2d635886984a::t_7d12d54eb14f29 196-198
+  s_d65d5b1b3b84ca::t_00e87648654a81 228
+templates/authentik/configs/modsec-crs/authentik_false_positives.conf
+  s_bb2d635886984a::t_2cd509296a92f7 187-194,208-209,234-241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "082289ac73351fbd2fb17b0b810d8c8471737624",
+  "prompts": {},
+  "sessions": {
+    "s_bb2d635886984a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f84a1af5-ffb5-49c5-a7ad-a1a56409e434",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_d65d5b1b3b84ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aac4b35c-c504-4cc4-8b1a-f11043b832da",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
