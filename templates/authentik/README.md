@@ -180,6 +180,7 @@ Administration and API (some addresses, such as `core/brands/current/`, are publ
 | `core/`, `endpoints/`, `providers/`, `sources/`, `stages/` | The fields for passwords and secrets. |
 | Every JSON write | Six rules that refuse private addresses, paths and free text, on all fields; `932160` on login shells and remote access commands; `942100` (SQL) on free text such as names, descriptions, messages, attributes, `context` and `fixed_data`, unless another field matches it; `932120`, `932160`, `932260` and `942100` on the reports of the authentik agent. They apply again if a value holds a shell substitution, `/etc/passwd`, `/etc/shadow`, `/proc/`, the address of a cloud metadata service, or a host written as anything but four decimal numbers. |
 | `providers/oauth2/`, `core/transactional/applications/` | `931120` on return address patterns that end with `?`. |
+| Every JSON write (`POST`, `PUT`, `PATCH`), except `flows/executor/` | `932250` on `meta_description`, `app.meta_description`, `description` and `attributes.description`, so that `SSH access` or `DF report readers` pass. It stays on if one of them holds a character that chains commands; a line break does not count. |
 | Every address | `942220` (large numbers); SQL rules, `931100` and `932160` on `search`. |
 | File uploads and imports | `920120`, for the whole request: it refuses a file name with an apostrophe, an equals sign or a semicolon. |
 | `core/users/<id>/`, `policies/bindings/<id>/` | Two read-only fields that authentik ignores. |
@@ -192,16 +193,19 @@ and in rare cases the random key of an authentik agent: create another one. File
 form are refused as well: the browser sends the file as a `data:` address inside the JSON, which the
 WAF inspects and limits to 128 KiB. An application that registers itself is refused if its return
 addresses mix IP addresses and names, or if more than three of them are on IP addresses. The path of
-a shell passes only in the `loginShell` attribute, in remote access commands and in agent reports. A
-description or attribute that starts with a short command word and a space, such as
-`SSH access to the servers`, is refused (`932250`): write `Grants SSH access` instead. One that starts
-with a word such as `ansible` is refused if another value holds a character such as `;` or `$`.
+a shell passes only in the `loginShell` attribute, in remote access commands and in agent reports.
+
+A text that starts with a short command word, such as `SSH` or `DF`, is refused (`932250`) in an
+attribute other than `description`, and in a description that holds a character such as `;`, `|`,
+`$` or a lone `&`: start it with another word, as in `Grants SSH access; ask IT`. A description or
+attribute that starts with a word such as `ansible` is refused (`932260`) if any value holds such a
+character or a line break, its own second line included.
 
 To turn one exception off, open the last step of the service in easy mode and delete that rule block
-in the editor. Six rules only hold another one back, so never delete one of them alone: that would let
-more through. They are `9851120` (for `9851121`), `9851131` (for `9851132`, `9851143` and `9851144`),
-`9851139` (for `9851140`), `9851142` (for `9851143`), `9851150` (for `9851151`) and `9851152` (for
-`9851153`).
+in the editor. Seven rules only hold another one back, so never delete one of them alone: that would
+let more through. They are `9851120` (for `9851121`), `9851131` (for `9851132`, `9851143` and
+`9851144`), `9851139` (for `9851140`), `9851142` (for `9851143`), `9851150` (for `9851151`),
+`9851152` (for `9851153`) and `9851155` (for `9851156`).
 
 ## Validation
 
@@ -225,6 +229,13 @@ again through the web UI in front of authentik 2026.11.1: names such as `SSH use
 applications and providers, searches for groups, users and applications, and the sign-in of a user
 named `ssh admin` worked, as did the initial setup and sign-out. Chained commands in names and
 searches, and the WAF probes, stayed refused.
+
+The same day `932250` was lifted for descriptions, and the template was imported again. API calls
+saved descriptions such as `SSH access to the production servers`, on one line or two, on
+applications, groups, tokens, a user and a scope mapping. In the browser, an application was created
+with the wizard and then edited, and a group was created with a `description` attribute, all typed
+in the admin forms. Commands chained with `;`, `|`, `$(`, backticks or `&&` in a description, in a
+second or repeated field or in the address of the request, and the WAF probes, stayed refused.
 
 On 2026-11-03, the packaged template was imported through a local test plugin into BunkerWeb
 `:tests` (1.6.18-rc2, libmodsecurity 3.0.17, CRS 4.30.0). Applied defaults matched the JSON and
