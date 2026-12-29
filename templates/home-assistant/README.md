@@ -53,6 +53,7 @@ keeps the OWASP CRS in blocking mode.
 - A hostname of its own, such as `home.example.com`. Home Assistant does not support a sub-path.
 - For a public hostname, port 80 open to the Internet, so Let's Encrypt can issue the certificate. For
   a private one, a certificate and its key that your devices trust.
+- For a public hostname, IP banning in Home Assistant or two-factor sign-in: see [Sign-in](#sign-in).
 
 ## Configure Home Assistant for the proxy
 
@@ -112,6 +113,17 @@ it on the **Bans** page of the BunkerWeb web UI, or with
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then sign in through the
    hostname.
 5. In the mobile apps, use the hostname (`https://home.example.com`) as the external URL.
+
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use Home Assistant as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
 
 ## Settings
 
@@ -191,12 +203,16 @@ Home Assistant answers `200` to a wrong password, so BunkerWeb's bans never see 
 password guessing:
 
 - `LIMIT_REQ_RATE_2` is `60r/h`: 60 sign-in pages per hour and address.
-- `LIMIT_REQ_RATE_3` is `10r/h`: 10 tries on each of these pages, two-factor codes included.
+- `LIMIT_REQ_RATE_3` is `10r/h`: 10 tries per hour on each of these pages, two-factor codes included.
 
-Together, 600 tries per hour and address, against 7,200 on one page with BunkerWeb's defaults. Other
-spellings of the two addresses, with encoded letters or a double slash, count in the same limits or do not
-reach the sign-in. After ten tries, load the page again. Someone who insists is banned (ten `429` within a
-minute).
+These limits slow a guesser, but do not stop one. Home Assistant keeps a sign-in page open until a right
+password or a restart. Someone who opens 60 pages each hour and keeps them all gains 600 more tries per
+hour, every hour. Other spellings of the two addresses, with encoded letters or a double slash, count in
+the same limits or do not reach the sign-in. After ten tries, load the page again. Someone who insists is
+banned (ten `429` within a minute).
+
+> [!IMPORTANT]
+> With a public hostname, turn on IP banning (below) or two-factor sign-in for every account.
 
 Home Assistant can also ban addresses: turn on **Enable IP banning** and turn off
 **Unlimited login attempts** in the **HTTP server** card. That ban never expires, applies to

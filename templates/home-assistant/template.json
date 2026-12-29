@@ -3,9 +3,16 @@
   "name": "Home Assistant template with WebSocket, camera and automation-aware WAF tuning",
   "settings": {
     "SERVER_NAME": "www.example.com",
+    "SECURITY_MODE": "block",
     "AUTO_LETS_ENCRYPT": "yes",
     "USE_LETS_ENCRYPT_STAGING": "no",
     "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_SERVER": "letsencrypt",
+    "LETS_ENCRYPT_ZEROSSL_API_KEY": "",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY": "3",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY": "2s",
+    "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT": "5s",
+    "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME": "20s",
     "LETS_ENCRYPT_CHALLENGE": "http",
     "LETS_ENCRYPT_DNS_PROVIDER": "",
     "LETS_ENCRYPT_DNS_PROPAGATION": "default",
@@ -17,19 +24,43 @@
     "CUSTOM_SSL_CERT_DATA": "",
     "CUSTOM_SSL_KEY_DATA": "",
     "USE_REVERSE_PROXY": "yes",
-    "REVERSE_PROXY_URL": "/",
     "REVERSE_PROXY_HOST": "http://homeassistant:8123",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_CUSTOM_HOST": "",
+    "REVERSE_PROXY_SSL_SNI": "no",
+    "REVERSE_PROXY_SSL_SNI_NAME": "",
     "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_KEEPALIVE": "no",
     "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
-    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS",
     "REVERSE_PROXY_HOST_1": "http://homeassistant:8123$request_uri",
     "REVERSE_PROXY_URL_1": "^/home-assistant-upload$",
     "REVERSE_PROXY_MODSECURITY_1": "no",
     "REVERSE_PROXY_MAX_CLIENT_SIZE_1": "0",
     "REVERSE_PROXY_REQUEST_BUFFERING_1": "no",
     "REVERSE_PROXY_READ_TIMEOUT_1": "3600s",
-    "CLIENT_BODY_TIMEOUT": "60s",
+    "MAX_CLIENT_SIZE": "10m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS",
+    "HTTP2": "yes",
     "HTTP3": "no",
+    "CLIENT_BODY_TIMEOUT": "60s",
+    "COOKIE_FLAGS": "* HttpOnly SameSite=Lax",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; form-action 'self'; frame-ancestors 'self';",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(self), bluetooth=(), camera=(self), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=*, gamepad=(), geolocation=(self), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(self), microphone=(self), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(self), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(self), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
+    "REFERRER_POLICY": "no-referrer",
+    "KEEP_UPSTREAM_HEADERS": "Content-Security-Policy Content-Security-Policy-Report-Only Permissions-Policy X-Frame-Options",
+    "USE_CORS": "no",
+    "CORS_ALLOW_ORIGIN": "self",
+    "USE_BAD_BEHAVIOR": "yes",
+    "BAD_BEHAVIOR_STATUS_CODES": "401 403 404 405 429 444",
+    "BAD_BEHAVIOR_BAN_TIME": "1d",
+    "BAD_BEHAVIOR_THRESHOLD": "10",
+    "BAD_BEHAVIOR_COUNT_TIME": "1m",
+    "USE_LIMIT_CONN": "yes",
+    "LIMIT_CONN_MAX_HTTP1": "50",
+    "LIMIT_CONN_MAX_HTTP2": "400",
+    "LIMIT_CONN_MAX_HTTP3": "100",
+    "USE_LIMIT_REQ": "yes",
+    "LIMIT_REQ_URL": "/",
     "LIMIT_REQ_RATE": "20r/s",
     "LIMIT_REQ_URL_1": "^/api/(hls|webhook)/",
     "LIMIT_REQ_RATE_1": "100r/s",
@@ -37,11 +68,8 @@
     "LIMIT_REQ_RATE_2": "60r/h",
     "LIMIT_REQ_URL_3": "^/auth/login_flow/",
     "LIMIT_REQ_RATE_3": "10r/h",
-    "LIMIT_CONN_MAX_HTTP1": "50",
-    "LIMIT_CONN_MAX_HTTP2": "400",
-    "BAD_BEHAVIOR_STATUS_CODES": "401 403 404 405 429 444",
-    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(self), bluetooth=(), camera=(self), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=*, gamepad=(), geolocation=(self), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(self), microphone=(self), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(self), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(self), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
-    "REFERRER_POLICY": "no-referrer"
+    "USE_MODSECURITY": "yes",
+    "MODSECURITY_CRS_VERSION": "4"
   },
   "configs": [
     "server-http/home-assistant_uploads.conf",
@@ -50,12 +78,19 @@
   "steps": [
     {
       "title": "Web service - Front service",
-      "subtitle": "Set your Home Assistant host name. For a LAN name with no public DNS, turn Let's Encrypt off.",
+      "subtitle": "Set your Home Assistant host name, and turn Let's Encrypt off for a LAN name with no public DNS. For a first try, set Security mode to detect.",
       "settings": [
         "SERVER_NAME",
+        "SECURITY_MODE",
         "AUTO_LETS_ENCRYPT",
         "USE_LETS_ENCRYPT_STAGING",
         "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_SERVER",
+        "LETS_ENCRYPT_ZEROSSL_API_KEY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY",
+        "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT",
+        "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME",
         "LETS_ENCRYPT_CHALLENGE",
         "LETS_ENCRYPT_DNS_PROVIDER",
         "LETS_ENCRYPT_DNS_PROPAGATION",
@@ -69,15 +104,18 @@
       ]
     },
     {
-      "title": "Web service - Upstream service",
+      "title": "Web service - Upstream server",
       "subtitle": "Set the Home Assistant address. Trust BunkerWeb in the network settings of Home Assistant first: until then every request gets a 400.",
       "settings": [
         "USE_REVERSE_PROXY",
         "REVERSE_PROXY_HOST",
         "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_CUSTOM_HOST",
+        "REVERSE_PROXY_SSL_SNI",
+        "REVERSE_PROXY_SSL_SNI_NAME",
         "REVERSE_PROXY_WS",
-        "REVERSE_PROXY_INTERCEPT_ERRORS",
-        "ALLOWED_METHODS"
+        "REVERSE_PROXY_KEEPALIVE",
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
       ]
     },
     {
@@ -89,36 +127,68 @@
         "REVERSE_PROXY_MODSECURITY_1",
         "REVERSE_PROXY_MAX_CLIENT_SIZE_1",
         "REVERSE_PROXY_REQUEST_BUFFERING_1",
-        "REVERSE_PROXY_READ_TIMEOUT_1",
-        "CLIENT_BODY_TIMEOUT",
-        "HTTP3"
+        "REVERSE_PROXY_READ_TIMEOUT_1"
       ],
       "configs": ["server-http/home-assistant_uploads.conf"]
     },
     {
-      "title": "Security - Limits and bans",
-      "subtitle": "Leave room for several devices behind one address, live cameras and the mobile app. Each address gets 60 sign-in pages per hour, with 10 tries each.",
+      "title": "HTTP - General",
+      "subtitle": "Home Assistant needs PUT, PATCH, DELETE and OPTIONS. HTTP/3 is off because uploads stay slow over it, and an upload may stand still for 60 seconds.",
       "settings": [
+        "MAX_CLIENT_SIZE",
+        "ALLOWED_METHODS",
+        "HTTP2",
+        "HTTP3",
+        "CLIENT_BODY_TIMEOUT"
+      ]
+    },
+    {
+      "title": "HTTP - Headers",
+      "subtitle": "Home Assistant may use the microphone, the camera, the position, full screen and media playback. The referrer policy is the one it sends.",
+      "settings": [
+        "COOKIE_FLAGS",
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY",
+        "REFERRER_POLICY",
+        "KEEP_UPSTREAM_HEADERS",
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN"
+      ]
+    },
+    {
+      "title": "Security - Bad behavior",
+      "subtitle": "Home Assistant sends 400 to every tab that opens again after its session has ended. This code no longer counts towards a ban.",
+      "settings": [
+        "USE_BAD_BEHAVIOR",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_BAN_TIME",
+        "BAD_BEHAVIOR_THRESHOLD",
+        "BAD_BEHAVIOR_COUNT_TIME"
+      ]
+    },
+    {
+      "title": "Security - Limiting",
+      "subtitle": "Each address gets 60 sign-in pages per hour with 10 tries each, which slows a guesser but does not stop one. With a public host name, turn on IP banning in Home Assistant or two-factor sign-in.",
+      "settings": [
+        "USE_LIMIT_CONN",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "USE_LIMIT_REQ",
+        "LIMIT_REQ_URL",
         "LIMIT_REQ_RATE",
         "LIMIT_REQ_URL_1",
         "LIMIT_REQ_RATE_1",
         "LIMIT_REQ_URL_2",
         "LIMIT_REQ_RATE_2",
         "LIMIT_REQ_URL_3",
-        "LIMIT_REQ_RATE_3",
-        "LIMIT_CONN_MAX_HTTP1",
-        "LIMIT_CONN_MAX_HTTP2",
-        "BAD_BEHAVIOR_STATUS_CODES"
+        "LIMIT_REQ_RATE_3"
       ]
     },
     {
-      "title": "Security - Browser features",
-      "subtitle": "Allow the microphone, the camera, the position, full screen and media playback for Home Assistant, and keep its referrer policy.",
-      "settings": ["PERMISSIONS_POLICY", "REFERRER_POLICY"]
-    },
-    {
-      "title": "Security - CRS exclusions",
-      "subtitle": "Without it, you cannot sign in, and many automations, templates and integration forms are refused.",
+      "title": "Security - ModSecurity",
+      "subtitle": "Without the CRS exclusions, you cannot sign in, and many automations, templates and integration forms are refused.",
+      "settings": ["USE_MODSECURITY", "MODSECURITY_CRS_VERSION"],
       "configs": ["modsec-crs/home-assistant_false_positives.conf"]
     }
   ]
