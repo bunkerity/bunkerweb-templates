@@ -1,0 +1,35 @@
+templates/qbittorrent/README.md
+  s_9cac8717f2f2b9::t_6123d71da9cd97 326-332
+  s_9cac8717f2f2b9::t_d8681cfe4db6ec 267
+  s_9cac8717f2f2b9::t_38de0195bdb421 425-434
+  s_d65d5b1b3b84ca::t_09aa487f2004d6 302-304
+  s_9cac8717f2f2b9::t_dd0c531144f1dc 285-288
+templates/qbittorrent/configs/modsec-crs/qbittorrent_false_positives.conf
+  s_9cac8717f2f2b9::t_6dfc673b394f64 142
+  s_9cac8717f2f2b9::t_37b94aa2c537a1 136-139
+  s_9cac8717f2f2b9::t_69529a7d033de5 140-141,143-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "94ea8687a66756d45e44a02ef41b4603a862a06d",
+  "prompts": {},
+  "sessions": {
+    "s_9cac8717f2f2b9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "485d9445-31b7-4c8a-8633-eecf3617f484",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_d65d5b1b3b84ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aac4b35c-c504-4cc4-8b1a-f11043b832da",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
