@@ -154,6 +154,17 @@ applications never block an address, however many wrong passwords it sends.
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then sign in through the hostname.
 5. Create one more service, from step 2, for each other application.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use the application as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream, methods and errors
@@ -207,8 +218,8 @@ address within 40 seconds.
 - `LIMIT_REQ_RATE_1` is `60r/h` on the sign-in page. The applications answer a wrong password with a
   redirect, not with an error, and never block an address: BunkerWeb's defaults let 3,456 passwords
   through per hour. A sign-in counts for two, the page and the form.
-- `BLACKLIST_URI` refuses the other ways to write the address of the sign-in page, such as `/Login`. The
-  applications accept them, and each one would get its own count.
+- `BLACKLIST_URI` refuses the other ways to write the address of the sign-in page, such as `/Login` or
+  `/login/`, and every address under it. The applications accept them, and each one would get its own count.
 - `BAD_BEHAVIOR_STATUS_CODES` is `403 405 429 444`. A changed API key makes every open tab answer
   `401`: up to 49 in a minute with six tabs of Radarr. A test that fails answers `400`, and Prowlarr
   causes one for each indexer it sends to an application that refuses it at first. These codes no
@@ -217,9 +228,9 @@ address within 40 seconds.
 ## WAF exceptions
 
 `configs/modsec-crs/servarr_false_positives.conf` holds every exception. Each one names the
-addresses, the method and the fields or rules it covers. The CRS still checks the rest. Except for
-the live updates, the sign-in and the names of commands, all of them concern addresses that need a
-session or the API key.
+addresses, the method and the fields or rules it covers. Only the three about the names of commands
+apply to every address. The CRS still checks the rest. Except for those three, the live updates and the
+sign-in, all of them concern addresses that need a session or the API key.
 
 > [!IMPORTANT]
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
