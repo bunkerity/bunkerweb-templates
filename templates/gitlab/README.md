@@ -124,6 +124,17 @@ web UI, or with `docker exec <bunkerweb container> bwcli unban <your address>`.
    only the first one changed, the interface works but `git push` fails.
 4. Walk the other steps, save, wait until BunkerWeb has applied them, then sign in through the hostname.
 
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use GitLab as usual, then read the
+**Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back to `block`.
+In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity refusal. NGINX
+still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL protocol
+or CRS plugin: add those on the service or globally, and check that the clients of the app still work.
+
 ## Settings
 
 ### Upstream and errors
@@ -143,18 +154,25 @@ web UI, or with `docker exec <bunkerweb container> bwcli unban <your address>`.
 ModSecurity loads the whole body of a request into memory before it checks it. Uploads have their own reverse
 proxy entries instead, where it is off. `configs/server-http/gitlab_uploads.conf` sends these requests there:
 
-| Entry                        | Requests                                                                                                                    | Largest body |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `REVERSE_PROXY_URL_1`, files | `git push`, `clone` and `fetch`, LFS, container images, packages, job artifacts, secure files, attachments, project imports | `50000m`     |
-| `REVERSE_PROXY_URL_2`, text  | Job logs, Terraform states, files written in a repository by the web editor or the API                                      | `50m`        |
+| Entry                        | Requests                                                                                                                 | Largest body |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `REVERSE_PROXY_URL_1`, files | `git push`, `clone` and `fetch`, LFS, container images, packages, job artifacts, attachments, project imports            | `50000m`     |
+| `REVERSE_PROXY_URL_2`, text  | Job logs, Terraform states, files written in a repository by the web editor or the API, wiki attachments through the API | `50m`        |
 
 - The two addresses are internal names. Clients never use them.
+- The first entry only takes requests that GitLab or its registry authorizes before storing them. Everything
+  else stays behind the WAF, such as secure files and the small requests of the package clients.
+- Image layers reach it on any name of the service except the first one. Keep both names in one service,
+  with GitLab's first: on GitLab's own name, `/v2/` stays behind the WAF.
+- `/v2` uploads skip the WAF on every name but the first of `SERVER_NAME`, so keep `MULTISITE=yes` and do not
+  put a wildcard first.
 - `REVERSE_PROXY_MODSECURITY_1` and `_2` are `no`.
 - `REVERSE_PROXY_REQUEST_BUFFERING_1` is `no`: BunkerWeb passes the file on while it arrives.
 - `REVERSE_PROXY_MAX_CLIENT_SIZE_1` leaves the choice to GitLab, which has its own limits in **Admin > Settings**: 100 MB
   for the artifacts of a job, by default.
-- `REVERSE_PROXY_MAX_CLIENT_SIZE_2` is lower, because GitLab stores these bodies before it checks the account. Raise it if
-  the API sends commits of more than 50 MB, or use Git. The rest of the site keeps BunkerWeb's default of `10m`.
+- `REVERSE_PROXY_MAX_CLIENT_SIZE_2` is lower, because GitLab can store these bodies before it checks the account. Raise it
+  if the API sends commits or wiki attachments of more than 50 MB, or use Git. The rest of the site keeps
+  BunkerWeb's default of `10m`.
 - `CLIENT_BODY_TIMEOUT` is `60s`, NGINX's own default: how long an upload may stand still.
 - `MODSECURITY_REQ_BODY_NO_FILES_LIMIT` is `2m`, for the requests that do go through ModSecurity. A
   description or a comment can have a million characters, and with the default of 128 KB a long one
@@ -163,10 +181,10 @@ proxy entries instead, where it is off. `configs/server-http/gitlab_uploads.conf
 
 > [!WARNING]
 > The WAF reads nothing of these uploads: not the body, nor the address, the headers and the cookies of that
-> request. BunkerWeb still applies the bans, the rate and connection limits and the allowed methods, and GitLab
-> still asks for an account or a token.
+> request. BunkerWeb still applies the bans, the rate and connection limits and the allowed methods. Files need
+> an account or a token before they are stored; what goes to the second entry can be stored before that check.
 
-A visitor without an account cannot fill the disk of GitLab with files: with `request_buffering_off_path_regex` set as in
+GitLab refuses a file sent without an account before it stores it: with `request_buffering_off_path_regex` set as in
 [Configure GitLab](#configure-gitlab-for-the-proxy), 400 MB sent without an account as a push, a clone, an LFS file, an image layer, a package, an artifact, an attachment or an
 import were refused, and none of it was stored. Through the second entry, each such request can hold up to 50 MB until
 GitLab answers.
@@ -280,6 +298,7 @@ file does not list them one by one: it looks at the fields that are **not** text
 | `9893360`              | Attachments whose file name has an apostrophe, such as `Capture d'écran.png` (`920120`)                                                                                              |
 | `9893370`              | Pages and job logs that show code or an error message: the connection was cut (`95xxxx`)                                                                                             |
 | `9893380`              | The Web IDE saves its settings as `text/plain` (`920420`)                                                                                                                            |
+| `9893390`              | `npm audit` against the package registry, which sends its body compressed (`920450`, `9800200`)                                                                                      |
 | `9893400` to `9893430` | Names such as `ansible`, `docker-compose` or `python3-tools` for a project, a group, a user or an image, in addresses, forms and searches: they look like commands (`932260`)        |
 
 **Cost.** Besides uploads (see [Uploads](#uploads)), the CRS no longer checks:
@@ -287,8 +306,9 @@ file does not list them one by one: it looks at the fields that are **not** text
 - **Text and code in requests that write.** GitLab stores them as text and cleans the HTML when it displays them.
   The names of the fields, the headers and the cookies are still checked. In the query string of these requests, a text
   field such as `path` or `title` is not checked when the string only holds letters, digits and simple punctuation.
-- **The plain fields of these requests**, which a rule of the template checks in place of the CRS. It refuses the signs
-  of SQL, shell and HTML, and lets through a file name such as `.git/config` or `wp-config.php`.
+- **The plain fields of these requests**, which a rule of the template checks in place of the CRS. With a sign of SQL,
+  shell or HTML, or a system folder, in one of them, the CRS reads the whole request. A file name such as `.git/config`
+  or `wp-config.php` is no such sign.
 - **The text of GraphQL queries.** GitLab only accepts its own schema.
 - **The path of the addresses that end in a file, a branch or a tag**, for file names, shell commands and PHP. Steps
   towards a parent folder are still refused.
@@ -302,6 +322,9 @@ file does not list them one by one: it looks at the fields that are **not** text
   back to the previous page.
 - **The names of attached files**, for quotes, `;` and `=` (`9893360`): the rule is off for every request that sends a
   file, on every address.
+- **The body of `npm audit`** (`9893390`): npm sends it compressed and ModSecurity does not unpack it, so nothing
+  reads the body of these two requests. The other request headers that `920450` restricts, such as `Proxy` or
+  `X-HTTP-Method-Override`, are not refused on them either.
 - **Error messages in the answers**, except on the sign-in, password reset and OAuth pages. In production GitLab shows its
   own error page, without details.
 
@@ -416,9 +439,10 @@ curl -s -o /dev/null -w '%{http_code}\n' 'https://gitlab.example.com/help?x=<scr
 - **Still refused.** In the filters of the lists (projects, branches, members, labels), a search
   that contains `<script>`, `document.cookie` or `../` gets a `403`. Searches for code, issues,
   merge requests and commits accept them, except `../` in the middle of a list address. A wiki page
-  whose title contains `<script>` cannot be opened, nor a project or a group with the exact name of
-  a protected file, such as `app.config`, `compose.yml` or `Dockerfile`. In a project named `openvpn`,
-  `anaconda3` or `miniconda3`, the pages below the first one are refused too, issues for example.
+  whose title contains `<script>` cannot be opened, nor a project or a group whose name contains the
+  name of a protected file, such as `compose.yml` or `dockerfiles`. When the name of a project or a
+  group ends in `.config`, `openvpn`, `anaconda3` or `miniconda3`, as `app.config` does, its first page
+  opens, but the pages below it are refused, issues for example.
 - **Text next to an unusual plain field.** When a plain field holds a quote, a bracket or a word of SQL, the CRS reads the
   whole request again, and a text that quotes code can then be refused. Example: a webhook whose address contains brackets,
   such as `https://ci.example.com/hook?x[]=1`, next to a description or a custom template that quotes SQL. Above 128 KB,
