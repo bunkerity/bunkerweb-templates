@@ -264,6 +264,7 @@ apply to every address. The CRS still checks the rest.
 | `9890120`            | 1 torrent, file or category name in 30, such as `Perl Jam Session`, `PHP & MySQL` or `The Linux Command Line - bash, sed & awk`, and searches for them                                                                    |
 | `9890130`            | Trackers, web seeds, RSS feeds, search plugins and links to a numeric address, such as `http://192.168.1.20:9117/dl/...` (`931100`), or to the server itself, such as `http://127.0.0.1:9117/dl/...` (`934110`, `934190`) |
 | `9890140`            | Download folders under `/tmp` (`930120`), and the suggestions while you type a folder such as `/downloads/[2023]` (`932130`, `942100`)                                                                                    |
+| `9890141`, `9890142` | The free space of folders such as `Books/Linux & Bash`, and their suggestions for a program that encodes the name (`932235`, `932260`, `932370`)                                                                          |
 | `9890150`            | The windows that open with such a name, link or folder in their address: they stayed empty                                                                                                                                |
 | `9890160`            | `.torrent` files sent by VueTorrent, `qbittorrent-api` and others, with an apostrophe in their name (`920120`)                                                                                                            |
 | `9890170`            | Speed limits, share limits and sizes of exactly 2 or 4 GiB, or the largest value a field takes (`942220`)                                                                                                                 |
@@ -281,6 +282,10 @@ apply to every address. The CRS still checks the rest.
   JavaScript (`941370`), numeric addresses (`931100`) and system files (`930120`). HTML in a name and
   paths that climb with `../` are still refused. If your external program passes `%N` (the name of the
   torrent) to a shell, quote it: the author of a torrent chooses its name, with or without a WAF.
+- **Some commands in the two folder lookups** (suggestions and free space). Unless the folder holds
+  one of `;` `|` `$` `` ` `` `<` `>` `{` `\` `&&` `//` or a line break, `932235`, `932260` and
+  `932370` do not read it, so `x & id` or `x & uname -a` gets through. qBittorrent only lists the
+  folder or reads its free space, and starts no shell for either.
 - **Links to the server itself or to the metadata service of a cloud provider** (`934110`, `934190`),
   in the fields that hold a link. qBittorrent opens the links a signed-in user gives it. On a cloud
   server, close the metadata address to the qBittorrent container.
@@ -294,7 +299,9 @@ apply to every address. The CRS still checks the rest.
   `_ . / : @ ~ + -`, and in the fields when none of them holds a character that chains commands, such as
   `;`, `|` or `$`.
 
-To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
+To turn an exception off, open the service in easy mode, go to the last step and delete the rule. Four
+rules only hold another one back, so never delete one of them alone: that would let more through. They
+are `9890141` (for `9890142`), `9890190` and `9890191` (for `9890192`), and `9890310` (for `9890311`).
 
 **Finding out what refused a request.** In `error.log`, a `403` from the CRS shows rule `949110` and
 the ids of the rules that matched. A `403` with nothing in `error.log` comes from qBittorrent: the
@@ -315,6 +322,13 @@ Tested on BunkerWeb 1.6.20, imported through the web UI (**Raw** mode, then **Ea
 installation, in front of qBittorrent 5.3.1 on Docker 26.1 with Docker Compose 2.26. qBittorrent was
 also tested directly over HTTPS, to tell its own errors from BunkerWeb's. The torrents were
 generated for the tests, with a private tracker and a second client as a peer.
+
+**Folder lookups, 2026-12-29.** Rules `9890141` and `9890142` came after the results below. With
+the template imported through the web UI (**Easy** mode), 190 signed-in requests to the two lookups
+ran without and with them, then a `.torrent` file was added in Chromium to
+`/config/Books/Linux & Bash`. Of the requests refused before, only ordinary folder names and
+commands chained with a single `&` now pass. A hostile second or repeated argument and each listed
+character still get `403`.
 
 **In front of qBittorrent, with the limits and bans on.** The first three rows ran on the final
 rules, except `9890510`, which they showed was missing. The template was then imported again, and
@@ -408,6 +422,16 @@ It reports only the missing `ver` action, tags and tests, which do not apply to 
 
 ## Known limits
 
+- **Folder names with a semicolon**, such as `Python; Docker courses`, get no suggestions, and the
+  add window shows no free space for them: BunkerWeb answers `403`. You can still type the name,
+  add torrents with it and move torrents to it.
+- **Some other folder names are refused** in these two lookups by rules that stay on, such as
+  `PHP & MySQL` (`932340`), `ssh notes` under `Docker & Kubernetes` (`932230`, `932250`) or
+  `Sed & Awk (2nd edition)` (`932250`). Saving and adding still work.
+- **Suggestions for a name with `&`.** The web interface of qBittorrent 5.3.1 sends the name cut at
+  the `&`, so it suggests nothing inside such a folder, with or without BunkerWeb. The log can show
+  a `403` (`932260`) for these lookups, as for `curl & wget guides`. Pick the folder from the
+  suggestions of its parent.
 - **`.torrent` files over 10 MB sent by other clients** to `/api/v2/torrents/add` get a `413`: that
   address also takes names and links, so it stays behind the WAF. The interface uses the upload
   entry instead.
