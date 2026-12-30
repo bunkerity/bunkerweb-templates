@@ -43,7 +43,7 @@ Every `template.json` must follow the structure expected by BunkerWeb:
 | `configs`  | array  | No       | Paths relative to `configs/` for NGINX configuration snippets that should be included.                |
 | `steps`    | array  | Yes      | Ordered steps that group related settings and configs for easy-mode guidance; at least one.          |
 
-Example:
+Example, shortened: it shows the structure, not every field of the [standard steps](#standard-steps).
 
 ```json
 {
@@ -51,32 +51,33 @@ Example:
   "name": "WordPress",
   "settings": {
     "SERVER_NAME": "www.example.com",
+    "SECURITY_MODE": "block",
     "REVERSE_PROXY_HOST": "http://mywp",
     "MAX_CLIENT_SIZE": "50m",
-    "MODSECURITY_CRS_PLUGINS": "wordpress-rule-exclusions"
+    "USE_MODSECURITY": "yes"
   },
-  "configs": [
-    "modsec-crs/wordpress_false_positives.conf"
-  ],
+  "configs": ["modsec-crs/wordpress_false_positives.conf"],
   "steps": [
     {
-      "title": "Domains and TLS",
-      "subtitle": "Point the template at your WordPress hostname(s).",
-      "settings": [
-        "SERVER_NAME"
-      ]
+      "title": "Web service - Front service",
+      "subtitle": "Set your WordPress host name. For a first try, set Security mode to detect.",
+      "settings": ["SERVER_NAME", "SECURITY_MODE"]
     },
     {
-      "title": "Reverse proxy",
-      "subtitle": "Tell BunkerWeb where your WordPress upstream lives.",
-      "settings": [
-        "REVERSE_PROXY_HOST",
-        "MAX_CLIENT_SIZE",
-        "MODSECURITY_CRS_PLUGINS"
-      ],
-      "configs": [
-        "modsec-crs/wordpress_false_positives.conf"
-      ]
+      "title": "Web service - Upstream server",
+      "subtitle": "Set the address of WordPress.",
+      "settings": ["REVERSE_PROXY_HOST"]
+    },
+    {
+      "title": "HTTP - General",
+      "subtitle": "Set the largest file that visitors may upload.",
+      "settings": ["MAX_CLIENT_SIZE"]
+    },
+    {
+      "title": "Security - ModSecurity",
+      "subtitle": "The exclusions cover the requests of the editor.",
+      "settings": ["USE_MODSECURITY"],
+      "configs": ["modsec-crs/wordpress_false_positives.conf"]
     }
   ]
 }
@@ -134,6 +135,42 @@ Example:
   an empty value saves where the setting accepts one and the save fails where it does not. On
   1.6.17 a cleared field kept the template value. A setting whose default is empty saves empty on
   both.
+
+##### Standard steps
+
+A service template shows the same steps as BunkerWeb's built-in `low`, `medium` and `high` templates,
+in the same order and with the same fields, so a user who knows one finds their way in the other.
+New and reworked templates follow this layout. A field of the app sits in the step where the built-in
+templates put that subject, and parts of the app such as uploads, WebSocket or gRPC entries get their
+own `Web service - <part>` steps after the upstream step, with their `server-http` config.
+
+| Step title                      | Fields                                                                                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Web service - Front service`   | `SERVER_NAME`, `SECURITY_MODE` (`block`), `AUTO_LETS_ENCRYPT`, every `LETS_ENCRYPT_*` and `CUSTOM_SSL_*` field of the built-in step                                                                           |
+| `Web service - Upstream server` | `USE_REVERSE_PROXY`, `REVERSE_PROXY_HOST`, `_URL`, `_CUSTOM_HOST`, `_SSL_SNI`, `_SSL_SNI_NAME`, `_WS`, `_KEEPALIVE`, then the app's timeouts, headers and error settings                                      |
+| `Web service - <part>`          | Only when the app needs it: further reverse proxy or gRPC entries                                                                                                                                             |
+| `HTTP - General`                | `MAX_CLIENT_SIZE`, `ALLOWED_METHODS`, `HTTP2`, `HTTP3`, then the app's body limits and timeouts                                                                                                               |
+| `HTTP - Headers`                | `COOKIE_FLAGS` and `COOKIE_FLAGS_n`, `CONTENT_SECURITY_POLICY`, `PERMISSIONS_POLICY`, `REFERRER_POLICY`, `KEEP_UPSTREAM_HEADERS`, `USE_CORS`, `CORS_ALLOW_ORIGIN`                                             |
+| `Security - Bad behavior`       | `USE_BAD_BEHAVIOR`, `BAD_BEHAVIOR_STATUS_CODES`, `_BAN_TIME`, `_THRESHOLD`, `_COUNT_TIME`                                                                                                                     |
+| `Security - Limiting`           | `USE_LIMIT_CONN`, `LIMIT_CONN_MAX_HTTP1`, `_HTTP2`, `_HTTP3`, `USE_LIMIT_REQ`, `LIMIT_REQ_URL`, `LIMIT_REQ_RATE`, the numbered pairs, and `BLACKLIST_URI` when it closes other spellings of a limited address |
+| `Security - ModSecurity`        | `USE_MODSECURITY`, `MODSECURITY_CRS_VERSION` (`4`) and the `modsec-crs` config                                                                                                                                |
+
+A field that the app does not need to change carries BunkerWeb's default from the setting's
+`plugin.json`, not the value of a built-in level. A template chosen on a service wins over the global
+settings, empty values included, and the web UI import refuses a step field without a template value.
+
+A field is therefore left out when its neutral value would cancel a protection that the user set
+globally: country lists, blacklist sources, DNSBL, antibot, auth basic, reverse scan,
+`SSL_PROTOCOLS` and `MODSECURITY_CRS_PLUGINS`. Set one only when the app needs a value of its own.
+The README names them as settings to add on the service or globally.
+
+Some fields of the table can cancel a global protection too. Ban time, threshold, connection limits,
+CSP, permissions policy and cookie flags stay for parity with the built-in templates, and their default
+replaces a stricter global value.
+
+The subtitle of each step is one or two sentences for the administrator, and the first one says that
+detect mode is there for a first try. The README has one `Start in detect mode` subsection under
+`Install`, which also says that the values of the template win over the global settings.
 
 ### Template extras
 
@@ -369,6 +406,17 @@ CRS gives to that setup rule.
 | `9885000` | `redmine` |
 | `9886000` | `proxmox-ve` |
 | `9887000` | `zimbra` |
+| `9888000` | `immich` |
+| `9889000` | `home-assistant` |
+| `9890000` | `qbittorrent` |
+| `9891000` | `adguard-home` |
+| `9892000` | `servarr` |
+| `9893000` | `gitlab` |
+| `9894000` | `stalwart` |
+| `9895000` | `semaphore` |
+| `9896000` | `seerr` |
+| `9897000` | `komodo` |
+| `9898000` | `chatwoot` |
 
 ### Rule form
 

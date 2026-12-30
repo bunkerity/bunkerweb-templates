@@ -14,15 +14,25 @@
     "ALLOWED_METHODS": "GET|POST|HEAD|OPTIONS|PUT|PATCH|DELETE",
     "MAX_CLIENT_SIZE": "64m",
     "LIMIT_REQ_RATE": "50r/s",
+    "LIMIT_CONN_MAX_HTTP1": "200",
+    "LIMIT_CONN_MAX_HTTP2": "500",
+    "LIMIT_CONN_MAX_HTTP3": "500",
+    "LIMIT_REQ_URL_1": "^/api/v3/flows/executor/",
+    "LIMIT_REQ_RATE_1": "300r/h",
+    "LIMIT_REQ_URL_2": "^/ws/client/$",
+    "LIMIT_REQ_RATE_2": "1000r/s",
+    "BAD_BEHAVIOR_STATUS_CODES": "403 404 405 429 444",
+    "BAD_BEHAVIOR_THRESHOLD": "30",
     "SERVE_FILES": "no",
     "COOKIE_FLAGS": "* SameSite=Lax",
-    "CONTENT_SECURITY_POLICY": ""
+    "CONTENT_SECURITY_POLICY": "",
+    "PERMISSIONS_POLICY": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(self), publickey-credentials-get=(self), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), semantic-embedder=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()"
   },
   "configs": ["modsec-crs/authentik_false_positives.conf"],
   "steps": [
     {
       "title": "Web service - Domains and TLS",
-      "subtitle": "Set your authentik host name. For a name that is not public, switch Automatic Let's Encrypt off, save, open the service again, switch it off again and save.",
+      "subtitle": "Set your authentik host name. For a name that is not public, switch Automatic Let's Encrypt off.",
       "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
     },
     {
@@ -41,18 +51,34 @@
     },
     {
       "title": "HTTP - API, uploads and browser compatibility",
-      "subtitle": "Review API methods, upload size, request rate, cookies and CSP.",
+      "subtitle": "Review API methods, upload size, request rate, simultaneous requests, cookies, CSP, and the browser permissions that passkeys need.",
       "settings": [
         "ALLOWED_METHODS",
         "MAX_CLIENT_SIZE",
         "LIMIT_REQ_RATE",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
         "COOKIE_FLAGS",
-        "CONTENT_SECURITY_POLICY"
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY"
+      ]
+    },
+    {
+      "title": "Security - Sign-in and bans",
+      "subtitle": "The first rate counts the calls of one flow from one address, six per sign-in: raise it for a large office. The second lets open tabs reconnect. Bans leave out 400 and 401, which applications get for an expired code.",
+      "settings": [
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "LIMIT_REQ_URL_2",
+        "LIMIT_REQ_RATE_2",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_THRESHOLD"
       ]
     },
     {
       "title": "Security - Review CRS exclusions",
-      "subtitle": "Allow Python, CSS and HTML only in the documented admin fields.",
+      "subtitle": "Allow passwords, return addresses on private networks, and what administrators save: Python, CSS, HTML, blueprints, attributes.",
       "configs": ["modsec-crs/authentik_false_positives.conf"]
     }
   ]

@@ -1,0 +1,173 @@
+{
+  "id": "chatwoot",
+  "name": "Chatwoot",
+  "settings": {
+    "SERVER_NAME": "www.example.com",
+    "SECURITY_MODE": "block",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_LETS_ENCRYPT_STAGING": "no",
+    "USE_LETS_ENCRYPT_WILDCARD": "no",
+    "LETS_ENCRYPT_SERVER": "letsencrypt",
+    "LETS_ENCRYPT_ZEROSSL_API_KEY": "",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY": "3",
+    "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY": "2s",
+    "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT": "5s",
+    "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME": "20s",
+    "LETS_ENCRYPT_CHALLENGE": "http",
+    "LETS_ENCRYPT_DNS_PROVIDER": "",
+    "LETS_ENCRYPT_DNS_PROPAGATION": "default",
+    "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM": "",
+    "USE_CUSTOM_SSL": "no",
+    "CUSTOM_SSL_CERT_PRIORITY": "file",
+    "CUSTOM_SSL_CERT": "",
+    "CUSTOM_SSL_KEY": "",
+    "CUSTOM_SSL_CERT_DATA": "",
+    "CUSTOM_SSL_KEY_DATA": "",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_HOST": "http://chatwoot:3000",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_CUSTOM_HOST": "",
+    "REVERSE_PROXY_SSL_SNI": "no",
+    "REVERSE_PROXY_SSL_SNI_NAME": "",
+    "REVERSE_PROXY_WS": "yes",
+    "REVERSE_PROXY_KEEPALIVE": "no",
+    "REVERSE_PROXY_HEADERS": "X-Forwarded-For $remote_addr;Client-IP \"\";Client_IP \"\"",
+    "REVERSE_PROXY_UNDERSCORES_IN_HEADERS": "yes",
+    "REVERSE_PROXY_INTERCEPT_ERRORS": "no",
+    "MAX_CLIENT_SIZE": "50m",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE|OPTIONS",
+    "HTTP2": "yes",
+    "HTTP3": "yes",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "1m",
+    "COOKIE_FLAGS": "* HttpOnly SameSite=Lax",
+    "CONTENT_SECURITY_POLICY": "object-src 'none'; form-action 'self';",
+    "PERMISSIONS_POLICY": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(self), midi=(), payment=(), publickey-credentials-create=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()",
+    "REFERRER_POLICY": "strict-origin",
+    "X_FRAME_OPTIONS": "",
+    "KEEP_UPSTREAM_HEADERS": "Content-Security-Policy Content-Security-Policy-Report-Only Permissions-Policy X-Frame-Options",
+    "USE_CORS": "no",
+    "CORS_ALLOW_ORIGIN": "self",
+    "USE_BAD_BEHAVIOR": "yes",
+    "BAD_BEHAVIOR_STATUS_CODES": "400 403 405 444",
+    "BAD_BEHAVIOR_BAN_TIME": "1d",
+    "BAD_BEHAVIOR_THRESHOLD": "10",
+    "BAD_BEHAVIOR_COUNT_TIME": "1m",
+    "USE_LIMIT_CONN": "yes",
+    "LIMIT_CONN_MAX_HTTP1": "100",
+    "LIMIT_CONN_MAX_HTTP2": "100",
+    "LIMIT_CONN_MAX_HTTP3": "100",
+    "USE_LIMIT_REQ": "yes",
+    "LIMIT_REQ_URL": "/",
+    "LIMIT_REQ_RATE": "30r/s",
+    "LIMIT_REQ_URL_1": "^/(auth/(sign_in|password)|super_admin/sign_in)$",
+    "LIMIT_REQ_RATE_1": "60r/h",
+    "BLACKLIST_URI": "^(?!/(auth/(sign_in|password)|super_admin/sign_in)$)/(auth/(sign_in|password)|super_admin/sign_in)(\\.[^/]*)?/?$",
+    "USE_MODSECURITY": "yes",
+    "MODSECURITY_CRS_VERSION": "4"
+  },
+  "configs": ["modsec-crs/chatwoot_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Web service - Front service",
+      "subtitle": "Set the host name of Chatwoot, the one of FRONTEND_URL. For a first try, set Security mode to detect.",
+      "settings": [
+        "SERVER_NAME",
+        "SECURITY_MODE",
+        "AUTO_LETS_ENCRYPT",
+        "USE_LETS_ENCRYPT_STAGING",
+        "USE_LETS_ENCRYPT_WILDCARD",
+        "LETS_ENCRYPT_SERVER",
+        "LETS_ENCRYPT_ZEROSSL_API_KEY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY",
+        "LETS_ENCRYPT_ZEROSSL_API_RETRY_DELAY",
+        "LETS_ENCRYPT_ZEROSSL_API_CONNECT_TIMEOUT",
+        "LETS_ENCRYPT_ZEROSSL_API_MAX_TIME",
+        "LETS_ENCRYPT_CHALLENGE",
+        "LETS_ENCRYPT_DNS_PROVIDER",
+        "LETS_ENCRYPT_DNS_PROPAGATION",
+        "LETS_ENCRYPT_DNS_CREDENTIAL_ITEM",
+        "USE_CUSTOM_SSL",
+        "CUSTOM_SSL_CERT_PRIORITY",
+        "CUSTOM_SSL_CERT",
+        "CUSTOM_SSL_KEY",
+        "CUSTOM_SSL_CERT_DATA",
+        "CUSTOM_SSL_KEY_DATA"
+      ]
+    },
+    {
+      "title": "Web service - Upstream server",
+      "subtitle": "Set the address of Chatwoot. Live updates use WebSocket, and API tokens need headers with underscores.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_CUSTOM_HOST",
+        "REVERSE_PROXY_SSL_SNI",
+        "REVERSE_PROXY_SSL_SNI_NAME",
+        "REVERSE_PROXY_WS",
+        "REVERSE_PROXY_KEEPALIVE",
+        "REVERSE_PROXY_HEADERS",
+        "REVERSE_PROXY_UNDERSCORES_IN_HEADERS",
+        "REVERSE_PROXY_INTERCEPT_ERRORS"
+      ]
+    },
+    {
+      "title": "HTTP - General",
+      "subtitle": "One request may carry 50 MB, so all the files of a message together, and a long message needs a larger body without files.",
+      "settings": [
+        "MAX_CLIENT_SIZE",
+        "ALLOWED_METHODS",
+        "HTTP2",
+        "HTTP3",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT"
+      ]
+    },
+    {
+      "title": "HTTP - Headers",
+      "subtitle": "Voice messages need the microphone, and searched words stay out of the Referer header. The allowed domains of each inbox decide which sites may show the widget.",
+      "settings": [
+        "COOKIE_FLAGS",
+        "CONTENT_SECURITY_POLICY",
+        "PERMISSIONS_POLICY",
+        "REFERRER_POLICY",
+        "X_FRAME_OPTIONS",
+        "KEEP_UPSTREAM_HEADERS",
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN"
+      ]
+    },
+    {
+      "title": "Security - Bad behavior",
+      "subtitle": "Missing pages, ended sessions and the sign-in limit of Chatwoot no longer count towards a ban.",
+      "settings": [
+        "USE_BAD_BEHAVIOR",
+        "BAD_BEHAVIOR_STATUS_CODES",
+        "BAD_BEHAVIOR_BAN_TIME",
+        "BAD_BEHAVIOR_THRESHOLD",
+        "BAD_BEHAVIOR_COUNT_TIME"
+      ]
+    },
+    {
+      "title": "Security - Limiting",
+      "subtitle": "Leave room for a team behind one address. Sign-in and password reset have their own hourly limit, and their other spellings are refused.",
+      "settings": [
+        "USE_LIMIT_CONN",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "USE_LIMIT_REQ",
+        "LIMIT_REQ_URL",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1",
+        "BLACKLIST_URI"
+      ]
+    },
+    {
+      "title": "Security - ModSecurity",
+      "subtitle": "Messages, articles and searches hold commands, code and links. The exclusions name each address and field.",
+      "settings": ["USE_MODSECURITY", "MODSECURITY_CRS_VERSION"],
+      "configs": ["modsec-crs/chatwoot_false_positives.conf"]
+    }
+  ]
+}
