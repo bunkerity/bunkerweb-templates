@@ -1,0 +1,21 @@
+templates/chatwoot/README.md
+  s_60d5309431c77c::t_2ec23fc4294524 34-36,38-40,104,259-270,281,320-322,351-352
+templates/chatwoot/configs/modsec-crs/chatwoot_false_positives.conf
+  s_60d5309431c77c::t_01a3f9aaff0342 105-106,115,122,125,154-290,1247-1265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "32b45785a3f4ee28cfd8217738f2d89408653cfb",
+  "prompts": {},
+  "sessions": {
+    "s_60d5309431c77c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c771-1ac1-79c3-82bf-22bef5a48931",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
