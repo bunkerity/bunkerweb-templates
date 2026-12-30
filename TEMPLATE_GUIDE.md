@@ -416,6 +416,7 @@ CRS gives to that setup rule.
 | `9895000` | `semaphore` |
 | `9896000` | `seerr` |
 | `9897000` | `komodo` |
+| `9898000` | `chatwoot` |
 
 ### Rule form
 
