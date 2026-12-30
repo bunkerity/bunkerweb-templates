@@ -278,7 +278,8 @@ and `9898101` free their cookies on every address, and `9898102` and `9898500` a
   inclusion, command, code injection, request forgery, XSS, SQL injection or request splitting rule
   reads these fields. Where they are sent in a request body, rule `921110` no longer reads that
   body. Chatwoot shows messages as Markdown and does not run the HTML they hold.
-- **Passwords**, on the pages and API requests that receive them.
+- **Passwords**, on the pages and API requests that receive them. Rule `921110` still reads the whole
+  request body: a password that holds a web request line, such as `get x http/1`, is refused.
 - **The two sign-in cookies** `cw_d_session_info` and `_chatwoot_session`.
 - **Two random tokens**, each from one rule only: the widget token `cw_conversation`, as cookie and
   in the address of the widget (`930120`), and `authenticity_token` on the super admin and first-run
