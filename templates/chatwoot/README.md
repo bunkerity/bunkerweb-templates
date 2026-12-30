@@ -31,13 +31,13 @@ fixes these points and keeps the OWASP CRS in blocking mode.
 
 ## At a glance
 
-| Fact        | Value                                         |
-| ----------- | --------------------------------------------- |
-| Template id | `chatwoot`                                    |
+| Fact        | Value                                          |
+| ----------- | ---------------------------------------------- |
+| Template id | `chatwoot`                                     |
 | Tested with | BunkerWeb 1.6.20, OWASP CRS 4, Chatwoot 4.21.0 |
-| Configs     | 1 (modsec-crs)                                |
-| Rule ids    | `9898000` to `9898999`                        |
-| Upstream    | `http://chatwoot:3000`                        |
+| Configs     | 1 (modsec-crs)                                 |
+| Rule ids    | `9898000` to `9898999`                         |
+| Upstream    | `http://chatwoot:3000`                         |
 
 ## Prerequisites
 
@@ -101,7 +101,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     env_file: .env
-    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    command: ["sh", "-c", 'exec redis-server --requirepass "$$REDIS_PASSWORD"']
     volumes:
       - redis:/data
 
@@ -256,18 +256,18 @@ and `9898101` free their cookies on every address, and `9898102` and `9898500` a
 > Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
 > `modsec-crs` files and the exceptions stop working.
 
-| Rules                  | What was blocked                                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `9898100`              | Every dashboard page after sign-in (`942151`), and now and then any page (`942100`), on the two sign-in cookies   |
-| `9898101` to `9898103` | Now and then a widget visitor (`930120` on the widget token) or a super admin form (`942100` on its hidden token) |
-| `9898110` to `9898112` | Strong passwords: sign-in, reset, invitation, profile, super admin, first run                                     |
-| `9898120` to `9898126` | Messages, notes, canned responses, the widget, the public API, surveys, signature                                 |
-| `9898130`, `9898131`   | Help center articles, their unpublished changes and search engine texts, and categories                           |
-| `9898140` to `9898142` | Macros, automation rules, custom attribute definitions                                                            |
-| `9898150` to `9898152` | Search boxes of the dashboard and of the help center                                                              |
-| `9898160`, `9898161`   | Webhooks, dashboard apps and widget pages at an IP address (`931100`)                                             |
-| `9898170`, `9898171`   | Downloads of attachments, and files that agents attach, named like `server.log`, `dump.sql` or `.env`             |
-| `9898500`              | Conversations and articles that quote an error message                                                            |
+| Rules                  | What was blocked                                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `9898100`              | Every dashboard page after sign-in (`942151`), and now and then any page (`942100`), on the two sign-in cookies      |
+| `9898101` to `9898103` | Now and then a widget visitor (`930120` on the widget token) or a super admin form (`942100` on its hidden token)    |
+| `9898110` to `9898119` | Strong passwords: sign-in, reset, profile, two-factor removal, help center portal, sign-up, users, inbox mail server |
+| `9898120` to `9898126` | Messages, notes, canned responses, the widget, the public API, surveys, signature                                    |
+| `9898130`, `9898131`   | Help center articles, their unpublished changes and search engine texts, and categories                              |
+| `9898140` to `9898142` | Macros, automation rules, custom attribute definitions                                                               |
+| `9898150` to `9898152` | Search boxes of the dashboard and of the help center                                                                 |
+| `9898160` to `9898162` | Webhooks, dashboard apps and widget pages at an IP address (`931100`)                                                |
+| `9898170`, `9898171`   | Downloads of attachments, and files that agents attach, named like `server.log`, `dump.sql` or `.env`                |
+| `9898500`              | Conversations and articles that quote an error message                                                               |
 
 **Cost.** The CRS no longer checks:
 
@@ -278,7 +278,7 @@ and `9898101` free their cookies on every address, and `9898102` and `9898500` a
   inclusion, command, code injection, request forgery, XSS, SQL injection or request splitting rule
   reads these fields. Where they are sent in a request body, rule `921110` no longer reads that
   body. Chatwoot shows messages as Markdown and does not run the HTML they hold.
-- **Passwords**, on the pages that receive them.
+- **Passwords**, on the pages and API requests that receive them.
 - **The two sign-in cookies** `cw_d_session_info` and `_chatwoot_session`.
 - **Two random tokens**, each from one rule only: the widget token `cw_conversation`, as cookie and
   in the address of the widget (`930120`), and `authenticity_token` on the super admin and first-run
@@ -317,9 +317,9 @@ storage and a test mail server, in headless Chrome and with scripted API calls.
 | API with `api_access_token`, public client API from another site                          | Accepted                               |
 | 40 live connections from one address                                                      | All open                               |
 | Sign-in with forged client address headers                                                | Chatwoot logs the real address         |
-| 63 requests that the exclusions let through, sent without them then with them             | Refused, then accepted by the WAF      |
-| The same 63 with hostile text in another field, or with the freed field sent twice        | Refused (`403`)                        |
-| The 48 of them that carry the field in the body, with it also in the address              | Refused (`403`)                        |
+| 76 requests that the exclusions let through, sent without them then with them             | Refused, then accepted by the WAF      |
+| The same 76 with hostile text in another field, or with the freed field sent twice        | Refused (`403`)                        |
+| The 61 of them that carry the field in the body, with it also in the address              | Refused (`403`)                        |
 | Refused session cookie, widget token and form token, without their exception then with it | Refused, then accepted by the WAF      |
 
 These checks pass, run from the root of the repository:
@@ -348,8 +348,8 @@ pre-commit run --files templates/chatwoot/template.json
 - Ten answers `403` in a minute lead to a ban of the address, so of everyone behind it.
 - Live messages travel over a WebSocket, which the WAF does not inspect once it is open.
 - **Not tested**: S3 storage, an email inbox, social and phone channels, third-party integrations,
-  Captain, the mobile apps, two-factor and single sign-on, HTTP/3 and a certificate from
-  Let's Encrypt.
+  Captain, the mobile apps, two-factor and single sign-on, sign-up, the platform API, HTTP/3 and a
+  certificate from Let's Encrypt.
 
 ---
 
