@@ -108,6 +108,7 @@ Every step, the upload dialog and the plugin method are in [Install](#install).
 
 | Template | Summary |
 | --- | --- |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/chatwoot.svg" align="absmiddle" alt="" width="24" height="24" /> [Chatwoot](templates/chatwoot/) | Customer support desk and website chat template with message-aware WAF tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/ntfy.svg" align="absmiddle" alt="" width="24" height="24" /> [ntfy](templates/ntfy/) | Push notification template with publish and subscribe tuning |
 | <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/stalwart.svg" align="absmiddle" alt="" width="24" height="24" /> [Stalwart](templates/stalwart/) | Mail server template with JMAP, calendar, contact and file sync and public page tuning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse-light.svg"><img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/synapse.svg" align="absmiddle" alt="" width="24" height="24" /></picture> [Synapse](templates/synapse/) | Matrix homeserver template with well-known delegation |

@@ -1,421 +1,355 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/chatwoot/chatwoot/refs/heads/develop/.github/screenshots/header-dark.png" alt="Chatwoot logo" width="100%" alt="Header light mode" />
+  <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/chatwoot.svg" alt="Chatwoot logo" width="96" height="96" />
 </p>
 
 <h1 align="center">Chatwoot</h1>
 
-<p align="center">A Chatwoot security hardend Template.</p>
+<p align="center">Customer support desk and website chat template with message-aware WAF tuning</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BunkerWeb-1.6.19-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.19" />
+  <img src="https://img.shields.io/badge/BunkerWeb-1.6.20-0b5577?labelColor=1d6f93&style=flat" alt="BunkerWeb 1.6.20" />
   <img src="https://img.shields.io/badge/OWASP_CRS-4-0b5577?labelColor=1d6f93&style=flat" alt="OWASP CRS 4" />
-  <img src="https://img.shields.io/badge/Chatwoot-4.20.3-0b5577?labelColor=1d6f93&style=flat" alt="Chatwoot 4.20.3" />
+  <img src="https://img.shields.io/badge/Chatwoot-4.21.0-248651?labelColor=1d6f93&style=flat" alt="Chatwoot 4.21.0" />
 </p>
 
 <p align="center">
   <a href="../../README.md#templates">All templates</a> ·
   <a href="#prerequisites">Prerequisites</a> ·
-  <a href="#docker-compose-example">Docker Compose example</a> ·
+  <a href="#configure-chatwoot-for-the-proxy">Configure Chatwoot</a> ·
   <a href="#install">Install</a> ·
   <a href="#settings">Settings</a> ·
-  <a href="#custom-configs">Custom configs</a> ·
-  <a href="#validation">Validation</a>
+  <a href="#waf-exceptions">WAF exceptions</a> ·
+  <a href="#files">Files</a> ·
+  <a href="#validation">Validation</a> ·
+  <a href="#known-limits">Known limits</a>
 </p>
 
-## Disclaimer
-Please follow the Chatwoot seup guide, the below examples work but were used just as replacement for the original Chatwoot Compose and Env file database preparation and other steps described in the original <a href="https://developers.chatwoot.com/self-hosted/deployment/docker#steps-to-deploy-chatwoot-using-docker-compose">Chatwoot Guide</a> still need to be followed.
+Chatwoot is a support desk with a chat widget for your websites. A bare BunkerWeb service breaks it:
+the dashboard answers `403` right after sign-in, the widget stays blank on your site, voice messages
+do not record, API tokens are refused and a customer cannot paste an error message. This template
+fixes these points and keeps the OWASP CRS in blocking mode.
 
 ## At a glance
 
-| Fact | Value |
-| --- | --- |
-| Template id | `chatwoot` |
-| Configs | 1 |
-| Upstream | `http://chatwoot:3000` |
+| Fact        | Value                                         |
+| ----------- | --------------------------------------------- |
+| Template id | `chatwoot`                                    |
+| Tested with | BunkerWeb 1.6.20, OWASP CRS 4, Chatwoot 4.21.0 |
+| Configs     | 1 (modsec-crs)                                |
+| Rule ids    | `9898000` to `9898999`                        |
+| Upstream    | `http://chatwoot:3000`                        |
 
 ## Prerequisites
 
-- A running Chatwoot server that BunkerWeb can reach.
-- A public hostname pointing to BunkerWeb.
-- Access to the BunkerWeb web UI or service environment variables.
+- A running BunkerWeb with its web UI. Only 1.6.20 was tested. The
+  [quickstart guide](https://docs.bunkerweb.io/latest/quickstart-guide/) covers the installation.
+- A hostname of its own, such as `chat.example.com`, with a certificate. Browsers allow the
+  microphone only over HTTPS.
+- For a public hostname, port 80 open to the Internet, so Let's Encrypt can issue the certificate.
+- A Docker network named `bw-services` that BunkerWeb and Chatwoot share. The Compose files of the
+  quickstart guide define it. With another setup, run `docker network create bw-services` and connect
+  BunkerWeb to it.
+- Enough memory on BunkerWeb for uploads: one 45 MB attachment raised it by about 450 MB.
 
-## Install
+## Configure Chatwoot for the proxy
 
-1. Import `template.json` (Templates → **Create new template** → **Raw**, then upload or paste it).
-2. When the **Missing Custom Configs** dialog appears, upload every file listed in the [Custom
-   configs](#custom-configs) section from `configs/`, then save. Be aware that on BunkerWeb 1.6.X, USE_MODSECURITY_GLOBAL_CRS=yes skips per-service modsec-crs configs. An operator can upload this file as instructed and still have none of its exclusions applied. This template needs the default USE_MODSECURITY_GLOBAL_CRS=no set in order to exclude based on the exclusion file.
-3. Assign `USE_TEMPLATE=chatwoot` to the service, or select **Chatwoot** in the web UI.
-4. Replace `SERVER_NAME`, `EMAIL_LETS_ENCRYPT` and `REVERSE_PROXY_HOST` with values for your
-   deployment.
-5. Reload BunkerWeb, open the public URL, and test sign-in and the main workflow of the application
-   (for example an upload, download or API call).
+The two files below start Chatwoot behind BunkerWeb. Keep them in one folder. The
+[Chatwoot guide](https://developers.chatwoot.com/self-hosted/deployment/docker) describes the
+other variables.
 
-## Placeholders
+`docker-compose.yml`:
 
-The values below are examples. Replace them with your own before using the template:
-
-- `example.com` → your own domain name
-- `admin@example.com` → your own email address
-- `http://chatwoot:3000` → the name of the service's container on the shared Docker network, or its
-  IP address and port, for example `http://10.0.0.5:8080`
-- `replace-with-your-crowdsec-api-key` → the API key generated in CrowdSec (for example with
-  `cscli bouncers add <name>`)
-- `example-user` → your own username
-
-## Notes
-
-- **Certificates:** the HTTP challenge needs port 80 on BunkerWeb to be reachable from the internet
-  for every domain in `SERVER_NAME`.
-- **Upstream:** `http://chatwoot:3000` is a container name and port. It only resolves when BunkerWeb
-  and the application share a Docker network (the Compose example joins the external `bw-services`
-  network; attach BunkerWeb to the same network); otherwise replace it with the IP address and port
-  of the service, for example `http://10.0.0.5:8080`.
-- **WebSockets:** enabled on the proxied route.
-- **Uploads:** `MAX_CLIENT_SIZE=25m` limits each request, not the total size of a file sent by a
-  chunked client. Raise it only if clients need larger single requests.
-- **Methods:** only the listed HTTP methods are accepted; anything else is rejected before reaching
-  the application.
-- **Custom configs (`modsec-crs`):** ModSecurity rules loaded before the OWASP Core Rule Set
-  (typically rule exclusions / false-positive fixes).
-- **CrowdSec:** `127.0.0.1` points to the BunkerWeb container itself. If CrowdSec runs in another
-  container or on another host, use its container name or IP address in `CROWDSEC_API` and
-  `CROWDSEC_APPSEC_URL`.
-- **Anti-bot:** `ANTIBOT_IGNORE_URI`
-  (`^/widget ^/api/ ^/cable ^/packs/ ^/assets/ ^/rails/active_storage/ ^/.well-known/ ^/auth/`)
-  skips the challenge for those paths because API clients cannot solve it. Those paths are protected
-  only by the application and the other security features.
-- **Allowlist:** `WHITELIST_IP` is empty by default. Add only the IP addresses or ranges that may
-  bypass the security checks, and review the list regularly.
-- **ModSecurity rule IDs:** rules written for these configs use IDs from the local-use range
-  (1–99999), never the ranges reserved for the OWASP Core Rule Set. Keep each template inside its
-  own small block of IDs so templates do not collide.
-- **Displaying Widgets on websites.** In order to be able to display the chat widget on other websites you need to allow those domains to load the widget by adding `CORS_ALLOW_ORIGIN=(example\.com)$` that is needed in addition to adding the domain in chatwoot it self.
-
-
-## Settings
-
-### Server / Core
-
-Configure server / core settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `SERVER_NAME` | `chatwoot.example.com` | Domain name(s) this service answers for. |
-| `INTERCEPTED_ERROR_CODES` | `404 405 413 429 500 501 502 503 504` | Upstream status codes replaced by BunkerWeb error pages. |
-| `ALLOWED_METHODS` | `GET\|POST\|HEAD\|PUT\|DELETE\|PATCH\|OPTIONS` | HTTP methods that are accepted; all others are rejected. |
-
-### SSL / Let's Encrypt
-
-Configure ssl / let's encrypt settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `AUTO_LETS_ENCRYPT` | `yes` | Whether Let's Encrypt certificates are obtained and renewed automatically. |
-| `EMAIL_LETS_ENCRYPT` | `admin@example.com` | Contact email registered with Let's Encrypt. |
-
-### Reverse Proxy
-
-Configure reverse proxy settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `USE_REVERSE_PROXY` | `yes` | Whether requests are forwarded to an upstream application. |
-| `REVERSE_PROXY_INTERCEPT_ERRORS` | `no` | Whether BunkerWeb replaces upstream error pages with its own error pages. |
-| `REVERSE_PROXY_HOST` | `http://chatwoot:3000` | Upstream application: container name, or IP address and port. |
-| `REVERSE_PROXY_WS` | `yes` | Whether WebSocket connections are allowed on the proxied route. |
-| `REVERSE_PROXY_BUFFERING` | `no` | Whether BunkerWeb buffers upstream responses before sending them to the client. |
-| `REVERSE_PROXY_REQUEST_BUFFERING` | `no` | Whether BunkerWeb buffers the whole client request before forwarding it upstream. |
-| `REVERSE_PROXY_READ_TIMEOUT` | `3600s` | Maximum time to wait for the upstream to send data. |
-| `REVERSE_PROXY_SEND_TIMEOUT` | `3600s` | Maximum time to wait while sending data to the upstream. |
-
-### Rate Limiting
-
-Configure rate limiting settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `LIMIT_REQ_RATE` | `25r/s` | Allowed request rate for the matching URL (for example 15r/s). |
-| `LIMIT_REQ_URL_1` | `^/auth/` | URL path the rate limit applies to. |
-| `LIMIT_REQ_RATE_1` | `6r/s` | Allowed request rate for the matching URL (for example 15r/s). |
-
-### Security
-
-Configure security settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `USE_ANTIBOT` | `javascript` | Challenge visitors to block bots. |
-| `ANTIBOT_IGNORE_URI` | `^/widget ^/api/ ^/cable ^/packs/ ^/assets/ ^/rails/active_storage/ ^/.well-known/ ^/auth/` | URL patterns (regex) that skip the anti-bot challenge, for example API routes. |
-| `USE_CROWDSEC` | `yes` | Whether the CrowdSec integration is enabled. |
-| `CROWDSEC_API` | `http://127.0.0.1:8080` | URL of the CrowdSec local API. |
-| `CROWDSEC_API_KEY` | `replace-with-your-crowdsec-api-key` | API key generated in CrowdSec for the BunkerWeb bouncer. |
-| `CROWDSEC_APPSEC_URL` | `http://127.0.0.1:7422` | URL of the CrowdSec AppSec component. |
-
-Custom configs: `modsec-crs/modsec-crs-exclude-chatwoot.conf`
-
-### Performance
-
-Configure performance settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `CLIENT_CACHE_CONTROL` | `no-cache` | — |
-| `GZIP_PROXIED` | `expired no-cache no-store private auth` | Which proxied responses are compressed, based on their caching headers. |
-| `MAX_CLIENT_SIZE` | `25m` | Maximum size of a single request body. |
-| `SERVE_FILES` | `no` | Whether BunkerWeb serves static files itself (off when proxying an app). |
-
-### Whitelist / Allowlist
-
-Configure whitelist / allowlist settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `WHITELIST_IP` |  | IP addresses or ranges that bypass the security checks. |
-| `WHITELIST_URI` | `/widget /cable /api /packs /assets` | — |
-
-### Other
-
-Configure other settings.
-
-| Setting | Value | Description |
-| --- | --- | --- |
-| `USE_CORS` | `yes` | — |
-| `CORS_ALLOW_ORIGIN` | `(palmcoasty\.com\|contact-system\.palmcoasty\.com\|git\.palmcoasty\.com\|pages\.palmcoasty\.com\|registry\.palmcoasty\.com\|cdn\.web-ide\.gitlab-static\.net)$` | — |
-| `CORS_ALLOW_METHODS` | `GET, POST, HEAD, PUT, DELETE, PATCH, OPTIONS` | — |
-| `CROSS_ORIGIN_OPENER_POLICY` | `unsafe-none` | — |
-| `CROSS_ORIGIN_EMBEDDER_POLICY` | `unsafe-none` | — |
-| `CROSS_ORIGIN_RESOURCE_POLICY` | `cross-origin` | — |
-| `REMOVE_HEADERS` | `Server Expect-CT X-Powered-By X-AspNet-Version X-AspNetMvc-Version Public-Key-Pins X-Frame-Options` | — |
-| `KEEP_UPSTREAM_HEADERS` |  | Upstream headers that BunkerWeb passes through instead of overwriting. |
-| `CONTENT_SECURITY_POLICY` | `object-src 'none'; form-action 'self'; frame-ancestors 'self' palmcoasty.llc www.palmcoasty.llc;` | — |
-| `PERMISSIONS_POLICY` | `accelerometer=(), camera=(self), fullscreen=(self), clipboard-write=(self), geolocation=(), microphone=(self), display-capture=(self)` | — |
-| `X_FRAME_OPTIONS` |  | Controls whether the site may be embedded in frames. |
-| `COOKIE_FLAGS` |  | Flags (HttpOnly, Secure, SameSite…) added to cookies. |
-| `USE_ROBOTSTXT` | `yes` | Whether BunkerWeb serves a generated robots.txt file. |
-
-## Custom configs
-
-Files are referenced relative to the template's `configs/` directory and grouped by BunkerWeb config
-type.
-
-| Type | File in repository | Reference in `template.json` | Purpose |
-| --- | --- | --- | --- |
-| `modsec-crs` | `templates/chatwoot/configs/modsec-crs/modsec-crs-exclude-chatwoot.conf` | `modsec-crs/modsec-crs-exclude-chatwoot.conf` | ModSecurity rules loaded before the OWASP Core Rule Set (typically rule exclusions / false-positive fixes). |
-
-## Docker Compose example
-
-The values below are placeholders (usernames and passwords). Replace them with your own values
-before deploying.
-
-```compose
-# ─────────────────────────────────────────────
-# Chatwoot · BunkerWeb · iDrive E2 S3 stack
-# ─────────────────────────────────────────────
-x-chatwoot-env: &chatwoot-env
+```yaml
+x-chatwoot: &chatwoot
+  image: chatwoot/chatwoot:v4.21.0
   env_file: .env
   environment:
-    - NODE_ENV=production
-    - RAILS_ENV=production
-    - INSTALLATION_ENV=docker
+    NODE_ENV: production
+    RAILS_ENV: production
+    INSTALLATION_ENV: docker
+  restart: unless-stopped
+  volumes:
+    - storage:/app/storage
+  depends_on:
+    - postgres
+    - redis
 
 services:
-  # ── Chatwoot web + API ────────────────────────
   chatwoot:
-    image: chatwoot/chatwoot:v4.20.3
-    restart: unless-stopped
-    entrypoint: docker/entrypoints/rails.sh        # CRITICAL - was missing
-    command: bundle exec rails s -p 3000 -b 0.0.0.0
-    <<: *chatwoot-env
-    ports:
-      - "127.0.0.1:3000:3000"
-    volumes:
-      - chatwoot_storage:/app/storage
-      - chatwoot_public:/app/public
+    <<: *chatwoot
+    entrypoint: docker/entrypoints/rails.sh
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
     networks:
+      - default
       - bw-services
-      - internal
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
 
-  # ── Chatwoot Sidekiq worker ───────────────────
   sidekiq:
-    image: chatwoot/chatwoot:v4.20.3
-    restart: unless-stopped
-    command: bundle exec sidekiq -C config/sidekiq.yml
-    <<: *chatwoot-env
-    volumes:
-      - chatwoot_storage:/app/storage
-      - chatwoot_public:/app/public
-    networks:
-      - internal
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+    <<: *chatwoot
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
 
-  # ── PostgreSQL ────────────────────────────────
   postgres:
-    image: pgvector/pgvector:pg16                  # FIXED: v4 requires pgvector
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: chatwoot_production
-      POSTGRES_USER: "example-user"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U chatwoot -d chatwoot_production"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - postgres:/var/lib/postgresql/data
 
-  # ── Redis ─────────────────────────────────────
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    command: redis-server --requirepass "${REDIS_PASSWORD}" --appendonly yes
+    env_file: .env
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
     volumes:
-      - redis_data:/data
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - redis:/data
 
-# ─────────────────────────────────────────────
 volumes:
-  chatwoot_storage:
-  chatwoot_public:
-  postgres_data:
-  redis_data:
+  storage:
+  postgres:
+  redis:
 
 networks:
   bw-services:
     external: true
-  internal:
-    driver: bridge
 ```
-## ENV example
+
+`.env` (replace the host name, the three secrets and the mail server):
+
 ```env
-# =============================================================
-# Chatwoot · iDrive E2 · BunkerWeb  –  environment variables
-# =============================================================
-
-# ── Domain & TLS ─────────────────────────────────────────────
-CHATWOOT_DOMAIN=example.com
-LE_EMAIL=admnin@example.com
+FRONTEND_URL=https://chat.example.com
 FORCE_SSL=true
-ENABLE_RACK_ATTACK=true
-TRUSTED_PROXIES=127.0.0.1,::1,replace-with-reverse-proxy-ip
-
-# ── Rails ────────────────────────────────────────────────────
-RAILS_ENV=production
-NODE_ENV=production
-SECRET_KEY_BASE=replace-with-your-own-created-secret
-
-# ── Database ─────────────────────────────────────────────────
-POSTGRES_PASSWORD=choose-and-replace-with-your-own-password
-DATABASE_URL=postgresql://chatwoot:${REDIS_PASSWORD}@postgres:5432/chatwoot_production
-
-# ── Redis ────────────────────────────────────────────────────
-REDIS_PASSWORD=choose-and-replace-with-your-own-password
-REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379
-
-# ── Action Cable ─────────────────────────────────────────────
-CABLE_ADAPTER=async
-ACTION_CABLE_ALLOWED_REQUEST_ORIGINS=https://example.com
-
-# ── Storage: iDrive E2 S3-compatible ─────────────────────────
-ACTIVE_STORAGE_SERVICE=s3_compatible
-
-STORAGE_ACCESS_KEY_ID=your-generated-access-key-id
-STORAGE_SECRET_ACCESS_KEY=your-generated-secret-access-key
-STORAGE_REGION=your-idrive-e2-bucket-region
-STORAGE_BUCKET_NAME=your-idrive-e2-bucket-name
-STORAGE_ENDPOINT=your-idrave-e2-bucket-endpoint-url
-STORAGE_FORCE_PATH_STYLE=true
-
-STORAGE_ASSET_SIGNING_DURATION=300
-
-# ── Outbound SMTP ─────────────────────────────────────────────
-MAILER_SENDER_EMAIL=noreply@example.com
-SMTP_ADDRESS=smtp.sendgrid.net
+ENABLE_ACCOUNT_SIGNUP=false
+# openssl rand -hex 64
+SECRET_KEY_BASE=replace-with-a-long-random-hex-string
+POSTGRES_HOST=postgres
+POSTGRES_USERNAME=postgres
+# openssl rand -hex 24, one for each password
+POSTGRES_PASSWORD=replace-with-a-password
+REDIS_PASSWORD=replace-with-another-password
+REDIS_URL=redis://redis:6379
+ACTIVE_STORAGE_SERVICE=local
+RAILS_LOG_TO_STDOUT=true
+MAILER_SENDER_EMAIL=support@example.com
+# For a mail server without sign-in, delete the SMTP_USERNAME, SMTP_PASSWORD and
+# SMTP_AUTHENTICATION lines: empty values still make Chatwoot sign in.
+SMTP_ADDRESS=smtp.example.com
 SMTP_PORT=587
-SMTP_USERNAME=noreply@example.com
-SMTP_PASSWORD=your-email-address-password
+SMTP_DOMAIN=example.com
+SMTP_USERNAME=support@example.com
+SMTP_PASSWORD=replace-with-the-mail-password
 SMTP_AUTHENTICATION=login
 SMTP_ENABLE_STARTTLS_AUTO=true
-SMTP_OPENSSL_VERIFY_MODE=peer
-
-# ── Inbound email ─────────────────────────────────────────────
-MAILER_INBOUND_EMAIL_DOMAIN=
-# INBOUND_EMAIL_SERVICE=sendgrid
-
-# ── Application URLs ──────────────────────────────────────────
-FRONTEND_URL=https://example.com
-
-# ── Feature flags ─────────────────────────────────────────────
-ENABLE_ACCOUNT_SIGNUP=false
-USE_INBOX_AVATAR_FOR_BOT=true
-CHATWOOT_DISABLE_USER_PROFILE_UPDATE=false
-DISABLE_TELEMETRY=true
-
-# ── Logging ───────────────────────────────────────────────────
-RAILS_LOG_TO_STDOUT=true
-LOG_LEVEL=info
-LOG_SIZE=500
-
-# ── Sidekiq ───────────────────────────────────────────────────
-SIDEKIQ_CONCURRENCY=10
 ```
 
+Then create the database and start:
+
+```bash
+docker compose run --rm chatwoot bundle exec rails db:chatwoot_prepare
+docker compose up -d
+```
+
+Notes:
+
+- `POSTGRES_HOST` and `POSTGRES_USERNAME` are required: without them the start script waits for the
+  database forever.
+- `FRONTEND_URL` must be the public HTTPS address. Chatwoot builds attachment, widget and mail links
+  from it.
+- Chatwoot needs no proxy list. It trusts private networks, and the template sends it the address
+  that BunkerWeb sees.
+- Do not publish port 3000: a client that reaches it skips BunkerWeb.
+- If BunkerWeb answers `502` after you recreate the Chatwoot container, for example on an upgrade,
+  restart BunkerWeb: it still holds the address of the old container.
+- Open the site as soon as it is online: the first person on the setup page becomes the super admin.
+- **S3 storage** instead of the local volume: set `ACTIVE_STORAGE_SERVICE=s3_compatible` with
+  `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY`, `STORAGE_REGION`, `STORAGE_BUCKET_NAME`,
+  `STORAGE_ENDPOINT` and `STORAGE_FORCE_PATH_STYLE`. Not tested with this template.
+
+### The chat widget on your websites
+
+In Chatwoot, create a **Website** inbox and copy its script into your site. In the inbox
+configuration, fill **Allowed Domains** with the sites that may show the widget, for example
+`https://shop.example.com`. Browsers then refuse to show it anywhere else. An empty list lets any
+site show it.
+
+No CORS setting is needed, in BunkerWeb or elsewhere.
+
+## Install
+
+1. Follow the [installation guide](../../README.md#install). For a web UI import, upload
+   `template.json` in **Raw** mode, then upload `configs/modsec-crs/chatwoot_false_positives.conf`
+   when the **Missing Custom Configs** dialog lists it.
+2. Create a service in **Easy** mode and pick **Chatwoot** in the **Templates** dropdown. Replace
+   `www.example.com` with your hostname. If the name is private, turn Let's Encrypt off, turn on
+   `USE_CUSTOM_SSL` in the same step and upload your certificate and key in the two **data** fields.
+3. If Chatwoot has another address, replace `http://chatwoot:3000` in `REVERSE_PROXY_HOST`.
+4. Walk the other steps, save, wait until BunkerWeb has applied them, then open the hostname.
+
+### Start in detect mode
+
+For a first try, set **Security mode** to `detect` in the first step. Use Chatwoot as usual, then
+read the **Reports** page of the web UI for what BunkerWeb would have refused, and set the mode back
+to `block`. In detect mode BunkerWeb blocks nothing: no ban, limit, blacklist or ModSecurity
+refusal. NGINX still refuses a body over the size limit.
+
+The values of the template win over your global settings, so change them on the service. The template
+sets no country list, blacklist source, DNSBL, antibot, basic authentication, reverse scan, SSL
+protocol or CRS plugin: add those on the service or globally, and check that agents, the widget and
+API clients still work. API clients cannot solve an antibot challenge.
+
+### Locked out
+
+| What you see                              | Who blocks you                                    | What to do                                                                                 |
+| ----------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `429` with a "Retry after" message        | Chatwoot                                          | It allows 5 sign-ins per 5 minutes and address. Wait                                       |
+| `429` page at sign-in                     | BunkerWeb                                         | The hourly limit of your address is used up                                                |
+| BunkerWeb's `403` page everywhere         | BunkerWeb, you are banned                         | Remove the ban on the **Bans** page of the web UI                                          |
+| `403` again soon after the ban is removed | BunkerWeb, your browser repeats a refused request | Find the rule on the **Reports** page. Remove the ban, then delete the cookies of the site |
+
+A ban can also be removed with
+`docker exec <bunkerweb container> bwcli unban <your address> -service <hostname>`.
+
+For a large team behind one address, Chatwoot reads `RACK_ATTACK_ALLOWED_IPS` to lift its own
+limits for that address.
+
+## Settings
+
+### Upstream and headers
+
+- `REVERSE_PROXY_WS` is `yes`: without it the dashboard and the widget get no live messages.
+- `REVERSE_PROXY_UNDERSCORES_IN_HEADERS` is `yes`: API clients send the token in the
+  `api_access_token` header, which NGINX otherwise drops (`401`).
+- `REVERSE_PROXY_HEADERS` replaces `X-Forwarded-For` with the address that BunkerWeb sees, and empties
+  `Client-IP`, which makes Chatwoot answer `500`. If another proxy that you trust stands in front of
+  BunkerWeb, set up `USE_REAL_IP`.
+- `REVERSE_PROXY_INTERCEPT_ERRORS` is `no`: the interface and API clients read Chatwoot's errors.
+- `PERMISSIONS_POLICY` allows the microphone, for voice messages, and full screen. BunkerWeb's default
+  forbids both. The list is short on purpose: Chatwoot copies every sign-in header into a cookie, and
+  the default list brings it close to the 4096-byte limit of browsers.
+- `CONTENT_SECURITY_POLICY` has no `frame-ancestors` and `X_FRAME_OPTIONS` is empty, so that Chatwoot
+  decides who may frame each page. It keeps `SAMEORIGIN` on the dashboard and the help center, and
+  sends the **Allowed Domains** of an inbox on the widget.
+- `REFERRER_POLICY` is `strict-origin`. The dashboard writes searched words into its address, and the
+  WAF then refused every request of the search page, which banned the address.
+- `HTTP - General`: requests up to 50 MB, which covers all the files of one message together, the
+  methods Chatwoot uses, and bodies without files up to 1 MB, for long messages. In a website inbox,
+  Chatwoot itself refuses a file over 40 MB by default.
+
+### Limits and bans
+
+- `LIMIT_CONN_MAX_HTTP1` is `100`: each open dashboard or widget holds one WebSocket.
+- `LIMIT_REQ_RATE` is `30r/s` per address and path.
+- `LIMIT_REQ_RATE_1` is `60r/h` on `/auth/sign_in`, `/auth/password` and `/super_admin/sign_in`, each
+  counted apart. `BLACKLIST_URI` refuses their other spellings, such as `/auth/sign_in.json`.
+- `BAD_BEHAVIOR_STATUS_CODES` leaves out `401` and `404`, which Chatwoot sends in normal use (ended
+  sessions, paid features, missing files), and `429`, so that Chatwoot's own limits cannot ban a
+  whole office.
+
+## WAF exceptions
+
+`configs/modsec-crs/chatwoot_false_positives.conf` holds every exception. Most name the address,
+the method and the fields they cover, and the CRS still checks the rest. Four are wider: `9898100`
+and `9898101` free their cookies on every address, and `9898102` and `9898500` apply to any method.
+
+> [!IMPORTANT]
+> Keep `USE_MODSECURITY_GLOBAL_CRS=no` (the default). With `yes`, BunkerWeb skips the per-service
+> `modsec-crs` files and the exceptions stop working.
+
+| Rules                  | What was blocked                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `9898100`              | Every dashboard page after sign-in (`942151`), and now and then any page (`942100`), on the two sign-in cookies   |
+| `9898101` to `9898103` | Now and then a widget visitor (`930120` on the widget token) or a super admin form (`942100` on its hidden token) |
+| `9898110` to `9898112` | Strong passwords: sign-in, reset, invitation, profile, super admin, first run                                     |
+| `9898120` to `9898126` | Messages, notes, canned responses, the widget, the public API, surveys, signature                                 |
+| `9898130`, `9898131`   | Help center articles, their unpublished changes and search engine texts, and categories                           |
+| `9898140` to `9898142` | Macros, automation rules, custom attribute definitions                                                            |
+| `9898150` to `9898152` | Search boxes of the dashboard and of the help center                                                              |
+| `9898160`, `9898161`   | Webhooks, dashboard apps and widget pages at an IP address (`931100`)                                             |
+| `9898170`, `9898171`   | Downloads of attachments, and files that agents attach, named like `server.log`, `dump.sql` or `.env`             |
+| `9898500`              | Conversations and articles that quote an error message                                                            |
+
+**Cost.** The CRS no longer checks:
+
+- **Free text**: messages (also from anonymous widget visitors and the public API), email copies of
+  replies, notes, canned responses, survey comments, agent signatures, help center titles,
+  descriptions, articles and search engine texts, custom attribute descriptions and patterns,
+  searched words, and macro and automation texts and condition values. No file access, remote file
+  inclusion, command, code injection, request forgery, XSS, SQL injection or request splitting rule
+  reads these fields. Where they are sent in a request body, rule `921110` no longer reads that
+  body. Chatwoot shows messages as Markdown and does not run the HTML they hold.
+- **Passwords**, on the pages that receive them.
+- **The two sign-in cookies** `cw_d_session_info` and `_chatwoot_session`.
+- **Two random tokens**, each from one rule only: the widget token `cw_conversation`, as cookie and
+  in the address of the widget (`930120`), and `authenticity_token` on the super admin and first-run
+  forms (`942100`).
+- **Leaks in the answers** of the account API, the widget, the public API and the help center.
+- **Rule `931100`** on webhook, dashboard app, inbox, macro, automation and visitor page addresses.
+- **Files**: rule `932180` on the names of files that agents attach, and the extension and file name
+  rules on attachment downloads. Files that visitors send keep every rule.
+
+To turn an exception off, open the service in easy mode, go to the last step and delete the rule.
+
+## Files
+
+- [`template.json`](template.json): template definition with settings and steps.
+- [`configs/modsec-crs/chatwoot_false_positives.conf`](configs/modsec-crs/chatwoot_false_positives.conf):
+  ModSecurity exclusions, loaded before the CRS.
 
 ## Validation
 
-Before importing the template:
+Tested on BunkerWeb 1.6.20, imported through the web UI (**Raw** mode, then **Easy** mode), in front
+of Chatwoot 4.21.0 (`chatwoot/chatwoot:v4.21.0`, `pgvector/pgvector:pg16`, Redis 7) with local
+storage and a test mail server, in headless Chrome and with scripted API calls.
+
+| Scenario                                                                                  | Result                                 |
+| ----------------------------------------------------------------------------------------- | -------------------------------------- |
+| Setup, sign-in, invited agent, password reset by mail, super admin pages                  | Done                                   |
+| Replies and notes holding shell, SQL, HTML, URLs, log lines, code blocks and stack traces | Sent and read back                     |
+| Canned responses, macros, automation rules, contacts and CSV import, labels, reports      | Saved                                  |
+| Help center portal, article with code and an image, public pages and search               | Shown                                  |
+| Edit of a published article holding commands, then publish                                | Saved and published                    |
+| Widget on another site: messages, an image, reload, agent reply live                      | Done                                   |
+| Widget on a site outside **Allowed Domains**                                              | Refused by the browser                 |
+| Voice messages in an API and a website inbox                                              | Recorded, stored byte for byte, played |
+| Image, PDF and 20 MB attachments read back                                                | Same SHA-256                           |
+| Dashboard idle for more than two minutes, then a message from outside                     | Shown without reload                   |
+| API with `api_access_token`, public client API from another site                          | Accepted                               |
+| 40 live connections from one address                                                      | All open                               |
+| Sign-in with forged client address headers                                                | Chatwoot logs the real address         |
+| 63 requests that the exclusions let through, sent without them then with them             | Refused, then accepted by the WAF      |
+| The same 63 with hostile text in another field, or with the freed field sent twice        | Refused (`403`)                        |
+| The 48 of them that carry the field in the body, with it also in the address              | Refused (`403`)                        |
+| Refused session cookie, widget token and form token, without their exception then with it | Refused, then accepted by the WAF      |
+
+These checks pass, run from the root of the repository:
 
 ```bash
-cd templates/chatwoot
-jq . template.json
-jq -e --arg expected "$(basename "$PWD")" '.id == $expected' template.json
-jq -e '(.settings | keys | sort) == ([.steps[] | .settings[]] | sort)' template.json
-for f in $(jq -r '.configs[]' template.json); do
-  test -f "configs/$f" || { echo "missing: $f" >&2; exit 1; }
-done
+jq . templates/chatwoot/template.json
+pre-commit run --files templates/chatwoot/template.json
 ```
 
-## Validated
-- Chatwoot version v4.20.3
-- Till now everything has been tested.
-- Everything works as expected except Voice recording which i am investigating as for why it doesn't record.
-- Though it is possible that it has to do with the S3 being main storage, which would probably only be fixable by using local storage.
+`nginx -t` also passes in the BunkerWeb container with the template imported.
 
-## Tested:
+## Known limits
 
-### Bunkerweb
-- 1.6.17
-- 1.6.18 Pending
-- 1.6.19 Pending
-
-### Chatwoot
-- 4.20.3
-
-
-After applying it:
-
-- Confirm the BunkerWeb scheduler reload completes without a template or unknown-setting error.
-- Sign in and test the main workflow of the application (for example an upload, download or API
-  call).
-- Check BunkerWeb logs for rate-limit, bad-behaviour, and ModSecurity events before changing
-  security controls.
+- These stay checked, so a path, a command or a `localhost` link in them is refused: contact
+  descriptions, custom attribute values (also sent by your website or the public API), inbox
+  greetings and the settings of the super admin.
+- Only the first five actions and conditions of a macro or automation rule are freed.
+- A file path or `localhost` link in any other field, such as a team name, is refused too.
+- BunkerWeb refuses a request body without files over 1 MB.
+- A file that a visitor or a public API client sends is refused (`403`, rule `932180`) when its name
+  looks like a configuration file, such as `.env` or `Dockerfile`. The widget only shows it in red,
+  and each refusal counts towards a ban. Agents can attach such files.
+- Anyone who can open the widget can upload up to 50 MB at once, and BunkerWeb holds about ten times
+  that in memory while it checks it. Size its memory for several uploads, or lower
+  `MAX_CLIENT_SIZE`.
+- Ten answers `403` in a minute lead to a ban of the address, so of everyone behind it.
+- Live messages travel over a WebSocket, which the WAF does not inspect once it is open.
+- **Not tested**: S3 storage, an email inbox, social and phone channels, third-party integrations,
+  Captain, the mobile apps, two-factor and single sign-on, HTTP/3 and a certificate from
+  Let's Encrypt.
 
 ---
 
