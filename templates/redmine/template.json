@@ -1,0 +1,62 @@
+{
+  "id": "redmine",
+  "name": "Redmine",
+  "settings": {
+    "SERVER_NAME": "redmine.example.com",
+    "AUTO_LETS_ENCRYPT": "yes",
+    "USE_REVERSE_PROXY": "yes",
+    "REVERSE_PROXY_URL": "/",
+    "REVERSE_PROXY_HOST": "http://redmine:3000",
+    "REVERSE_PROXY_HEADERS": "X-Forwarded-For $remote_addr",
+    "SERVE_FILES": "no",
+    "ALLOWED_METHODS": "GET|POST|HEAD|PUT|PATCH|DELETE",
+    "INTERCEPTED_ERROR_CODES": "400 405 413 429 500 501 502 503 504",
+    "USE_LIMIT_REQ": "yes",
+    "LIMIT_REQ_URL": "/",
+    "LIMIT_REQ_RATE": "2r/s",
+    "LIMIT_REQ_URL_1": "^/(?:assets|issues|projects|uploads)(?:[/.]|$)",
+    "LIMIT_REQ_RATE_1": "10r/s",
+    "MAX_CLIENT_SIZE": "10m"
+  },
+  "configs": ["modsec-crs/redmine_false_positives.conf"],
+  "steps": [
+    {
+      "title": "Hostname and TLS",
+      "subtitle": "Enter your Redmine hostname. Turn Let's Encrypt off if you provide a certificate or use a private hostname.",
+      "settings": ["SERVER_NAME", "AUTO_LETS_ENCRYPT"]
+    },
+    {
+      "title": "Redmine server",
+      "subtitle": "Keep the public path at / and enter the upstream address with its port. Forward only the client address BunkerWeb sees.",
+      "settings": [
+        "USE_REVERSE_PROXY",
+        "REVERSE_PROXY_URL",
+        "REVERSE_PROXY_HOST",
+        "REVERSE_PROXY_HEADERS",
+        "SERVE_FILES"
+      ]
+    },
+    {
+      "title": "Browser and REST API",
+      "subtitle": "Allow updates and deletions. Keep Redmine's own replies for authentication failures, denied access and missing pages.",
+      "settings": ["ALLOWED_METHODS", "INTERCEPTED_ERROR_CODES"]
+    },
+    {
+      "title": "Request limits",
+      "subtitle": "Allow short bursts on assets, issues, projects and uploads. The first rate still applies to sign-in and other paths.",
+      "settings": [
+        "USE_LIMIT_REQ",
+        "LIMIT_REQ_URL",
+        "LIMIT_REQ_RATE",
+        "LIMIT_REQ_URL_1",
+        "LIMIT_REQ_RATE_1"
+      ]
+    },
+    {
+      "title": "Attachments",
+      "subtitle": "Set the request limit at least as high as Redmine's file limit. Keep the rule for browser and API uploads.",
+      "settings": ["MAX_CLIENT_SIZE"],
+      "configs": ["modsec-crs/redmine_false_positives.conf"]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ We follow the tone and values of the BunkerWeb community: be respectful, be incl
    - Install [`pre-commit`](https://pre-commit.com/) (`pipx install pre-commit` or `pip install pre-commit` inside a virtualenv).
    - Install the hooks: `pre-commit install`.
    - Ensure the `prettier` CLI is available on your PATH (for example `npm install --global prettier` or via your package manager) so the formatting hook can run.
-4. **Implement your update** (add a template, adjust docs, etc.) following the guidelines in this document and in [TEMPLATE_GUIDE.md](TEMPLATE_GUIDE.md).
+4. **Implement your update** (add a template, adjust docs, etc.) following the guidelines in this document and in [TEMPLATE_GUIDE.md](TEMPLATE_GUIDE.md). If you work with an AI agent, you can install the `bunkerweb-template` skill, see [Using an AI agent](TEMPLATE_GUIDE.md#using-an-ai-agent).
 5. **Test and lint** your contribution. Run `pre-commit run --all-files` and address any issues it reports. For templates, also validate configuration files where possible (e.g. `docker compose config`, `kubectl apply --server-dry-run`, schema validation).
 6. **Update the changelog**. Add a line under the `## Unreleased` section in `CHANGELOG.md` summarizing your change using the format `- [@github-handle] Short description of the change`.
 7. **Commit** with clear messages that describe the change and reference any related issues.
