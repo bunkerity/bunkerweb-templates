@@ -5,6 +5,8 @@ manual releases can pull details straight from this file.
 
 ## Unreleased
 
+## Templates release v0.13 - 2026-12-30
+
 - [@alfi4000] Add the Chatwoot template (tested on Chatwoot 4.21.0 with BunkerWeb 1.6.20 and OWASP CRS 4.30): the chat widget on other sites within the allowed domains of each inbox, voice messages, live updates, API tokens, uploads up to 50 MB per request, an hourly sign-in limit, and CRS exceptions for messages, articles, searches, passwords and error messages in answers (rules `9898100` to `9898500`).
 - [@YouKyi] Update the authentik template to authentik 2026.11.1 on BunkerWeb 1.6.20 and OWASP CRS 4.30: the portal opens with an empty cache, 200 tabs and an authentik restart no longer ban their address, sign-in calls are limited to 300 per hour, passkeys work, expired application codes and old tabs no longer count towards a ban, and CRS exceptions cover passwords and secrets, names such as `docker-1` or `SSH users`, return addresses on private networks, device codes, blueprints and admin forms.
 - [@YouKyi] Update the NetBird template to NetBird 0.86.0 on BunkerWeb 1.6.20 (#75): browser sign-in works for the client and services exposed with SSO, a site with many peers or dashboard users behind one address no longer gets banned by normal use, password and TOTP attempts are limited to 12 per minute, and names, private addresses, passwords, posture-check paths and MCP sign-in pass the CRS.
@@ -18,6 +20,11 @@ manual releases can pull details straight from this file.
 - [@YouKyi] Add the qBittorrent template (tested on qBittorrent 5.3.1 with BunkerWeb 1.6.20 and OWASP CRS 4.30): `.torrent` files up to 64 MB for signed-in users on an entry without ModSecurity, room for more than 250 selected torrents, and CRS exceptions for the options, names, folders, links and trackers (rules `9890100` to `9890510`).
 - [@YouKyi] Add the Home Assistant template (tested on Home Assistant 2026.12.3 with BunkerWeb 1.6.20 and OWASP CRS 4.30): backup and media uploads on an entry without ModSecurity, hourly sign-in limits, and CRS exceptions for the sign-in pages, automations, templates, integration forms, passwords and logs (rules `9889100` to `9889211`).
 - [@YouKyi] Add the Immich template (tested on Immich 4.0.1 with BunkerWeb 1.6.20 and OWASP CRS 4.30, needs BunkerWeb 1.6.18 or later): photo and video uploads up to 50 GB on an entry without ModSecurity, sign-in limited to 60 attempts per hour and client, and CRS exceptions for captions, names, passwords, long lists and administration settings (rules `9888100` to `9888211`).
+
+### Contributions
+
+- [CONTRIBUTION] Thank you @alfi4000 for the Chatwoot template. (#68)
+- [CONTRIBUTION] Thank you @magnuseff for reporting the NetBird client sign-in bug and its cause. (#75)
 
 ## Templates release v0.12 - 2026-12-21
 
